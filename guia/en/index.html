@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robos-impressos — print, assemble, and connect your pet robot at home</title>
+<meta name="description" content="Four robots to 3D print: a dinosaur, a capybara, a square desktop robot, and a square robot on wheels. Files are already oriented for printing, with a shopping list and estimated prices, step-by-step assembly, and wire-by-wire connections. Parts are generated with code and checked by a script.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robos-impressos/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/robos-impressos/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/robos-impressos/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light pre .c{color:#8a8a98}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .pro:hover{filter:brightness(1.15)}
+  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  @media(max-width:760px){nav .links a.sec{display:none}}
+  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;height:auto;display:block}
+  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
+  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
+  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.92rem;margin:0}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
+  .step>div,.card{min-width:0}
+  p code,li code,td code{overflow-wrap:anywhere}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.12rem;margin-bottom:.3em}
+  .step p{color:var(--mut);margin:.2em 0 .7em}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.ex{grid-template-columns:1fr}}
+  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .ex figure img{width:100%;height:auto;display:block}
+  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .phase:last-child{border:none}
+  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+  .phase .d strong{display:block;margin-bottom:.2em}
+  .phase .d span{color:var(--mut);font-size:.92rem}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+
+  .techhead{background:var(--bg2);border-top:3px solid var(--amb);padding:58px 0 8px}
+  .techhead h2{font-family:Sora;margin:.3em 0 0}
+  .techzone{background:var(--bg2)}
+  .nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}
+  .mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}
+  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e9e9ee}
+  .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .numero{text-align:center} .numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15} .numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}
+  .arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}
+  .sep4{font-family:Sora;margin:22px 0 10px}
+  #pecas,#compras,section{scroll-margin-top:76px} .hero figcaption.mini{padding:8px 12px 10px}
+  .glossario{margin:18px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 18px} .glossario dt{font-weight:700;color:var(--amb)} .glossario dd{margin:0}
+  .tabela-wrap{overflow-x:auto;margin:22px 0 6px;border:1px solid var(--line);border-radius:12px}
+  .tabela{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+  .tabela th,.tabela td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela th{font-family:Sora;font-size:.82rem;color:var(--mut);background:var(--bg2)}
+  .tabela tr:last-child td{border-bottom:0}
+  .barras{margin-top:22px} .barra{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+  .barra i{display:block;height:16px;border-radius:8px;background:var(--amb)}
+  .lista{margin:.4em 0 0 1.2em;padding:0} .lista li{margin:.3em 0}
+  .sep3{font-family:Sora;margin:34px 0 0}
+  pre.saida{white-space:pre-wrap;font-size:.8rem;line-height:1.5}
+  .card ul{margin:.5em 0 0 1.1em;padding:0} .card li{margin:.35em 0}
+  @media(max-width:1180px){nav .links .sec{display:none}}
+  @media(max-width:860px){.g2,.g4{grid-template-columns:1fr}.barra{grid-template-columns:110px 1fr 50px}.arraste{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem}figcaption.mini{padding:8px 4px 0}.glossario{grid-template-columns:1fr;gap:2px 0}.glossario dd{margin:0 0 10px}}
+
+.fase{margin:-.5em 0 1.5em;padding:.7em .95em;border-left:3px solid var(--amb);background:var(--bg2);border-radius:0 10px 10px 0;font-size:.98rem;max-width:46ch}
+.fatos{font-family:Sora;font-weight:600;font-size:.95rem;color:var(--amb);margin:-.7em 0 1.5em}
+.aviso{border-color:var(--amb);margin-top:22px}
+.aviso ul{margin:.6em 0 0 1.1em;padding:0;color:var(--mut);font-size:.92rem}
+.aviso li{margin:.45em 0}
+.aviso li strong{color:var(--txt)}
+.glossario{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}
+.glossario div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.glossario dt{font-family:Sora;font-weight:700;color:var(--amb)}
+.glossario dd{margin:.3em 0 0;color:var(--mut);font-size:.92rem}
+.esquema{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:18px 0 0;max-width:820px}
+.esquema img{display:block;width:100%;height:auto}
+.sep4{font-family:Sora;font-size:1rem;margin:26px 0 0;color:var(--txt)}
+.dobra{margin:26px 0 0}
+.dobra summary{cursor:pointer;font-family:Sora;font-size:.9rem;color:var(--mut);padding:.5em 0;list-style-position:outside}
+.dobra summary h3,.dobra summary h4{display:inline;font-family:Sora;color:var(--txt);margin:0 .3em 0 .2em}
+.dobra summary h3{font-size:1.17rem}.dobra summary h4{font-size:1rem}
+.dobra summary small{font-weight:400;color:var(--mut)}
+.dobra .tabela-wrap{margin-top:8px}
+.step ol{margin:.2em 0 .8em 1.25em;padding:0;color:var(--mut)}
+.step ol li{margin:.45em 0}
+.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#1a1206;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}
+.tabela.estreita{min-width:0}
+.step .solda{margin:12px 0 16px}
+.solda h4{font-family:Sora;font-size:1rem;margin:0;color:var(--txt)}
+.solda .mini{margin-top:.8em}
+.oq{font-size:.86em;white-space:nowrap;text-decoration:underline}
+.testes{margin:.6em 0 0 1.1em;padding:0;color:var(--mut);font-size:.9rem}
+.testes li{margin:.4em 0}.testes strong{color:var(--txt)}
+.testes b.ok{color:var(--amb);font-weight:600;white-space:nowrap}.testes b.nao{color:#e0262c;white-space:nowrap}
+.tabela td b{font-family:Sora}
+.step p a,.nota a,.mini a{text-decoration:underline}
+.bal{min-width:0}.bal img{margin-bottom:10px;background:#999}
+.bal h4{font-family:Sora;font-size:1rem;margin:0}
+.bal ul{margin:.5em 0 0 1.1em;padding:0;color:var(--mut);font-size:.88rem}.bal li{margin:.3em 0}
+.legenda .cor{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin:0 .35em 0 .9em;vertical-align:-1px;border:1px solid var(--line)}
+@media(max-width:720px){
+  .glossario{grid-template-columns:1fr}
+  .tabela-wrap.cartoes{border:0;overflow:visible}
+  .tabela.cartoes{min-width:0;display:block}
+  .tabela.cartoes thead{display:none}
+  .tabela.cartoes tbody{display:block}
+  .tabela.cartoes tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  .tabela.cartoes td{display:block;border:0;padding:4px 0;overflow-wrap:anywhere}
+  .tabela.cartoes td.c{display:inline-block;margin-right:18px}
+  .tabela.cartoes td:empty{display:none}
+  .tabela.cartoes td[data-l]::before{content:attr(data-l) ": ";font-family:Sora;font-size:.7rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .tabela.cartoes td:first-child{font-weight:600;font-size:1rem;padding-bottom:6px}
+}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.trio figure,.bn figure{margin:0;min-width:0}
+.trio img,.bn img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e9e9ee}
+.trio figcaption,.bn figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}
+.trio figcaption b,.bn figcaption b{font-family:Sora;color:var(--txt)}
+.bn figcaption{text-align:left;font-size:.9rem;line-height:1.5}
+@media(max-width:860px){.bn{grid-template-columns:1fr}}
+@media(max-width:560px){.trio{gap:6px}.trio img{border-radius:8px}.trio figcaption{font-size:.76rem;line-height:1.35}}
+
+.robos .card{display:flex;flex-direction:column}
+.robos .card h3{font-size:1.05rem}
+.robos .fatos{font-family:Sora;font-weight:600;font-size:.84rem;color:var(--txt);margin:.9em 0 0}
+.robos .fatos+.fatos{margin-top:.35em}
+.robos .selo{display:inline-block;align-self:flex-start;font:600 .76rem Sora,sans-serif;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:.3em .8em;margin:.1em 0 .7em}
+.robos .selo.facil{color:#1a1206;background:var(--amb);border-color:var(--amb)}
+.robos .card .mini{margin-top:.6em}
+.robos .custo{font-size:.84rem;color:var(--amb);margin:.4em 0 0;font-family:Sora;font-weight:600}
+.robos .card .ir{margin-top:auto;padding-top:14px}
+.robos .card .btn{display:block;text-align:center;font-size:.88rem}
+@media(min-width:861px) and (max-width:1100px){.robos{grid-template-columns:repeat(2,1fr)}}
+.evo-robo{max-width:900px;margin:22px 0 0}
+.evo-robo h4{font-family:Sora;font-size:1.02rem;margin:0 0 10px}
+.evo-robo h4 small{font-weight:600;color:var(--amb);margin-left:.5em;white-space:nowrap}
+.zips{display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0 1em}
+.zips .btn{font-size:.88rem}.zips small{font-weight:400;opacity:.8}
+.barra{grid-template-columns:200px 1fr 60px}
+.tabela td.ok{color:var(--amb);font-weight:600;white-space:nowrap}
+.tabela td a{text-decoration:underline}
+.nota a{text-decoration:underline}
+details.dobra summary{color:var(--amb)}
+nav .brand,nav .links a.sec{white-space:nowrap}
+@media(max-width:1240px){nav .links .sec{display:none}}
+@media(max-width:860px){.barra{grid-template-columns:118px 1fr 50px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="emoji">🦖</span> robos-impressos</a>
+  <span class="sep">|</span>
+  <span class="clubpro">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <div class="links">
+    <a class="sec" href="#modelos">The 4 robots</a>
+    <a class="sec" href="#como">Movement</a>
+    <a class="sec" href="#prova">Checked</a>
+    <a class="sec" href="#plano">Action plan</a>
+    <a class="sec" href="#tecnico">Technical kit</a>
+    <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
+    <button class="tgl" id="themeToggle" aria-label="Switch theme" title="Switch theme">🌙</button>
+    <a class="btn" href="https://github.com/inematds/robos-impressos" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip">Robots to print at home · v1.1.2 · project not yet printed</span>
+      <h1>Make your pet robot your own, <span class="amb">printed by you</span></h1>
+      <p class="lead">You want a robot that looks like an animal, made by you, and you don’t want to find out halfway through that a part doesn’t fit or that no one told you what to buy. On <strong>robos-impressos</strong>, you choose one of four robots, print the parts, assemble and wire it, following the shopping list and the wire-by-wire wiring diagram. Each part goes through a program that checks the fit before you spend any filament.</p>
+      <div class="cta">
+        <a class="btn" href="#modelos">Choose a robot</a>
+        <a class="btn ghost" href="#guia">Download the parts</a>
+        <a class="btn ghost" href="https://github.com/inematds/robos-impressos" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+    <figure><img src="../assets/banner-en.jpg" alt="Render of the project's four robots on a wooden table: a green dinosaur, an orange capybara with a green bandana, a square desktop robot, and a square robot with wheels, with the title Your printed robot"><figcaption class="mini">Render made from the project's 3D models, the same ones used to generate the print files. This is not a photo: nothing has been printed yet.</figcaption></figure>
+  </div>
+</header>
+
+<section id="resumo" class="resumo"><div class="wrap">
+  <span class="chip">At a glance</span>
+  <p>You want to build a friendly robot at home and don’t know where to start: which parts to print, what to buy, where each wire goes. <strong>robos-impressos</strong> is a set of four robots to 3D print: a dinosaur and a 30 cm capybara that move across the floor; a 20 cm square desktop robot with a screen for a face; and a 31 cm square robot on wheels. Each has its own page, with files already positioned for printing, a shopping list with estimated prices and links, a print guide, and a wire-by-wire wiring diagram. It’s for anyone with access to a 3D printer with a 256 mm build plate who wants to build, learn, or teach robotics. It isn’t a cheap project: purchased parts alone cost between R$ 856 and R$ 2944, depending on the robot, not including filament or tools. This is phase 1: the printed body, assembled and wired. The program (movement, voice, camera, intelligence) is phase 2 and hasn’t been made yet. And an honest note: this is a digital project checked by script. No one has printed these parts yet, and the electrical setup has not been bench-tested.</p>
+  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Render of the four robots on the table and six steps: choose a model, print the parts, fit the servos, assemble the shell, swiveling head, ready for phase 2" style="display:block;width:100%"></figure>
+  <p class="nota">The two banners and the robot images are renders: computer-generated images made from the project files, not photos of an assembled robot.</p>
+</div></section>
+
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+
+<section id="modelos"><div class="wrap">
+  <span class="chip">The 4 robots</span>
+  <h2>Choose yours</h2>
+  <p class="sub">Each robot has its own page with everything you need: shopping list, files, printing, assembly, and connections.</p>
+  <div class="grid g4 robos">
+    <div class="card"><a href="dino/"><img class="shot" src="../assets/dino-montado.jpg" alt="Render of the dinosaur robot: green body with a cream belly, blue crests, two little arms, and wheels inside its thighs"></a><h3>🦖 Dinosaur</h3><p class="selo">Advanced: 34 parts, 5 servos, and 2 motors</p><p>Moves on two wheels hidden in its thighs, with a support ball at the back. Turns and tilts its head, opens its mouth, and moves both arms.</p><p class="fatos">30 cm tall · 34 printed parts</p><p class="fatos">Printing: about 40 h · Assembly: 8–15 h (estimate)</p><p class="custo">R$ 889–1953 in parts, excluding filament and tools (estimate)</p><p class="mini">Soldering required: yes<br>Raspberry Pi: can wait until phase 2 (it’s about 44 % of the cost)</p><p class="ir"><a class="btn" href="dino/">Open the dinosaur page</a></p></div>
+    <div class="card"><a href="capivara/"><img class="shot" src="../assets/capivara-montado.jpg" alt="Render of the robot capybara: pear-shaped orange body, green bandana around its neck, brown muzzle, and a wide head close to its body"></a><h3>🦫 Capybara</h3><p class="selo">Advanced: 32 parts, 3 servos, and 2 motors</p><p>Sitting, with a green bandana. Moves on two wheels hidden in its hips and two support balls at the front, under its paws. Turns and tilts its head and opens its mouth.</p><p class="fatos">30 cm tall · 32 printed parts</p><p class="fatos">Printing: about 44 h · Assembly: 8–14 h (estimate)</p><p class="custo">R$ 856–1857 in parts, excluding filament and tools (estimate)</p><p class="mini">Soldering required: yes<br>Raspberry Pi: can wait until phase 2 (it’s about 46 % of the cost)</p><p class="ir"><a class="btn" href="capivara/">Open the capybara page</a></p></div>
+    <div class="card"><a href="cubo/"><img class="shot" src="../assets/cubo-montado.jpg" alt="Render of the square desktop robot: white cube head with a dark panel and a screen showing two eyes, on a low gray base"></a><h3>🤖 Square desktop robot</h3><p class="selo facil">The simplest: 15 parts, 2 servos, no wheels</p><p>For a desk; it doesn't move on wheels. Its head is a cube with a 3.5-inch screen for a face: it turns almost a full rotation and tilts up and down.</p><p class="fatos">20 cm tall · 15 printed parts</p><p class="fatos">Printing: about 28 h · Assembly: 7–13 h (estimate)</p><p class="custo">R$ 886–1891 in parts, excluding filament and tools (estimate)</p><p class="mini">Soldering required: yes<br>Raspberry Pi: now (the face screen fits on it)</p><p class="mini">Simpler means fewer parts and no wheels, not cheaper: the price is similar to the others because the screen requires the Raspberry Pi.</p><p class="ir"><a class="btn" href="cubo/">Open the desktop robot page</a></p></div>
+    <div class="card"><a href="cubo-rodas/"><img class="shot" src="../assets/cubo_rodas-montado.jpg" alt="Render of the square robot on wheels: white cube head with a dark panel and a screen showing two eyes, a slim neck, and a white body on a gray base with two wheels"></a><h3>🤖 Square robot on wheels</h3><p class="selo">Advanced: 19 parts, 2 servos, and 2 motors with encoders</p><p>The same cube head, with a 5-inch screen, on a base with two 85 mm wheels and motors with encoders. It turns and tilts its head and moves across the floor.</p><p class="fatos">31 cm tall · 19 printed parts</p><p class="fatos">Printing: about 43 h · Assembly: 9–17 h (estimate)</p><p class="custo">R$ 1353–2944 in parts, excluding filament and tools (estimate)</p><p class="mini">Soldering required: yes<br>Raspberry Pi: now (the face screen fits on it)</p><p class="ir"><a class="btn" href="cubo-rodas/">Open the robot on wheels page</a></p></div>
+  </div>
+  <p class="arraste">↔ on mobile, drag the table sideways</p>
+  <div class="tabela-wrap"><table class="tabela">
+<thead><tr><th>Robot</th><th>Level</th><th>Height (cm)</th><th>Printed parts</th><th>Servos</th><th>Build plates (prints)</th><th>Filament (g)</th><th>Printing (h)</th><th>Assembly (h, estimate)</th><th>Phase 1 parts (R$)</th><th>Starting from scratch (R$)</th></tr></thead>
+<tbody>
+<tr><td><a href="dino/">Dinosaur</a></td><td>advanced</td><td>30</td><td>34</td><td>5</td><td>12</td><td>1002</td><td>40</td><td>8–15</td><td>889–1953</td><td>1273–2918</td></tr>
+<tr><td><a href="capivara/">Capybara</a></td><td>advanced</td><td>30</td><td>32</td><td>3</td><td>11</td><td>1129</td><td>44</td><td>8–14</td><td>856–1857</td><td>1240–2822</td></tr>
+<tr><td><a href="cubo/">Square desktop robot</a></td><td>the simplest</td><td>20</td><td>15</td><td>2</td><td>7</td><td>735</td><td>28</td><td>7–13</td><td>886–1891</td><td>1270–2856</td></tr>
+<tr><td><a href="cubo-rodas/">Square robot on wheels</a></td><td>advanced</td><td>31</td><td>19</td><td>2</td><td>8</td><td>1143</td><td>43</td><td>9–17</td><td>1353–2944</td><td>1737–3909</td></tr>
+</tbody></table></div>
+  <p class="nota">Assembly time is estimated by counting tasks, from workbench prep to the closed robot: 7 min per workbench task, 6 min per assembly step, 3 min per wire, and 2 min per insert, with a margin of 20% less and 50% more. Nothing has been assembled yet. The simplest is the robot with the fewest parts and servos, with no wheels or motors; the other three require more soldering, more wires, and more adjustments.</p>
+  <p class="nota">Filament and printing time are volume-based estimates, without a slicer. Prices are in Brazilian reais, shown as ranges: "phase 1 parts" does not include filament or tools; "from scratch" adds the parts, 2 rolls of filament, and all tools. Each robot's page says where each price came from.</p>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <span class="chip">How they move</span>
+  <h2>Inside: a skeleton with the shell on top</h2>
+  <p class="sub">The PETG skeleton bears the weight. The PLA shell just covers the robot and comes off without taking the skeleton apart.</p>
+  <div class="grid g2">
+    <div class="card"><img class="shot" loading="lazy" src="../assets/dino-esqueleto.jpg" alt="Render of the dinosaur without its shell: the dark chassis with the wheels, motors, board trays, and neck parts"><h3>The skeleton</h3><p>The parts that bear loads are made of PETG: the chassis, which holds the motors, battery, and boards, and the neck parts. The screws and brass threaded inserts go into these parts.</p></div>
+    <div class="card"><img class="shot" loading="lazy" src="../assets/capivara-explodido.jpg" alt="Render of the capybara exploded view: head with eyes and jaw, bandana collar, body, rear door with the tail, and chassis with the boards, motors, and battery"><h3>The shell in a few large parts</h3><p>On the animal robots, the shell consists of three large parts (body, rear cover, and collar) plus the head. Each prints upright, like a vase, with almost no support. No screws are visible from the front.</p></div>
+    <div class="card"><img class="shot" loading="lazy" src="../assets/capivara-vistas.jpg" alt="Render of the assembled capybara, in four views"><h3>Neck without a neck</h3><p>On the animal robots, the head rotates and tilts around a sphere hidden in the collar. This lets it move side to side and up and down without opening a gap.</p></div>
+    <div class="card"><img class="shot" loading="lazy" src="../assets/cubo-explodido.jpg" alt="Render of the square desktop robot exploded view: head shell, frame with the Raspberry Pi and screen, face panel, fork, neck with gears, cover, and base with the boards"><h3>The square one turns almost a full rotation</h3><p>A standard servo only turns halfway around. In both square robots, two printed gears double that rotation, and the cables run up inside the neck, which is a hollow tube.</p></div>
+  </div>
+  <p class="arraste">↔ on mobile, drag the table sideways</p>
+  <div class="tabela-wrap"><table class="tabela">
+<thead><tr><th>Movement</th><th>Dinosaur</th><th>Capybara</th><th>Square desktop robot</th><th>Square robot on wheels</th></tr></thead>
+<tbody>
+<tr><td>Head side to side</td><td>±60°</td><td>±60°</td><td>±170°</td><td>±170°</td></tr>
+<tr><td>Head up and down</td><td>−15° … +20°</td><td>−15° … +20°</td><td>−25° … +30°</td><td>−25° … +30°</td></tr>
+<tr><td>Mouth</td><td>0 … 12°</td><td>0 … 18°</td><td>drawn on the screen</td><td>drawn on the screen</td></tr>
+<tr><td>Arms</td><td>−15° … +20°</td><td>stationary</td><td>—</td><td>—</td></tr>
+<tr><td>Movement</td><td>rolls on the floor</td><td>rolls on the floor</td><td>stays on the table</td><td>rolls on the floor</td></tr>
+</tbody></table></div>
+  <p class="nota">These are the mechanical limits, checked to make sure no parts collide. The servos and program provide the actual movement; that’s phase 2.</p>
+</div></section>
+
+<section id="comum"><div class="wrap">
+  <span class="chip">What they share</span>
+  <h2>Four robots, one shared foundation</h2>
+  <p class="sub">What you learn by building one applies to the others.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🔌 The same basic electronics</h3><p>Raspberry Pi, Arduino Uno with Sensor Shield, MG996R servos, 18650 batteries with a protection board and USB-C charging. The three robots on wheels also have a motor driver.</p></div>
+    <div class="card"><h3>🖨️ The same printing rules</h3><p>Every part fits on a 256 mm build plate, has walls at least 2 mm thick, and prints without supports whenever possible. Where supports are unavoidable, they go inside or underneath.</p></div>
+    <div class="card"><h3>🧪 The same test part</h3><p>A small test coupon, identical for all four, checks the threaded insert and screw holes on your printer before the first large part.</p></div>
+    <div class="card"><h3>📐 The same code</h3><p>All measurements are kept in a single file. The same generator designs the parts for all four, and the same checker verifies them.</p></div>
+    <div class="card"><h3>🦖🦫 Parts shared by both animal robots</h3><p>The neck fork, the cradle that tilts the head, and the support sphere cover are the same files for the dinosaur and the capybara. The skeleton is different: each animal has its own.</p></div>
+    <div class="card"><h3>🤖🤖 The same head and neck for both square robots</h3><p>Both square robots use the same solution: the head tilts inside and rotates using gears, on a hollow tube reinforced by 3 steel tie rods.</p></div>
+  </div>
+</div></section>
+
+<section id="prova"><div class="wrap">
+  <span class="chip">What was checked</span>
+  <h2>Checked before using any filament</h2>
+  <p class="sub">A script (a small program) opens the print files, assembles each robot on the computer, and looks for problems. There are 11 tests per robot, and all four pass every test.</p>
+  <div class="grid g4">
+    <div class="card numero"><b>100</b><span>parts to print for all four robots, all fully enclosed and intact in the file</span></div>
+    <div class="card numero"><b>0</b><span>parts intersecting one another, across all tested positions</span></div>
+    <div class="card numero"><b>2.27 mm</b><span>is the thinnest wall measured on the animals’ shells (the target was at least 2 mm)</span></div>
+    <div class="card numero"><b>197 mm</b><span>is the largest part; the printer's build plate is 256 mm</span></div>
+  </div>
+  <div class="barras">
+    <p class="mini">Estimated printing hours per robot (without a slicer: order of magnitude)</p>
+    <div class="barra"><span>Dinosaur</span><i style="width:90%"></i><b>~40 h</b></div>
+    <div class="barra"><span>Capybara</span><i style="width:100%"></i><b>~44 h</b></div>
+    <div class="barra"><span>Square desktop robot</span><i style="width:64%"></i><b>~28 h</b></div>
+    <div class="barra"><span>Square robot on wheels</span><i style="width:98%"></i><b>~43 h</b></div>
+  </div>
+  <h3 class="sep3">The 11 tests and the result for each robot</h3>
+  <p class="arraste">↔ on mobile, drag the table sideways</p>
+  <div class="tabela-wrap"><table class="tabela">
+<thead><tr><th>Test</th><th>What it verifies</th><th>Dinosaur</th><th>Capybara</th><th>Square desktop robot</th><th>Square robot on wheels</th></tr></thead>
+<tbody>
+<tr><td>1. count</td><td>The number of parts is as expected.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>2. mesh</td><td>Each file is a single, closed solid.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>3. build plate</td><td>Each part fits within 256 × 256 × 256 mm in the printing position.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>4. wall</td><td>The shells have walls that are 2 mm or thicker.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>5. interference</td><td>No part takes up the space of another part or component (servo, motor, board, battery), with the head, mouth, and arms at their extremes.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>6. interference negative test</td><td>The test itself is tested: one part is deliberately put out of place, and test 5 must flag it.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>7. loose part</td><td>Every assembled part touches another: none are floating.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>8. balance</td><td>The center of gravity falls within the supports, with a margin of 10 mm or more, in every position.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>9. path</td><td>Each part enters and exits through the side indicated in the assembly, without hitting anything already assembled.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>10. printability</td><td>A part declared support-free has no unsupported area above the limit.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+<tr><td>11. printability negative test</td><td>One part is deliberately turned upside down, and test 10 must flag it.</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td><td class="ok">✓ passed</td></tr>
+</tbody></table></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>✅ What this guarantees</h3><ul><li>The files you download are the same ones the script checked.</li><li>The parts fit on the build plate, fit into place in assembly order, and do not intersect.</li><li>The assembled robot does not tip over with the head at any extreme.</li><li>Each part indicates whether it needs supports, and each robot’s overhang map shows where.</li></ul></div>
+    <div class="card"><h3>⚠️ What only printing and the workbench can tell you</h3><ul><li>No one has printed or assembled these parts yet.</li><li>The electrical setup came from the component datasheets and has not been bench-tested.</li><li>Time and filament are volume-based estimates, without a slicer.</li><li>Some component measurements have no official source. They are marked NC in the shopping lists: measure your part with calipers before printing the part that touches it.</li><li>The tests do not measure the actual clearance on your printer, the strength of the parts in use, or the path of the tool and wires.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="evolucao"><div class="wrap">
+  <span class="chip">Design evolution</span>
+  <h2>The robots look more like the drawings</h2>
+  <p class="sub">In the previous version, the capybara and the dinosaur looked far from the reference drawing, and the guide banner was an illustration that didn't show the project robots. In this version, the animals' shapes come from a 3D mesh generated from the drawing itself, the square desktop robot was redesigned, and the banner is a render of the models. Similarity is measured by the outline on a scale from 0 to 1 (IoU).</p>
+  <p class="nota">How to read the number: 1 means an identical outline. It only sees the silhouette, not the color or details. Based on the examples on this page, at around 0.85 and above, the silhouette already looks like the drawing.</p>
+  <h3 class="sep3">The banner: from illustration to render</h3>
+  <div class="bn"><figure><a href="../evolucao/assets/banner-antes-en.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/banner-antes-en.jpg" alt="Old banner from version 1.0.2: illustration of a green dinosaur, an orange capybara, and a white robot with arms and legs, next to a 3D printer"></a><figcaption><b>Before (v1.0.2)</b>: AI-generated illustration. It wasn't made from the project models and got the parts wrong: the square robot appears with arms and legs it never had, the capybara has no hands on its belly, and the dinosaur's body and limbs differ from the model.</figcaption></figure><figure><a href="../assets/banner-en.jpg" target="_blank" rel="noopener"><img src="../assets/banner-en.jpg" alt="New banner: render of the project&#x27;s four robots on a wooden table: dinosaur, capybara, square desktop robot, and square robot on wheels"></a><figcaption><b>After (v1.1.2)</b>: A render of the project's 3D models, the same ones used to generate the files you print. All four robots look as they should.</figcaption></figure></div>
+  <h3 class="sep3">Reference drawing, before, and after</h3>
+  <p class="sub">For each robot, three images from the same view: the drawing it started from, the render from version 1.0.2, and the render from this version. Tap an image to enlarge it.</p>
+  <div class="evo-robo"><h4>🦫 Capybara <small>IoU 0.777 → 0.920</small></h4><div class="trio"><figure><a href="../evolucao/assets/capivara-ref-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-ref-frente.jpg" alt="Reference drawing: Capybara"></a><figcaption>reference drawing</figcaption></figure><figure><a href="../evolucao/assets/capivara-antes-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-antes-frente.jpg" alt="Render from version 1.0.2: Capybara"></a><figcaption>before (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/capivara-depois-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-depois-frente.jpg" alt="Render from this version: Capybara"></a><figcaption>after (v1.1.2)</figcaption></figure></div></div>
+  <div class="evo-robo"><h4>🦖 Dinosaur <small>IoU 0.814 → 0.872</small></h4><div class="trio"><figure><a href="../evolucao/assets/dino-ref-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-ref-frente.jpg" alt="Reference drawing: Dinosaur"></a><figcaption>reference drawing</figcaption></figure><figure><a href="../evolucao/assets/dino-antes-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-antes-frente.jpg" alt="Render from version 1.0.2: Dinosaur"></a><figcaption>before (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/dino-depois-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-depois-frente.jpg" alt="Render from this version: Dinosaur"></a><figcaption>after (v1.1.2)</figcaption></figure></div></div>
+  <div class="evo-robo"><h4>🤖 Square desktop robot <small>IoU 0.755 → 0.797</small></h4><div class="trio"><figure><a href="../evolucao/assets/cubo-ref-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-ref-tres-quartos.jpg" alt="Reference drawing: Square desktop robot"></a><figcaption>reference drawing</figcaption></figure><figure><a href="../evolucao/assets/cubo-antes-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-antes-tres-quartos.jpg" alt="Render from version 1.0.2: Square desktop robot"></a><figcaption>before (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/cubo-depois-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-depois-tres-quartos.jpg" alt="Render from this version: Square desktop robot"></a><figcaption>after (v1.1.2)</figcaption></figure></div></div>
+  <h3 class="sep3">The numbers</h3>
+  <p class="arraste">↔ on mobile, drag the table sideways</p>
+  <div class="tabela-wrap"><table class="tabela">
+<thead><tr><th>Robot</th><th>Before (v1.0.2)</th><th>After</th><th>Ceiling (drawing mesh)</th><th>Target</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><a href="dino/#semelhanca">Dinosaur</a></td><td>0.814</td><td>0.872</td><td>0.897</td><td>0.855</td><td>target reached</td></tr>
+<tr><td><a href="capivara/#semelhanca">Capybara</a></td><td>0.777</td><td>0.920</td><td>0.926</td><td>0.852</td><td>target reached</td></tr>
+<tr><td><a href="cubo/#semelhanca">Square desktop robot</a></td><td>0.755</td><td>0.797</td><td>—</td><td>0.855</td><td>target not reached</td></tr>
+<tr><td><a href="cubo-rodas/#semelhanca">Square robot on wheels</a></td><td>—</td><td>0.669</td><td>—</td><td>—</td><td>new robot: compared with the desktop robot drawing, not a goal</td></tr>
+</tbody></table></div>
+  <p class="nota">The ceiling is the raw 3D mesh generated from the drawing, measured the same way. The target was set before measuring the after result: halfway between the before result and the ceiling, or 0.10 above the before result when there is no mesh.</p>
+  <p class="nota"><strong>The square desktop robot had no mesh and didn't reach the target: it went from 0.755 to 0.797 and needed to reach 0.855.</strong> With the pan servo upright and the gear on top of it, the base cannot be lower than about 60 mm. In the drawing, the base and neck make up 20% of the height; in the robot, 41%.</p>
+  <p style="margin-top:18px"><a class="btn" href="evolucao/">See before and after, view by view</a></p>
+</div></section>
+
+<section id="plano"><div class="wrap">
+  <span class="chip">Action plan</span>
+  <h2>From file to assembled, powered-on robot</h2>
+  <p class="sub">Five steps, no programming required. At the end, you have the body assembled, with servos, motors, and wires in place; making it move on its own is phase 2.</p>
+  <div class="phase"><div class="tag">1</div><div class="d"><strong>Choose a robot</strong><span>The square desktop robot is the simplest: 15 parts and no wheels. The dinosaur has 34 parts, and the capybara has 32. The square robot on wheels has 19 parts and is the largest of the four.</span></div></div>
+  <div class="phase"><div class="tag">2</div><div class="d"><strong>Read the risks and buy the parts</strong><span>Each robot’s shopping list starts with the risks: what has not been tested yet. Each item says how many the robot uses, what it does, and the price range; click the item name to search for it.</span></div></div>
+  <div class="phase"><div class="tag">3</div><div class="d"><strong>Print the test part first</strong><span>It’s a small test coupon that checks the insert and screw holes on your printer. Less than an hour to print, and it can save you from reprinting a part that takes many hours.</span></div></div>
+  <div class="phase"><div class="tag">4</div><div class="d"><strong>Print the build plates in the suggested order</strong><span>The files already have the parts in the right position and separated by color. The skeleton is printed in PETG, which is more durable; the shell is printed in PLA.</span></div></div>
+  <div class="phase"><div class="tag">5</div><div class="d"><strong>Prep the workbench and assemble</strong><span>Before closing any part, solder the power wires, adjust the voltages with a multimeter, and center the servos with a ready-made program. Then seat the inserts and assemble in the order the verifier tested.</span></div></div>
+  <p class="nota">The complete step-by-step instructions, with every screw and wire, are on each robot’s page: <a href="dino/">Dinosaur</a>, <a href="capivara/">Capybara</a>, <a href="cubo/">Square desktop robot</a>, <a href="cubo-rodas/">Square robot on wheels</a>.</p>
+</div></section>
+
+<section id="palavras"><div class="wrap">
+  <span class="chip">Words on this page</span>
+  <h2>If any of these names are new to you</h2>
+  <dl class="glossario"><div><dt>Servo</dt><dd>A small motor that turns to an angle and stops there. It turns the head and opens the mouth.</dd></div><div><dt>Arduino and Raspberry Pi</dt><dd>Two electronic boards. The Arduino controls motors and servos; the Raspberry Pi is a small computer that handles voice and camera in phase 2.</dd></div><div><dt>Script</dt><dd>A small program. Here, it generates the parts and checks that they are correct.</dd></div><div><dt>Render</dt><dd>An image made on a computer from the 3D file. It is not a photo.</dd></div><div><dt>PLA and PETG</dt><dd>Two printing plastics. PLA gives a nice finish; PETG handles more force and heat.</dd></div><div><dt>Build plate</dt><dd>The printer’s base. “12 build plates” means 12 prints, one after another.</dd></div><div><dt>Support and overhang</dt><dd>An overhang is the part that would hang in the air during printing. Support is extra plastic the printer puts underneath it, which you remove afterward.</dd></div><div><dt>M3 threaded insert</dt><dd>A threaded brass bushing that is pressed into the plastic while hot so the 3 mm screw holds firmly.</dd></div><div><dt>Test coupon</dt><dd>A small part printed first to check the holes on your printer.</dd></div><div><dt>18650 battery</dt><dd>A rechargeable lithium battery, a little larger than a regular battery.</dd></div><div><dt>Motor driver</dt><dd>A small board that lets the Arduino turn the wheel motors on and reverse them.</dd></div><div><dt>Encoder</dt><dd>A sensor that counts the motor’s rotations so the robot knows how far it has moved.</dd></div><div><dt>Sensor Shield</dt><dd>A board that plugs on top of the Arduino to make wiring the servos easier.</dd></div><div><dt>Chassis, fork, and cradle</dt><dd>Skeleton parts: the chassis is the base that carries the motors and boards; the fork and cradle hold and tilt the head.</dd></div><div><dt>IoU</dt><dd>A measure from 0 to 1 of how much two outlines overlap. Here, the robot’s outline and the reference drawing’s outline.</dd></div><div><dt>NC</dt><dd>Not confirmed: a component measurement with no official source, which you check on your own part.</dd></div></dl>
+</div></section>
+
+<div id="tecnico" class="techhead"><div class="wrap">
+  <span class="chip">Technical section</span>
+  <h2>The kit: for anyone who wants to print, change measurements, or create another robot</h2>
+  <p class="sub">You don't need this section to understand what you've read above.</p>
+</div></div>
+<div class="techzone">
+
+<section id="oque"><div class="wrap">
+  <span class="chip">What the kit is</span>
+  <h2>Parts generated from code, not drawn by hand</h2>
+  <p class="sub">Everything comes from a file of measurements. If you change the servo or your printer’s clearance, change one number and generate it again.</p>
+  <div class="grid g3">
+    <div class="card"><h3>📐 A file of measurements</h3><p><code>comum/cad/parametros.py</code> stores clearances, measurements for each component (with the source next to it), and the shape of each robot.</p></div>
+    <div class="card"><h3>🔍 Verifier with 11 tests</h3><p><code>comum/cad/verificar.py</code> reads the exported STL files and rejects open parts, parts that are too large, thin walls, parts that intersect, parts that cannot fit into place, robots that tip over, and parts that would need support without warning you.</p></div>
+    <div class="card"><h3>🗂️ One folder per robot</h3><p>Each robot lives in its own folder inside <code>projetos/</code>, with the model, STL files, build plates, documents, and zip file. Shared files go in <code>comum/</code>.</p></div>
+  </div>
+</div></section>
+
+<section id="fluxo"><div class="wrap">
+  <span class="chip">How it works</span>
+  <h2>From measurements to print files</h2>
+  <p class="sub">For the animal robots, the skin comes from a 3D mesh generated from the reference drawing; holes, pockets, and cuts are exact operations applied on top of it.</p>
+  <div class="flow">
+    <span>comum/cad/parametros.py</span><span class="arr">→</span>
+    <span>comum/cad/gerar.py</span><span class="arr">→</span>
+    <span>projetos/&lt;robô&gt;/stl + 3mf + montagem.json</span><span class="arr">→</span>
+    <span>comum/cad/verificar.py</span><span class="arr">→</span>
+    <span>comum/cad/renders.sh</span>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>Generate</h3><p>Creates STL and 3MF files for each part, already oriented for printing, the complete assembly (<code>montagem.glb</code>), and the build plate layouts.</p></div>
+    <div class="card"><h3>Check</h3><p>Assembles the robot from the files, moves the joints to their limits, measures overlaps by shared volume, rebuilds the assembly part by part, and measures the unsupported area of each part.</p></div>
+    <div class="card"><h3>Render</h3><p>Blender produces the images in this guide: assembled robot, four views, exploded view, skeleton, build plates, and overhang maps.</p></div>
+  </div>
+</div></section>
+
+<section id="pre"><div class="wrap">
+  <span class="chip">Prerequisites</span>
+  <h2>What you need</h2>
+  <p class="sub">You don't need to install anything to print and assemble. Python and Blender are only for those who will modify the project.</p>
+  <div class="grid g3">
+    <div class="card"><h3>For printing</h3><p>Printer with a 256 mm build plate (the project was sized for the Bambu Lab A1; the largest part is 197 mm), PLA and PETG filament, a slicer such as Bambu Studio, and the components in the robot's shopping list.</p></div>
+    <div class="card"><h3>For assembly and wiring</h3><p>Soldering iron, multimeter, small screwdrivers, and calipers. The full tool list, with estimated prices, is at the end of each robot's shopping list.</p></div>
+    <div class="card"><h3>To modify the project</h3><p>Python 3.12 or newer and git, to generate the parts again. Blender 4, only to recreate the images.</p><pre><span class="c"># check if you already have it</span>
+<span class="k">python3</span> --version
+<span class="k">git</span> --version
+<span class="k">blender</span> --version</pre></div>
+  </div>
+</div></section>
+
+<section id="guia"><div class="wrap">
+  <span class="chip">User guide · step by step</span>
+  <h2>Download, print, and assemble</h2>
+  <p class="sub">The first two steps are the same for all four robots. The third takes you to your robot’s page. The fourth is only for those who want to change dimensions.</p>
+
+  <div class="step"><div class="b">1</div><div>
+    <h3>Download your robot's files</h3><p>Each robot has a zip with the STL files, the 3MF build plates, the Arduino program, and the guides. If you only want to print, download the zip, extract it, and open the files in your slicer: you don't need a terminal or Python.</p>
+    <div class="zips"><a class="btn ghost" href="https://github.com/inematds/robos-impressos/raw/main/projetos/dino/dino-stl.zip">🦖 Dinosaur <small>(13 MB)</small></a><a class="btn ghost" href="https://github.com/inematds/robos-impressos/raw/main/projetos/capivara/capivara-stl.zip">🦫 Capybara <small>(15 MB)</small></a><a class="btn ghost" href="https://github.com/inematds/robos-impressos/raw/main/projetos/cubo/cubo-stl.zip">🤖 Square desktop robot <small>(0.6 MB)</small></a><a class="btn ghost" href="https://github.com/inematds/robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip">🤖 Square robot on wheels <small>(0.9 MB)</small></a></div>
+    <p class="mini">If you plan to change dimensions and generate the parts again, you can clone the entire repository in a terminal:</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/robos-impressos.git</span>
+<span class="k">cd</span> robos-impressos
+<span class="k">ls</span> projetos/dino/stl projetos/capivara/stl projetos/cubo/stl projetos/cubo-rodas/stl comum/pecas/stl</pre>
+  </div></div>
+  <div class="step"><div class="b">2</div><div>
+    <h3>Print the test part</h3><p>The coupon is the same file for all four robots and is included in each zip. The drawing below shows each hole from above. Next to the micro servo window are three threaded insert holes (3.9, 4.0, and 4.1 mm) and, at the tip, the yellow motor shaft hole. The other row has four screw holes: M3 with a clearance fit, M3 that cuts a thread into the plastic (M3* in the drawing), M2.5, and M2. The project uses the 4.0 mm hole, the middle one, marked with a small dimple (● in the drawing). The M3 threaded insert must fit snugly and sit flush with the surface. None of the three pin sockets shown in the drawing are used by any of the four robots. For the square robots, only the threaded insert and M3 screw holes matter: each robot's page tells you what to test on it. If the neighboring hole works better, adjust the clearance in <code>comum/cad/parametros.py</code>, in the <code>FOLGA</code> block, and generate the parts again in step 4.</p>
+<pre><span class="c"># open this file in the slicer</span>
+comum/pecas/stl/comum-teste-encaixe.stl</pre>
+    <a href="../assets/teste-encaixe.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="../assets/teste-encaixe.png" alt="Drawing of the test piece from above, with the measurement of each hole" style="max-width:640px;background:#fff"></a>
+    <p class="mini">tap the drawing to enlarge</p>
+    <p class="mini"><a href="https://github.com/inematds/robos-impressos/blob/main/comum/pecas/stl/comum-teste-encaixe.stl">view the test part on GitHub (download button on the page)</a></p>
+  </div></div>
+  <div class="step"><div class="b">3</div><div>
+    <h3>Buy, print, assemble, and wire using your robot's page</h3><p>From here on, each robot has its own path: shopping list with cautions, build plate order, settings for each part, workbench prep steps, step-by-step assembly, and wire-by-wire connections. The two tables at the end of this section take you straight to each part.</p>
+  </div></div>
+  <div class="step"><div class="b">4</div><div>
+    <h3>Generate and check (only if you changed any dimensions)</h3><p>The first command recreates all the parts; the second runs the 11 tests and exits with an error if any fail.</p>
+<pre><span class="k">python3</span> -m venv .venv
+<span class="k">.venv/bin/pip</span> install -r requirements.txt
+<span class="c"># takes a few minutes</span>
+<span class="k">.venv/bin/python</span> comum/cad/gerar.py todos
+<span class="k">.venv/bin/python</span> comum/cad/verificar.py todos</pre>
+    <p class="mini">These commands are for Linux and macOS. On Windows, use <code>python</code> instead of <code>python3</code>, <code>dir</code> instead of <code>ls</code>, <code>.venv\Scripts\pip</code> instead of <code>.venv/bin/pip</code>, and <code>.venv\Scripts\python</code> instead of <code>.venv/bin/python</code>.</p>
+  </div></div>
+
+  <h3 class="sep3" id="pecas">Parts and build plates for each robot</h3>
+  <p class="sub">The parts table, with orientation, supports, walls, and infill, and the build plate order are on the robot's page.</p>
+  <p class="arraste">↔ on mobile, drag the table sideways</p>
+  <div class="tabela-wrap"><table class="tabela">
+<thead><tr><th>Robot</th><th>Printed parts</th><th>Different parts</th><th>Build plates (prints)</th><th>Print without supports</th><th>Need supports</th><th>See on the page</th></tr></thead>
+<tbody>
+<tr><td>Dinosaur</td><td>34</td><td>33</td><td>12</td><td>27</td><td>6</td><td><a href="dino/#imprimir">parts and build plates</a> · <a href="dino/#balancos">overhang map</a></td></tr>
+<tr><td>Capybara</td><td>32</td><td>29</td><td>11</td><td>23</td><td>6</td><td><a href="capivara/#imprimir">parts and build plates</a> · <a href="capivara/#balancos">overhang map</a></td></tr>
+<tr><td>Square desktop robot</td><td>15</td><td>12</td><td>7</td><td>12</td><td>0</td><td><a href="cubo/#imprimir">parts and build plates</a> · <a href="cubo/#balancos">overhang map</a></td></tr>
+<tr><td>Square robot on wheels</td><td>19</td><td>15</td><td>8</td><td>15</td><td>0</td><td><a href="cubo-rodas/#imprimir">parts and build plates</a> · <a href="cubo-rodas/#balancos">overhang map</a></td></tr>
+</tbody></table></div>
+  <h3 class="sep3" id="compras">Shopping list for each robot</h3>
+  <p class="sub">Each robot has its own list, with only the items it uses: quantity, purpose, estimated price range, and search link.</p>
+  <p class="arraste">↔ on mobile, drag the table sideways</p>
+  <div class="tabela-wrap"><table class="tabela">
+<thead><tr><th>Robot</th><th>Phase 1 parts (R$)</th><th>Starting from scratch (R$)</th><th>Filament only (R$)</th><th>See on the page</th></tr></thead>
+<tbody>
+<tr><td>Dinosaur</td><td>889–1953</td><td>1273–2918</td><td>170–290</td><td><a href="dino/#comprar">shopping list</a> · <a href="dino/#energia">wiring</a></td></tr>
+<tr><td>Capybara</td><td>856–1857</td><td>1240–2822</td><td>170–290</td><td><a href="capivara/#comprar">shopping list</a> · <a href="capivara/#energia">wiring</a></td></tr>
+<tr><td>Square desktop robot</td><td>886–1891</td><td>1270–2856</td><td>170–290</td><td><a href="cubo/#comprar">shopping list</a> · <a href="cubo/#energia">wiring</a></td></tr>
+<tr><td>Square robot on wheels</td><td>1353–2944</td><td>1737–3909</td><td>170–290</td><td><a href="cubo-rodas/#comprar">shopping list</a> · <a href="cubo-rodas/#energia">wiring</a></td></tr>
+</tbody></table></div>
+  <p class="nota">Price ranges in reais, totaled from each robot's list. This is an estimate, not a quote: each list says which prices were seen in stores and which are just for reference.</p>
+  <p class="nota">Take care with 18650 batteries: they are lithium batteries. Use a proper holder and charger, don't let the terminals touch metal, and don't charge them unattended, especially with children nearby.</p>
+</div></section>
+
+<section id="exemplos"><div class="wrap">
+  <span class="chip">Examples</span>
+  <h2>What the robots look like</h2>
+  <p class="sub">Renders generated by the project itself, without the phase 2 components.</p>
+  <div class="ex">
+    <figure><img loading="lazy" src="../assets/dino-vistas.jpg" alt="Render of the assembled dinosaur, in four views"><figcaption>Dinosaur in four views</figcaption></figure>
+    <figure><img loading="lazy" src="../assets/capivara-vistas.jpg" alt="Render of the assembled capybara, in four views"><figcaption>Capybara in four views</figcaption></figure>
+    <figure><img loading="lazy" src="../assets/cubo-vistas.jpg" alt="Render of the assembled square desktop robot, in four views"><figcaption>Square desktop robot in four views</figcaption></figure>
+    <figure><img loading="lazy" src="../assets/cubo_rodas-vistas.jpg" alt="Render of the assembled square robot on wheels, in four views"><figcaption>Square robot on wheels in four views</figcaption></figure>
+  </div>
+  <h3 class="sep3">Verifier output</h3>
+  <p class="sub">What the script prints for each robot, in Portuguese. Each robot’s page repeats its output.</p>
+  <details class="dobra"><summary>Show or hide the output for all four robots</summary>
+<pre class="saida">== verificação: dino
+  [PASSOU] 1 contagem: 33 peças distintas, 34 no total (esperado 34); faltando 0; sobrando 0
+  [PASSOU] 2 malha: 33 STL fechados, 1 corpo cada
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 194.1 mm (corpo)
+  [PASSOU] 4 parede: corpo 2.27–2.62 mm; gola 2.89–9.75 mm; cabeça 2.31–2.55 mm (mínimo exigido 2.0)
+  [PASSOU] 5 interferência: 59 sólidos (33 impressos + 26 componentes), 12 poses, 0 sobreposições; 2 encaixe(s) previsto(s) fora da conta: motor-tt-dir x roda-dir (eixo do motor entra no cubo da roda); motor-tt-esq x roda-esq (eixo do motor entra no cubo da roda)
+  [PASSOU] 6 teste negativo: 'chassi' deslocada 3 mm em X → 15 sobreposições acusadas (tem que ser &gt; 0)
+  [PASSOU] 7 peça solta: as 33 peças montadas encostam (≤ 1.5 mm) em outra
+  [PASSOU] 8 equilíbrio: massa estimada 1597 g; CG neutro em x=-0.3 y=-18.7 z=108.2 mm, margem 18.7 mm (tomba com 10°); pior pose 'tilt-baixo': margem 14.9 mm (8°); mínimo exigido 10 mm
+  [PASSOU] 9 caminho: 31 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
+  [PASSOU] 10 imprimibilidade: 33 peças distintas: 27 saem sem suporte; 6 com suporte declarado: cranio (12051 mm² = 9.8 %, ponte de 65 mm, 2 ponto(s) no ar), corpo (2514 mm² = 2.2 %, ponte de 20 mm, 2 ponto(s) no ar), traseira (1596 mm² = 2.4 %, ponte de 24 mm, 1 ponto(s) no ar), garfo-pescoco (1488 mm² = 16.1 %, ponte de 21 mm), berco-tilt (516 mm² = 7.0 %, ponte de 21 mm), mandibula (455 mm² = 4.9 %); 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
+  [PASSOU] 11 negativo impr.: 'chassi' na orientação declarada: 158 mm² sem apoio (limite 163); girada 180° em X → 11537 mm² = 14.1 % (acusou; tem que acusar)
+== verificação: capivara
+  [PASSOU] 1 contagem: 29 peças distintas, 32 no total (esperado 32); faltando 0; sobrando 0
+  [PASSOU] 2 malha: 29 STL fechados, 1 corpo cada
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 197.0 mm (corpo)
+  [PASSOU] 4 parede: corpo 2.29–2.75 mm; gola 3.38–8.27 mm; cabeça 2.27–2.73 mm (mínimo exigido 2.0)
+  [PASSOU] 5 interferência: 56 sólidos (31 impressos + 25 componentes), 8 poses, 0 sobreposições; 2 encaixe(s) previsto(s) fora da conta: motor-tt-dir x roda-dir (eixo do motor entra no cubo da roda); motor-tt-esq x roda-esq (eixo do motor entra no cubo da roda)
+  [PASSOU] 6 teste negativo: 'chassi' deslocada 3 mm em X → 13 sobreposições acusadas (tem que ser &gt; 0)
+  [PASSOU] 7 peça solta: as 31 peças montadas encostam (≤ 1.5 mm) em outra
+  [PASSOU] 8 equilíbrio: massa estimada 1714 g; CG neutro em x=0.4 y=25.1 z=110.4 mm, margem 25.1 mm (tomba com 13°); pior pose 'pan+tilt-cima': margem 17.7 mm (9°); mínimo exigido 10 mm
+  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
+  [PASSOU] 10 imprimibilidade: 29 peças distintas: 23 saem sem suporte; 6 com suporte declarado: cranio (20415 mm² = 12.0 %), garfo-pescoco (1488 mm² = 16.1 %, ponte de 21 mm), corpo (1306 mm² = 1.0 %, 4 ponto(s) no ar), berco-tilt (516 mm² = 7.0 %, ponte de 21 mm), mandibula (236 mm² = 2.1 %, ponte de 71 mm), porta (111 mm² = 0.5 %); 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
+  [PASSOU] 11 negativo impr.: 'chassi' na orientação declarada: 84 mm² sem apoio (limite 166); girada 180° em X → 11522 mm² = 13.9 % (acusou; tem que acusar)
+== verificação: cubo
+  [PASSOU] 1 contagem: 12 peças distintas, 15 no total (esperado 15); faltando 0; sobrando 0
+  [PASSOU] 2 malha: 12 STL fechados, 1 corpo cada
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 158.0 mm (base)
+  [PASSOU] 4 parede: modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)
+  [PASSOU] 5 interferência: 28 sólidos (14 impressos + 14 componentes), 10 poses, 0 sobreposições; 1 encaixe(s) previsto(s) fora da conta: engrenagem-servo x servo-pan MG996R (horn do servo fica no rebaixo da engrenagem)
+  [PASSOU] 6 teste negativo: 'quadro-cabeca' deslocada 3 mm em X → 2 sobreposições acusadas (tem que ser &gt; 0)
+  [PASSOU] 7 peça solta: as 14 peças montadas encostam (≤ 1.5 mm) em outra
+  [PASSOU] 8 equilíbrio: massa estimada 1147 g; CG neutro em x=1.3 y=0.7 z=76.1 mm, margem 69.3 mm (tomba com 42°); pior pose 'pan+170+tilt-baixo': margem 57.5 mm (38°); mínimo exigido 10 mm
+  [PASSOU] 9 caminho: 21 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
+  [PASSOU] 10 imprimibilidade: 12 peças distintas: 12 saem sem suporte; 0 com suporte declarado; 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
+  [PASSOU] 11 negativo impr.: 'tampa-base' na orientação declarada: 0 mm² sem apoio (limite 96); girada 180° em X → 21240 mm² = 44.0 % (acusou; tem que acusar)
+== verificação: cubo_rodas
+  [PASSOU] 1 contagem: 15 peças distintas, 19 no total (esperado 19); faltando 0; sobrando 0
+  [PASSOU] 2 malha: 15 STL fechados, 1 corpo cada
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 182.0 mm (base-rodas)
+  [PASSOU] 4 parede: modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)
+  [PASSOU] 5 interferência: 41 sólidos (18 impressos + 23 componentes), 11 poses, 0 sobreposições; 1 encaixe(s) previsto(s) fora da conta: engrenagem-servo x servo-pan MG996R (horn do servo fica no rebaixo da engrenagem)
+  [PASSOU] 6 teste negativo: 'quadro-cabeca' deslocada 3 mm em X → 2 sobreposições acusadas (tem que ser &gt; 0)
+  [PASSOU] 7 peça solta: as 18 peças montadas encostam (≤ 1.5 mm) em outra
+  [PASSOU] 8 equilíbrio: massa estimada 2214 g; CG neutro em x=1.0 y=-41.1 z=127.4 mm, margem 41.1 mm (tomba com 18°); pior pose 'pan+170+tilt-baixo': margem 37.6 mm (17°); mínimo exigido 10 mm
+  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
+  [PASSOU] 10 imprimibilidade: 15 peças distintas: 15 saem sem suporte; 0 com suporte declarado; 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
+  [PASSOU] 11 negativo impr.: 'deck' na orientação declarada: 0 mm² sem apoio (limite 106); girada 180° em X → 19084 mm² = 36.1 % (acusou; tem que acusar)</pre>
+  </details>
+</div></section>
+
+<section id="fase2"><div class="wrap">
+  <span class="chip">Ready for phase 2</span>
+  <h2>There is already a place for everything</h2>
+  <p class="sub">Phase 2 (listening, speaking, seeing, walking without bumping into things, knowing where it is) has not been built. The mechanical design already has space, holes, and cable routing.</p>
+  <div class="grid g3">
+    <div class="card"><h3>👀 On the animals, the sensors are in the eyes</h3><p>The pupil is a separate part with a pocket behind it: a camera on one side, a distance sensor on the other. On the square robots, the camera sits above the screen.</p></div>
+    <div class="card"><h3>🎙️ No technical holes on the front</h3><p>Microphones in the nostrils or under the head, a speaker with no visible grille, sensors behind details the robot already has. Screws only underneath, behind, or inside.</p></div>
+    <div class="card"><h3>🔗 The two boards communicate over 3 wires</h3><p>A serial connection links the Raspberry Pi and the Arduino in all four robots. The Arduino controls servos and motors; the Raspberry Pi handles voice, camera, and decisions.</p></div>
+  </div>
+  <p class="nota">What already has a place in each robot, and what to buy for phase 2, is on its page: <a href="dino/#fase2">Dinosaur</a>, <a href="capivara/#fase2">Capybara</a>, <a href="cubo/#fase2">Square desktop robot</a>, <a href="cubo-rodas/#fase2">Square robot on wheels</a>.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <span class="chip">Roadmap</span>
+  <h2>Where the project stands</h2>
+  <p class="sub">No dates promised.</p>
+  <div class="phase"><div class="tag">Done</div><div class="d"><strong>Phase 1 on the computer</strong><span>Four robots generated with code and verified by script, with renders, shopping lists, a print guide, and a wiring diagram.</span></div></div>
+  <div class="phase"><div class="tag">To do</div><div class="d"><strong>Print, assemble, and connect</strong><span>Print the test coupon, measure the actual components, correct the dimensions without a power supply, assemble the first robot, and test the electrical system on the workbench.</span></div></div>
+  <div class="phase"><div class="tag">Phase 2</div><div class="d"><strong>Program, voice, vision, and AI</strong><span>Servo and motor programming, voice control, camera, sensors, and navigation around the house.</span></div></div>
+</div></section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
+    <p style="margin-top:18px">robos-impressos · v1.1.2 · phase 1: printed, assembled, and connected body · digital prototype, not yet printed ·
+      <a href="https://github.com/inematds/robos-impressos">inematds/robos-impressos</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+  </div>
+</footer>
+<a class="topo" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+<script>(function(){var t=document.querySelector(".topo");function f(){t.style.display=window.scrollY>700?"block":"none"}f();window.addEventListener("scroll",f,{passive:true})})()</script>
+
+<script>
+  (function(){
+    var KEY='robos-impressos-theme'; // troque robos-impressos pelo nome do projeto
+    var b=document.body, t=document.getElementById('themeToggle');
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      localStorage.setItem(KEY, light?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>

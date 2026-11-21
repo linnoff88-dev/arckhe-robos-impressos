@@ -1,0 +1,909 @@
+{
+ "protocolo": {
+  "versao": 1,
+  "projecao": "ortografica",
+  "altura_px": 400,
+  "busca_az_graus": 25,
+  "passo_az_graus": 5,
+  "busca_el_graus": [
+   -10,
+   -5,
+   0,
+   5,
+   10
+  ],
+  "alinhamento": "caixa da silhueta: mesma altura, base na mesma linha, centro horizontal coincidente",
+  "iou_ajustado": "secundario: melhor IoU com escala 0,88–1,12 e deslocamento de ate 12% (x) e 6% (y) da altura",
+  "pecas": "pecas impressas (todas as copias de para_montagem) + componentes roda*/esfera*; sem fase 2; pose neutra"
+ },
+ "angulos_nominais": {
+  "dino": [
+   {
+    "nome": "frente",
+    "recorte": [
+     0,
+     0,
+     622,
+     622
+    ],
+    "az": 0,
+    "el": 15
+   },
+   {
+    "nome": "tres-quartos-a",
+    "recorte": [
+     632,
+     0,
+     1254,
+     622
+    ],
+    "az": -45,
+    "el": 15
+   },
+   {
+    "nome": "tres-quartos-b",
+    "recorte": [
+     0,
+     632,
+     622,
+     1254
+    ],
+    "az": -40,
+    "el": 15
+   },
+   {
+    "nome": "lado",
+    "recorte": [
+     632,
+     632,
+     1254,
+     1254
+    ],
+    "az": -75,
+    "el": 15
+   }
+  ],
+  "capivara": [
+   {
+    "nome": "frente",
+    "recorte": [
+     0,
+     0,
+     651,
+     598
+    ],
+    "az": 0,
+    "el": 15
+   },
+   {
+    "nome": "tres-quartos",
+    "recorte": [
+     661,
+     0,
+     1312,
+     598
+    ],
+    "az": -45,
+    "el": 15
+   },
+   {
+    "nome": "lado",
+    "recorte": [
+     0,
+     606,
+     651,
+     1199
+    ],
+    "az": -80,
+    "el": 15
+   },
+   {
+    "nome": "costas",
+    "recorte": [
+     661,
+     606,
+     1312,
+     1199
+    ],
+    "az": 180,
+    "el": 15
+   }
+  ],
+  "cubo": [
+   {
+    "nome": "tres-quartos",
+    "recorte": [
+     0,
+     0,
+     220,
+     220
+    ],
+    "az": 35,
+    "el": 22
+   }
+  ]
+ },
+ "resultados": {
+  "cubo": {
+   "antes": {
+    "referencia": "cubo",
+    "origem": ".preview/v102/pecas/cubo",
+    "data": "2026-11-14",
+    "nota": "tag v1.0.2",
+    "triangulos": 21258,
+    "entram": [
+     "base x1",
+     "tampa-base x1",
+     "porta-traseira x1",
+     "tubo-pescoco x1",
+     "engrenagem-servo x1",
+     "garfo x1",
+     "quadro-cabeca x1",
+     "cabeca-corpo x1",
+     "cabeca-face x1",
+     "espacador-pi x4"
+    ],
+    "vistas": [
+     {
+      "vista": "tres-quartos",
+      "az_nominal": 35,
+      "el_nominal": 22,
+      "az": 10,
+      "el": 32,
+      "iou": 0.7554,
+      "iou_ajustado": 0.7735,
+      "ajuste_escala": 1.06,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": true,
+      "el_no_limite_da_busca": true
+     }
+    ],
+    "media": 0.7554,
+    "media_ajustado": 0.7735
+   },
+   "depois": {
+    "referencia": "cubo",
+    "origem": "projetos/cubo",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 23758,
+    "entram": [
+     "base x1",
+     "tampa-base x1",
+     "porta-traseira x1",
+     "tubo-pescoco x1",
+     "engrenagem-pescoco x1",
+     "engrenagem-servo x1",
+     "garfo x1",
+     "quadro-cabeca x1",
+     "cabeca-corpo x1",
+     "cabeca-face x1",
+     "espacador-pi x4"
+    ],
+    "vistas": [
+     {
+      "vista": "tres-quartos",
+      "az_nominal": 35,
+      "el_nominal": 22,
+      "az": 30,
+      "el": 12,
+      "iou": 0.7966,
+      "iou_ajustado": 0.8049,
+      "ajuste_escala": 1.03,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     }
+    ],
+    "media": 0.7966,
+    "media_ajustado": 0.8049
+   }
+  },
+  "dino": {
+   "antes": {
+    "referencia": "dino",
+    "origem": ".preview/v102/pecas/dino",
+    "data": "2026-11-14",
+    "nota": "tag v1.0.2",
+    "triangulos": 387474,
+    "entram": [
+     "torso-frente x1",
+     "torso-costas x1",
+     "barriga x1",
+     "crista-costas x1",
+     "pino-guia x4",
+     "perna-dir x1",
+     "perna-esq x1",
+     "unha x6",
+     "cauda x1",
+     "crista-cauda x1",
+     "cranio x1",
+     "mandibula x1",
+     "mesa-cabeca x1",
+     "crista-cabeca x1",
+     "olho x1",
+     "olho-esq x1",
+     "iris x1",
+     "iris-esq x1",
+     "pupila x1",
+     "pupila-esq x1",
+     "bucha-eixo x1",
+     "braco-dir x1",
+     "braco-esq x1",
+     "chassi x1",
+     "capa-esfera x1",
+     "bandeja-uno x1",
+     "bandeja-pi x1",
+     "garfo-pescoco x1",
+     "berco-tilt x1",
+     "componente roda-dir x1",
+     "componente roda-esq x1",
+     "componente esfera-apoio x1"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 0,
+      "el": 15,
+      "iou": 0.8745,
+      "iou_ajustado": 0.8754,
+      "ajuste_escala": 0.97,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-a",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -65,
+      "el": 20,
+      "iou": 0.8078,
+      "iou_ajustado": 0.8165,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-b",
+      "az_nominal": -40,
+      "el_nominal": 15,
+      "az": -45,
+      "el": 25,
+      "iou": 0.7868,
+      "iou_ajustado": 0.8239,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -75,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 20,
+      "iou": 0.7857,
+      "iou_ajustado": 0.7885,
+      "ajuste_escala": 0.97,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     }
+    ],
+    "media": 0.8137,
+    "media_ajustado": 0.8261
+   },
+   "malha-dino-hy2mv-fl-s1": {
+    "referencia": "dino",
+    "origem": "referencia/malhas/dino-hy2mv-fl-s1.glb",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 915534,
+    "entram": [
+     "dino-hy2mv-fl-s1.glb (915534 triângulos, cima +y, frente +z)"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 0,
+      "el": 20,
+      "iou": 0.9304,
+      "iou_ajustado": 0.9348,
+      "ajuste_escala": 1.03,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-a",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -55,
+      "el": 15,
+      "iou": 0.8662,
+      "iou_ajustado": 0.8697,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-b",
+      "az_nominal": -40,
+      "el_nominal": 15,
+      "az": -45,
+      "el": 20,
+      "iou": 0.8974,
+      "iou_ajustado": 0.8974,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -75,
+      "el_nominal": 15,
+      "az": -55,
+      "el": 5,
+      "iou": 0.869,
+      "iou_ajustado": 0.869,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     }
+    ],
+    "media": 0.8907,
+    "media_ajustado": 0.8927
+   },
+   "malha-dino-hy2mv-fl-s2": {
+    "referencia": "dino",
+    "origem": "referencia/malhas/dino-hy2mv-fl-s2.glb",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 928362,
+    "entram": [
+     "dino-hy2mv-fl-s2.glb (928362 triângulos, cima +y, frente +z)"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 0,
+      "el": 15,
+      "iou": 0.9418,
+      "iou_ajustado": 0.9418,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-a",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -55,
+      "el": 15,
+      "iou": 0.8876,
+      "iou_ajustado": 0.8876,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-b",
+      "az_nominal": -40,
+      "el_nominal": 15,
+      "az": -50,
+      "el": 20,
+      "iou": 0.8893,
+      "iou_ajustado": 0.8893,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -75,
+      "el_nominal": 15,
+      "az": -75,
+      "el": 10,
+      "iou": 0.8703,
+      "iou_ajustado": 0.8838,
+      "ajuste_escala": 0.97,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     }
+    ],
+    "media": 0.8972,
+    "media_ajustado": 0.9006
+   },
+   "depois": {
+    "referencia": "dino",
+    "origem": "projetos/dino",
+    "data": "2026-11-15",
+    "nota": "",
+    "triangulos": 388556,
+    "entram": [
+     "barriga x1",
+     "dedo-dir-1 x1",
+     "dedo-dir-2 x1",
+     "dedo-dir-3 x1",
+     "dedo-esq-1 x1",
+     "dedo-esq-2 x1",
+     "dedo-esq-3 x1",
+     "mancha-dir x1",
+     "mancha-esq x1",
+     "braco-dir x1",
+     "braco-esq x1",
+     "cubo-braco x2",
+     "corpo x1",
+     "traseira x1",
+     "gola x1",
+     "crista-costas x1",
+     "cranio x1",
+     "mandibula x1",
+     "mesa-cabeca x1",
+     "crista-cabeca x1",
+     "olho x1",
+     "olho-esq x1",
+     "iris x1",
+     "iris-esq x1",
+     "pupila x1",
+     "pupila-esq x1",
+     "chassi x1",
+     "capa-esfera x1",
+     "bandeja-pi x1",
+     "bandeja-uno x1",
+     "garfo-pescoco x1",
+     "berco-tilt x1",
+     "componente roda-dir x1",
+     "componente roda-esq x1",
+     "componente esfera-apoio x1"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 5,
+      "el": 10,
+      "iou": 0.9105,
+      "iou_ajustado": 0.9105,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-a",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -55,
+      "el": 15,
+      "iou": 0.8735,
+      "iou_ajustado": 0.8735,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "tres-quartos-b",
+      "az_nominal": -40,
+      "el_nominal": 15,
+      "az": -50,
+      "el": 20,
+      "iou": 0.8624,
+      "iou_ajustado": 0.8624,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -75,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 10,
+      "iou": 0.8417,
+      "iou_ajustado": 0.8485,
+      "ajuste_escala": 0.97,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     }
+    ],
+    "media": 0.872,
+    "media_ajustado": 0.8737
+   }
+  },
+  "capivara": {
+   "antes": {
+    "referencia": "capivara",
+    "origem": ".preview/v102/pecas/capivara",
+    "data": "2026-11-14",
+    "nota": "tag v1.0.2",
+    "triangulos": 381386,
+    "entram": [
+     "torso-frente x1",
+     "torso-costas x1",
+     "barriga x1",
+     "bandana-frente x1",
+     "bandana-costas x1",
+     "mao x2",
+     "pino-guia x4",
+     "coxa-dir x1",
+     "coxa-esq x1",
+     "aro x2",
+     "pata-dir x1",
+     "pata-esq x1",
+     "rabo x1",
+     "cranio x1",
+     "mandibula x1",
+     "focinho x1",
+     "mesa-cabeca x1",
+     "orelha x2",
+     "topete x1",
+     "olho x1",
+     "olho-esq x1",
+     "iris x1",
+     "iris-esq x1",
+     "pupila x1",
+     "pupila-esq x1",
+     "bucha-eixo x1",
+     "chassi x1",
+     "capa-esfera x1",
+     "bandeja-uno x1",
+     "bandeja-pi x1",
+     "garfo-pescoco x1",
+     "berco-tilt x1",
+     "componente roda-dir x1",
+     "componente roda-esq x1",
+     "componente esfera-apoio x1"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 10,
+      "el": 5,
+      "iou": 0.7834,
+      "iou_ajustado": 0.8043,
+      "ajuste_escala": 1.06,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "tres-quartos",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 10,
+      "iou": 0.7842,
+      "iou_ajustado": 0.7859,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": true,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -80,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 10,
+      "iou": 0.7361,
+      "iou_ajustado": 0.7365,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "costas",
+      "az_nominal": 180,
+      "el_nominal": 15,
+      "az": 170,
+      "el": 5,
+      "iou": 0.8034,
+      "iou_ajustado": 0.818,
+      "ajuste_escala": 1.06,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     }
+    ],
+    "media": 0.7768,
+    "media_ajustado": 0.7862
+   },
+   "malha-capivara-hy2mv-flb-s1": {
+    "referencia": "capivara",
+    "origem": "referencia/malhas/capivara-hy2mv-flb-s1.glb",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 1048906,
+    "entram": [
+     "capivara-hy2mv-flb-s1.glb (1048906 triângulos, cima +y, frente +z)"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": -5,
+      "el": 5,
+      "iou": 0.9359,
+      "iou_ajustado": 0.9359,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "tres-quartos",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -45,
+      "el": 5,
+      "iou": 0.9007,
+      "iou_ajustado": 0.9007,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -80,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 10,
+      "iou": 0.9169,
+      "iou_ajustado": 0.9169,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "costas",
+      "az_nominal": 180,
+      "el_nominal": 15,
+      "az": 185,
+      "el": 10,
+      "iou": 0.9234,
+      "iou_ajustado": 0.9239,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     }
+    ],
+    "media": 0.9192,
+    "media_ajustado": 0.9194
+   },
+   "malha-capivara-hy2mv-flb-s2": {
+    "referencia": "capivara",
+    "origem": "referencia/malhas/capivara-hy2mv-flb-s2.glb",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 1022438,
+    "entram": [
+     "capivara-hy2mv-flb-s2.glb (1022438 triângulos, cima +y, frente +z)"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 0,
+      "el": 5,
+      "iou": 0.9428,
+      "iou_ajustado": 0.9428,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "tres-quartos",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -45,
+      "el": 5,
+      "iou": 0.9109,
+      "iou_ajustado": 0.9109,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -80,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 10,
+      "iou": 0.925,
+      "iou_ajustado": 0.925,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "costas",
+      "az_nominal": 180,
+      "el_nominal": 15,
+      "az": 180,
+      "el": 10,
+      "iou": 0.9274,
+      "iou_ajustado": 0.9274,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     }
+    ],
+    "media": 0.9265,
+    "media_ajustado": 0.9265
+   },
+   "depois": {
+    "referencia": "capivara",
+    "origem": "projetos/capivara",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 442708,
+    "entram": [
+     "rabo x1",
+     "mao-dir x1",
+     "mao-esq x1",
+     "avental x1",
+     "aro x2",
+     "miolo x2",
+     "corpo x1",
+     "porta x1",
+     "gola x1",
+     "cranio x1",
+     "mandibula x1",
+     "mesa-cabeca x1",
+     "olho x1",
+     "olho-esq x1",
+     "iris x1",
+     "iris-esq x1",
+     "pupila x1",
+     "pupila-esq x1",
+     "focinho x1",
+     "orelha-dir x1",
+     "orelha-esq x1",
+     "topete x1",
+     "chassi x1",
+     "capa-esfera x2",
+     "bandeja-pi x1",
+     "bandeja-uno x1",
+     "garfo-pescoco x1",
+     "berco-tilt x1",
+     "componente roda-dir x1",
+     "componente esfera-dir x1",
+     "componente roda-esq x1",
+     "componente esfera-esq x1"
+    ],
+    "vistas": [
+     {
+      "vista": "frente",
+      "az_nominal": 0,
+      "el_nominal": 15,
+      "az": 0,
+      "el": 5,
+      "iou": 0.9438,
+      "iou_ajustado": 0.9438,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "tres-quartos",
+      "az_nominal": -45,
+      "el_nominal": 15,
+      "az": -45,
+      "el": 5,
+      "iou": 0.9078,
+      "iou_ajustado": 0.9078,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     },
+     {
+      "vista": "lado",
+      "az_nominal": -80,
+      "el_nominal": 15,
+      "az": -70,
+      "el": 10,
+      "iou": 0.9059,
+      "iou_ajustado": 0.9059,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     },
+     {
+      "vista": "costas",
+      "az_nominal": 180,
+      "el_nominal": 15,
+      "az": 190,
+      "el": 10,
+      "iou": 0.9247,
+      "iou_ajustado": 0.9247,
+      "ajuste_escala": 1.0,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": false
+     }
+    ],
+    "media": 0.9205,
+    "media_ajustado": 0.9205
+   }
+  },
+  "cubo_rodas": {
+   "depois": {
+    "referencia": "cubo",
+    "origem": "projetos/cubo-rodas",
+    "data": "2026-11-14",
+    "nota": "",
+    "triangulos": 37720,
+    "entram": [
+     "base-rodas x1",
+     "tampa-bateria x1",
+     "capa-esfera x1",
+     "flange-motor x2",
+     "deck x1",
+     "tronco x1",
+     "tubo-pescoco x1",
+     "engrenagem-pescoco x1",
+     "engrenagem-servo x1",
+     "garfo x1",
+     "quadro-cabeca x1",
+     "cabeca-corpo x1",
+     "cabeca-face x1",
+     "espacador-pi x4",
+     "componente roda-dir 85 mm x1",
+     "componente roda-esq 85 mm x1"
+    ],
+    "vistas": [
+     {
+      "vista": "tres-quartos",
+      "az_nominal": 35,
+      "el_nominal": 22,
+      "az": 45,
+      "el": 12,
+      "iou": 0.6692,
+      "iou_ajustado": 0.7092,
+      "ajuste_escala": 1.06,
+      "mascara_toca_borda": false,
+      "az_no_limite_da_busca": false,
+      "el_no_limite_da_busca": true
+     }
+    ],
+    "media": 0.6692,
+    "media_ajustado": 0.7092
+   }
+  }
+ }
+}

@@ -1,0 +1,2983 @@
+{
+ "modelo": "dino",
+ "testes": {
+  "1 contagem": {
+   "ok": true,
+   "texto": "33 peças distintas, 34 no total (esperado 34); faltando 0; sobrando 0"
+  },
+  "2 malha": {
+   "ok": true,
+   "texto": "33 STL fechados, 1 corpo cada"
+  },
+  "3 mesa": {
+   "ok": true,
+   "texto": "todas cabem em 256 x 256 x 256 mm; maior dimensão 194.1 mm (corpo)"
+  },
+  "4 parede": {
+   "ok": true,
+   "texto": "corpo 2.27–2.62 mm; gola 2.89–9.75 mm; cabeça 2.31–2.55 mm (mínimo exigido 2.0)"
+  },
+  "5 interferência": {
+   "ok": true,
+   "texto": "59 sólidos (33 impressos + 26 componentes), 12 poses, 0 sobreposições; 2 encaixe(s) previsto(s) fora da conta: motor-tt-dir x roda-dir (eixo do motor entra no cubo da roda); motor-tt-esq x roda-esq (eixo do motor entra no cubo da roda)"
+  },
+  "6 teste negativo": {
+   "ok": true,
+   "texto": "'chassi' deslocada 3 mm em X → 15 sobreposições acusadas (tem que ser > 0)"
+  },
+  "7 peça solta": {
+   "ok": true,
+   "texto": "as 33 peças montadas encostam (≤ 1.5 mm) em outra"
+  },
+  "8 equilíbrio": {
+   "ok": true,
+   "texto": "massa estimada 1597 g; CG neutro em x=-0.3 y=-18.7 z=108.2 mm, margem 18.7 mm (tomba com 10°); pior pose 'tilt-baixo': margem 14.9 mm (8°); mínimo exigido 10 mm"
+  },
+  "9 caminho": {
+   "ok": true,
+   "texto": "31 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado"
+  },
+  "10 imprimibilidade": {
+   "ok": true,
+   "texto": "33 peças distintas: 27 saem sem suporte; 6 com suporte declarado: cranio (12051 mm² = 9.8 %, ponte de 65 mm, 2 ponto(s) no ar), corpo (2514 mm² = 2.2 %, ponte de 20 mm, 2 ponto(s) no ar), traseira (1596 mm² = 2.4 %, ponte de 24 mm, 1 ponto(s) no ar), garfo-pescoco (1488 mm² = 16.1 %, ponte de 21 mm), berco-tilt (516 mm² = 7.0 %, ponte de 21 mm), mandibula (455 mm² = 4.9 %); 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)"
+  },
+  "11 negativo impr.": {
+   "ok": true,
+   "texto": "'chassi' na orientação declarada: 158 mm² sem apoio (limite 163); girada 180° em X → 11537 mm² = 14.1 % (acusou; tem que acusar)"
+  }
+ },
+ "interferencias": [],
+ "caminho": [],
+ "imprimibilidade": {
+  "limites": {
+   "angulo_max": 45.0,
+   "tol_angulo": 1.0,
+   "z_mesa": 0.3,
+   "ponte_max": 20.0,
+   "furo_max": 6.0,
+   "balanco_curto": 1.0,
+   "fragmento_mm2": 4.0,
+   "area_max_mm2": 30.0,
+   "area_max_pct": 0.2,
+   "inicio_no_ar_mm": 0.6
+  },
+  "pecas": {
+   "barriga": {
+    "area_total_mm2": 9620.7,
+    "mesa_mm2": 4310.6,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "dedo-dir-1": {
+    "area_total_mm2": 609.7,
+    "mesa_mm2": 141.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "dedo-dir-2": {
+    "area_total_mm2": 560.3,
+    "mesa_mm2": 141.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "dedo-dir-3": {
+    "area_total_mm2": 597.1,
+    "mesa_mm2": 139.0,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "dedo-esq-1": {
+    "area_total_mm2": 609.7,
+    "mesa_mm2": 141.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "dedo-esq-2": {
+    "area_total_mm2": 560.3,
+    "mesa_mm2": 141.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "dedo-esq-3": {
+    "area_total_mm2": 597.1,
+    "mesa_mm2": 138.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "mancha-dir": {
+    "area_total_mm2": 1010.6,
+    "mesa_mm2": 221.0,
+    "balanco_bruto_mm2": 2.3,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 2.3,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "mancha-esq": {
+    "area_total_mm2": 1010.8,
+    "mesa_mm2": 220.6,
+    "balanco_bruto_mm2": 1.9,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 1.9,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "base plana (face de colar) na mesa"
+   },
+   "braco-dir": {
+    "area_total_mm2": 3626.9,
+    "mesa_mm2": 729.1,
+    "balanco_bruto_mm2": 222.3,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.5,
+     "furos": 29.3,
+     "pontes": 154.6,
+     "beiras": 37.9
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 13.3,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 20,
+    "reforco": "",
+    "orientacao": "face de dentro (plana) na mesa"
+   },
+   "braco-esq": {
+    "area_total_mm2": 3626.9,
+    "mesa_mm2": 729.1,
+    "balanco_bruto_mm2": 222.3,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.5,
+     "furos": 29.3,
+     "pontes": 154.6,
+     "beiras": 37.9
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 13.3,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 20,
+    "reforco": "",
+    "orientacao": "face de dentro (plana) na mesa"
+   },
+   "cubo-braco": {
+    "area_total_mm2": 1329.5,
+    "mesa_mm2": 170.9,
+    "balanco_bruto_mm2": 49.6,
+    "sem_apoio_mm2": 10.5,
+    "sem_apoio_pct": 0.79,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 19.9,
+     "pontes": 0.0,
+     "beiras": 19.2
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 10.5,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 2.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 2,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 5.3,
+      "caixa": [
+       [
+        -8.5,
+        -3.3,
+        4.3
+       ],
+       [
+        -7.5,
+        3.2,
+        4.3
+       ]
+      ],
+      "fundo_mm": 2.0,
+      "caixa_montagem": [
+       [
+        52.7,
+        0.7,
+        114.0
+       ],
+       [
+        52.7,
+        7.2,
+        115.0
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 5.3,
+      "caixa": [
+       [
+        7.5,
+        -3.2,
+        4.3
+       ],
+       [
+        8.5,
+        3.3,
+        4.3
+       ]
+      ],
+      "fundo_mm": 2.0,
+      "caixa_montagem": [
+       [
+        52.7,
+        0.8,
+        130.0
+       ],
+       [
+        52.7,
+        7.3,
+        131.0
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "balanço livre 5 mm² em x -8..-8, y -3..3, z 4..4, fundo 2; balanço livre 5 mm² em x 8..8, y -3..3, z 4..4, fundo 2",
+    "material": "PETG",
+    "perimetros": 4,
+    "infill": 60,
+    "reforco": "maciço em volta do rebaixo do horn",
+    "orientacao": "ponta de fora (2 faces chatas) na mesa, rebaixo do horn para cima"
+   },
+   "corpo": {
+    "area_total_mm2": 114278.8,
+    "mesa_mm2": 1136.8,
+    "balanco_bruto_mm2": 3883.0,
+    "sem_apoio_mm2": 2513.6,
+    "sem_apoio_pct": 2.2,
+    "limite_mm2": 228.6,
+    "tolerado_mm2": {
+     "fragmentos": 40.2,
+     "furos": 502.0,
+     "pontes": 39.3,
+     "beiras": 787.9
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.3,
+     "balanço livre": 421.5,
+     "teto": 2091.8
+    },
+    "maior_ponte_mm": 20.4,
+    "maior_balanco_mm": 38.1,
+    "pontes_longas": [],
+    "inicios_no_ar": [
+     {
+      "ponto": [
+       -53.5,
+       -42.8,
+       86.9
+      ],
+      "saliencia_mm": 5.4
+     },
+     {
+      "ponto": [
+       53.5,
+       -42.8,
+       86.9
+      ],
+      "saliencia_mm": 5.4
+     }
+    ],
+    "n_inicios_no_ar": 2,
+    "n_regioes": 30,
+    "regioes": [
+     {
+      "tipo": "teto",
+      "area_mm2": 914.7,
+      "caixa": [
+       [
+        -84.0,
+        -18.0,
+        54.2
+       ],
+       [
+        -52.1,
+        30.5,
+        70.3
+       ]
+      ],
+      "vao_mm": 50.2,
+      "fundo_mm": 5.5,
+      "caixa_montagem": [
+       [
+        -84.0,
+        -24.1,
+        59.2
+       ],
+       [
+        -52.1,
+        24.4,
+        75.3
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 897.4,
+      "caixa": [
+       [
+        52.9,
+        -18.1,
+        54.3
+       ],
+       [
+        84.0,
+        30.3,
+        70.2
+       ]
+      ],
+      "vao_mm": 50.3,
+      "fundo_mm": 4.5,
+      "caixa_montagem": [
+       [
+        52.9,
+        -24.2,
+        59.3
+       ],
+       [
+        84.0,
+        24.2,
+        75.2
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 90.6,
+      "caixa": [
+       [
+        -43.3,
+        23.9,
+        96.1
+       ],
+       [
+        -30.1,
+        38.9,
+        97.8
+       ]
+      ],
+      "vao_mm": 23.0,
+      "fundo_mm": 6.3,
+      "caixa_montagem": [
+       [
+        -43.3,
+        17.8,
+        101.1
+       ],
+       [
+        -30.1,
+        32.8,
+        102.8
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 84.2,
+      "caixa": [
+       [
+        -52.0,
+        4.8,
+        124.8
+       ],
+       [
+        -41.4,
+        20.3,
+        127.5
+       ]
+      ],
+      "vao_mm": 20.1,
+      "fundo_mm": 6.0,
+      "caixa_montagem": [
+       [
+        -52.0,
+        -1.3,
+        129.8
+       ],
+       [
+        -41.4,
+        14.2,
+        132.5
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 82.2,
+      "caixa": [
+       [
+        41.8,
+        4.7,
+        124.8
+       ],
+       [
+        52.0,
+        20.3,
+        127.5
+       ]
+      ],
+      "vao_mm": 19.5,
+      "fundo_mm": 3.3,
+      "caixa_montagem": [
+       [
+        41.8,
+        -1.4,
+        129.8
+       ],
+       [
+        52.0,
+        14.2,
+        132.5
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 76.8,
+      "caixa": [
+       [
+        30.1,
+        23.7,
+        96.2
+       ],
+       [
+        42.9,
+        38.2,
+        97.9
+       ]
+      ],
+      "vao_mm": 20.0,
+      "fundo_mm": 4.4,
+      "caixa_montagem": [
+       [
+        30.1,
+        17.6,
+        101.2
+       ],
+       [
+        42.9,
+        32.1,
+        102.9
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 50.9,
+      "caixa": [
+       [
+        61.4,
+        -33.4,
+        62.1
+       ],
+       [
+        66.3,
+        -21.6,
+        64.8
+       ]
+      ],
+      "fundo_mm": 3.7,
+      "caixa_montagem": [
+       [
+        61.4,
+        -39.5,
+        67.1
+       ],
+       [
+        66.3,
+        -27.7,
+        69.8
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 44.8,
+      "caixa": [
+       [
+        -65.8,
+        -33.4,
+        62.1
+       ],
+       [
+        -61.5,
+        -21.5,
+        64.9
+       ]
+      ],
+      "fundo_mm": 5.3,
+      "caixa_montagem": [
+       [
+        -65.8,
+        -39.5,
+        67.1
+       ],
+       [
+        -61.5,
+        -27.6,
+        69.9
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": true,
+    "motivos": [
+     "2514 mm² sem apoio (limite 229)",
+     "2 ponto(s) que nascem no ar"
+    ],
+    "suporte": "sim (árvore POR DENTRO: teto das 2 coxas, sobre as rodas; degraus de dentro dos assentos planos (barriga, braços, manchas); por fora nada)",
+    "veredito": "precisa de suporte (declarado)",
+    "onde": "teto 915 mm² em x -84..-52, y -18..30, z 54..70, vão 50; teto 897 mm² em x 53..84, y -18..30, z 54..70, vão 50; balanço livre 91 mm² em x -43..-30, y 24..39, z 96..98, vão 23; +27 regiões; nasce no ar em (-53.5, -42.8, 86.9) (saliência 5.4 mm); nasce no ar em (53.5, -42.8, 86.9) (saliência 5.4 mm)",
+    "material": "PLA",
+    "perimetros": 4,
+    "infill": 15,
+    "reforco": "2 abas maciças atrás (M3 horizontal nos postes do chassi); lábio por dentro da borda de trás; colarinho maciço atrás e 3 ressaltos com inserto na borda de cima; 4 perímetros porque o corpo é aberto atrás",
+    "orientacao": "borda de baixo (z=5) na mesa, em pé como um vaso; boca (z=134) para cima"
+   },
+   "traseira": {
+    "area_total_mm2": 65889.9,
+    "mesa_mm2": 1103.0,
+    "balanco_bruto_mm2": 2950.4,
+    "sem_apoio_mm2": 1596.5,
+    "sem_apoio_pct": 2.42,
+    "limite_mm2": 131.8,
+    "tolerado_mm2": {
+     "fragmentos": 137.4,
+     "furos": 423.8,
+     "pontes": 46.4,
+     "beiras": 746.3
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 4.2,
+     "balanço livre": 756.8,
+     "teto": 835.6
+    },
+    "maior_ponte_mm": 23.6,
+    "maior_balanco_mm": 40.1,
+    "pontes_longas": [
+     {
+      "vao_mm": 23.6,
+      "area_mm2": 4.2,
+      "caixa": [
+       [
+        -4.1,
+        -51.2,
+        79.7
+       ],
+       [
+        4.0,
+        -50.7,
+        79.8
+       ]
+      ]
+     }
+    ],
+    "inicios_no_ar": [
+     {
+      "ponto": [
+       -0.0,
+       -10.5,
+       103.8
+      ],
+      "saliencia_mm": 12.6
+     }
+    ],
+    "n_inicios_no_ar": 1,
+    "n_regioes": 20,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 540.7,
+      "caixa": [
+       [
+        -5.5,
+        22.7,
+        1.5
+       ],
+       [
+        5.3,
+        61.6,
+        28.7
+       ]
+      ],
+      "fundo_mm": 40.1,
+      "caixa_montagem": [
+       [
+        -5.5,
+        -86.9,
+        91.2
+       ],
+       [
+        5.3,
+        -59.7,
+        130.1
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 449.0,
+      "caixa": [
+       [
+        -31.2,
+        24.5,
+        6.9
+       ],
+       [
+        -7.6,
+        58.5,
+        34.0
+       ]
+      ],
+      "vao_mm": 32.9,
+      "fundo_mm": 3.4,
+      "caixa_montagem": [
+       [
+        -31.2,
+        -92.2,
+        93.0
+       ],
+       [
+        -7.6,
+        -65.1,
+        127.0
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 438.3,
+      "caixa": [
+       [
+        7.6,
+        24.6,
+        7.0
+       ],
+       [
+        30.9,
+        58.5,
+        33.9
+       ]
+      ],
+      "vao_mm": 29.2,
+      "fundo_mm": 3.2,
+      "caixa_montagem": [
+       [
+        7.6,
+        -92.1,
+        93.1
+       ],
+       [
+        30.9,
+        -65.2,
+        127.0
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 102.0,
+      "caixa": [
+       [
+        -5.3,
+        20.6,
+        70.1
+       ],
+       [
+        5.3,
+        31.9,
+        70.5
+       ]
+      ],
+      "fundo_mm": 12.4,
+      "caixa_montagem": [
+       [
+        -5.3,
+        -128.8,
+        89.1
+       ],
+       [
+        5.3,
+        -128.3,
+        100.4
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 26.9,
+      "caixa": [
+       [
+        -11.2,
+        -54.4,
+        77.2
+       ],
+       [
+        10.5,
+        -52.6,
+        77.3
+       ]
+      ],
+      "fundo_mm": 23.0,
+      "caixa_montagem": [
+       [
+        -11.2,
+        -135.5,
+        14.1
+       ],
+       [
+        10.5,
+        -135.4,
+        15.9
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 6.8,
+      "caixa": [
+       [
+        -29.7,
+        -58.8,
+        2.2
+       ],
+       [
+        -22.6,
+        -56.2,
+        2.2
+       ]
+      ],
+      "fundo_mm": 3.6,
+      "caixa_montagem": [
+       [
+        -29.7,
+        -60.5,
+        9.7
+       ],
+       [
+        -22.6,
+        -60.5,
+        12.3
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 6.7,
+      "caixa": [
+       [
+        22.7,
+        -58.8,
+        2.2
+       ],
+       [
+        29.5,
+        -56.4,
+        2.2
+       ]
+      ],
+      "fundo_mm": 3.6,
+      "caixa_montagem": [
+       [
+        22.7,
+        -60.5,
+        9.7
+       ],
+       [
+        29.5,
+        -60.5,
+        12.1
+       ]
+      ]
+     },
+     {
+      "tipo": "ponte longa",
+      "area_mm2": 5.8,
+      "caixa": [
+       [
+        -4.1,
+        -51.5,
+        79.7
+       ],
+       [
+        4.0,
+        -50.7,
+        79.8
+       ]
+      ],
+      "vao_mm": 23.6,
+      "fundo_mm": 1.4,
+      "caixa_montagem": [
+       [
+        -4.1,
+        -138.0,
+        17.0
+       ],
+       [
+        4.0,
+        -137.9,
+        17.8
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": true,
+    "motivos": [
+     "1597 mm² sem apoio (limite 132)",
+     "1 ponto(s) que nascem no ar"
+    ],
+    "suporte": "sim (árvore POR DENTRO: teto de cima da anca (53° da vertical) e nervura do rasgo da crista; por fora nada)",
+    "veredito": "precisa de suporte (declarado)",
+    "onde": "balanço livre 541 mm² em x -6..5, y 23..62, z 2..29, fundo 40; teto 449 mm² em x -31..-8, y 24..58, z 7..34, vão 33; teto 438 mm² em x 8..31, y 25..58, z 7..34, vão 29; +17 regiões; nasce no ar em (-0.0, -10.5, 103.8) (saliência 12.6 mm)",
+    "material": "PLA",
+    "perimetros": 4,
+    "infill": 15,
+    "reforco": "nervura por dentro ao longo do rasgo da crista; 2 almofadas nos parafusos de baixo; ponta da cauda maciça em cone",
+    "orientacao": "borda da frente (plano da costura) na mesa, cauda para cima"
+   },
+   "gola": {
+    "area_total_mm2": 38974.9,
+    "mesa_mm2": 3807.4,
+    "balanco_bruto_mm2": 17.3,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 77.9,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 17.3
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 4,
+    "infill": 20,
+    "reforco": "maciça entre a esfera e a pele de fora (sem teto em balanço); 3 furos M3 com rebaixo fundo",
+    "orientacao": "base (z=134) na mesa; a esfera sobe e fica aberta em cima"
+   },
+   "crista-costas": {
+    "area_total_mm2": 4562.6,
+    "mesa_mm2": 1635.4,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "deitada (lâmina de 6 mm)"
+   },
+   "cranio": {
+    "area_total_mm2": 122532.6,
+    "mesa_mm2": 0.0,
+    "balanco_bruto_mm2": 14531.0,
+    "sem_apoio_mm2": 12051.4,
+    "sem_apoio_pct": 9.84,
+    "limite_mm2": 245.1,
+    "tolerado_mm2": {
+     "fragmentos": 65.5,
+     "furos": 873.9,
+     "pontes": 82.2,
+     "beiras": 1458.1
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 192.8,
+     "balanço livre": 6103.8,
+     "teto": 5754.9
+    },
+    "maior_ponte_mm": 64.7,
+    "maior_balanco_mm": 71.5,
+    "pontes_longas": [
+     {
+      "vao_mm": 64.7,
+      "area_mm2": 192.8,
+      "caixa": [
+       [
+        -46.0,
+        24.7,
+        24.7
+       ],
+       [
+        29.6,
+        76.3,
+        31.5
+       ]
+      ]
+     }
+    ],
+    "inicios_no_ar": [
+     {
+      "ponto": [
+       -11.9,
+       -69.7,
+       5.2
+      ],
+      "saliencia_mm": 1.7
+     },
+     {
+      "ponto": [
+       12.1,
+       -69.7,
+       5.2
+      ],
+      "saliencia_mm": 2.6
+     }
+    ],
+    "n_inicios_no_ar": 2,
+    "n_regioes": 29,
+    "regioes": [
+     {
+      "tipo": "teto",
+      "area_mm2": 5534.1,
+      "caixa": [
+       [
+        -37.6,
+        -61.3,
+        80.5
+       ],
+       [
+        46.7,
+        67.0,
+        111.6
+       ]
+      ],
+      "vao_mm": 120.2,
+      "fundo_mm": 8.3,
+      "caixa_montagem": [
+       [
+        -37.6,
+        -45.3,
+        247.8
+       ],
+       [
+        46.7,
+        83.0,
+        278.9
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 2186.7,
+      "caixa": [
+       [
+        -50.8,
+        20.7,
+        24.7
+       ],
+       [
+        50.6,
+        78.8,
+        34.3
+       ]
+      ],
+      "vao_mm": 64.7,
+      "fundo_mm": 13.8,
+      "caixa_montagem": [
+       [
+        -50.8,
+        36.7,
+        192.0
+       ],
+       [
+        50.6,
+        94.8,
+        201.6
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 1069.0,
+      "caixa": [
+       [
+        -51.9,
+        -28.9,
+        74.2
+       ],
+       [
+        -18.1,
+        4.9,
+        81.3
+       ]
+      ],
+      "sem_ancora": true,
+      "caixa_montagem": [
+       [
+        -51.9,
+        -12.9,
+        241.5
+       ],
+       [
+        -18.1,
+        20.9,
+        248.6
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 984.2,
+      "caixa": [
+       [
+        18.1,
+        -26.6,
+        74.2
+       ],
+       [
+        51.9,
+        4.9,
+        81.3
+       ]
+      ],
+      "sem_ancora": true,
+      "caixa_montagem": [
+       [
+        18.1,
+        -10.6,
+        241.5
+       ],
+       [
+        51.9,
+        20.9,
+        248.6
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 850.2,
+      "caixa": [
+       [
+        -5.2,
+        -59.1,
+        91.6
+       ],
+       [
+        5.2,
+        11.3,
+        107.0
+       ]
+      ],
+      "fundo_mm": 71.5,
+      "caixa_montagem": [
+       [
+        -5.2,
+        -43.1,
+        258.9
+       ],
+       [
+        5.2,
+        27.3,
+        274.3
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 152.7,
+      "caixa": [
+       [
+        -44.3,
+        11.9,
+        79.0
+       ],
+       [
+        -31.4,
+        29.4,
+        89.3
+       ]
+      ],
+      "vao_mm": 14.5,
+      "fundo_mm": 5.5,
+      "caixa_montagem": [
+       [
+        -44.3,
+        27.9,
+        246.3
+       ],
+       [
+        -31.4,
+        45.4,
+        256.6
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 135.1,
+      "caixa": [
+       [
+        -6.0,
+        -75.4,
+        59.4
+       ],
+       [
+        6.0,
+        -63.2,
+        59.4
+       ]
+      ],
+      "fundo_mm": 13.3,
+      "caixa_montagem": [
+       [
+        -6.0,
+        -59.4,
+        226.7
+       ],
+       [
+        6.0,
+        -47.2,
+        226.7
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 114.0,
+      "caixa": [
+       [
+        -40.8,
+        -26.0,
+        115.1
+       ],
+       [
+        -21.1,
+        -2.4,
+        118.2
+       ]
+      ],
+      "vao_mm": 21.6,
+      "fundo_mm": 4.9,
+      "caixa_montagem": [
+       [
+        -40.8,
+        -10.0,
+        282.4
+       ],
+       [
+        -21.1,
+        13.6,
+        285.5
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": true,
+    "motivos": [
+     "12051 mm² sem apoio (limite 245)",
+     "2 ponto(s) que nascem no ar"
+    ],
+    "suporte": "sim (árvore POR DENTRO: teto do crânio, fundo dos copos dos olhos e nervura da crista; e por baixo, fora do rosto: borda do céu da boca, que fica 40 mm acima da mesa)",
+    "veredito": "precisa de suporte (declarado)",
+    "onde": "teto 5534 mm² em x -38..47, y -61..67, z 80..112, vão 120; balanço livre 2187 mm² em x -51..51, y 21..79, z 25..34, vão 65; balanço livre 1069 mm² em x -52..-18, y -29..5, z 74..81, nasce no ar; +26 regiões; nasce no ar em (-11.9, -69.7, 5.2) (saliência 1.7 mm); nasce no ar em (12.1, -69.7, 5.2) (saliência 2.6 mm)",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "3 orelhas internas com inserto M3 para a mesa; copos dos olhos fechados por trás (só a janela do cabo)",
+    "orientacao": "borda de baixo na mesa, em pé"
+   },
+   "mandibula": {
+    "area_total_mm2": 9271.9,
+    "mesa_mm2": 429.4,
+    "balanco_bruto_mm2": 563.0,
+    "sem_apoio_mm2": 455.3,
+    "sem_apoio_pct": 4.91,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 10.7,
+     "furos": 80.1,
+     "pontes": 0.0,
+     "beiras": 16.8
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 430.9,
+     "teto": 24.4
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 29.5,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 6,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 432.5,
+      "caixa": [
+       [
+        -28.1,
+        7.0,
+        0.9
+       ],
+       [
+        28.1,
+        18.4,
+        11.2
+       ]
+      ],
+      "vao_mm": 58.4,
+      "fundo_mm": 29.5,
+      "caixa_montagem": [
+       [
+        -28.1,
+        40.9,
+        160.0
+       ],
+       [
+        28.1,
+        51.2,
+        171.4
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 10.0,
+      "caixa": [
+       [
+        -27.2,
+        -14.9,
+        21.8
+       ],
+       [
+        -25.2,
+        -9.4,
+        22.9
+       ]
+      ],
+      "fundo_mm": 2.7,
+      "caixa_montagem": [
+       [
+        -27.2,
+        61.8,
+        187.8
+       ],
+       [
+        -25.2,
+        62.9,
+        193.3
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 5.5,
+      "caixa": [
+       [
+        -23.3,
+        -14.2,
+        24.3
+       ],
+       [
+        -21.9,
+        -10.6,
+        25.0
+       ]
+      ],
+      "fundo_mm": 2.5,
+      "caixa_montagem": [
+       [
+        -23.3,
+        64.3,
+        189.0
+       ],
+       [
+        -21.9,
+        65.0,
+        192.6
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 2.8,
+      "caixa": [
+       [
+        21.8,
+        -14.2,
+        24.5
+       ],
+       [
+        22.5,
+        -10.9,
+        25.0
+       ]
+      ],
+      "fundo_mm": 1.7,
+      "caixa_montagem": [
+       [
+        21.8,
+        64.5,
+        189.3
+       ],
+       [
+        22.5,
+        65.0,
+        192.6
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 2.3,
+      "caixa": [
+       [
+        16.0,
+        -13.9,
+        27.1
+       ],
+       [
+        19.0,
+        -13.6,
+        28.1
+       ]
+      ],
+      "vao_mm": 6.9,
+      "fundo_mm": 1.8,
+      "caixa_montagem": [
+       [
+        16.0,
+        67.1,
+        192.0
+       ],
+       [
+        19.0,
+        68.1,
+        192.3
+       ]
+      ]
+     },
+     {
+      "tipo": "teto",
+      "area_mm2": 2.2,
+      "caixa": [
+       [
+        -18.9,
+        -13.9,
+        27.2
+       ],
+       [
+        -16.0,
+        -13.6,
+        28.1
+       ]
+      ],
+      "vao_mm": 6.9,
+      "fundo_mm": 1.9,
+      "caixa_montagem": [
+       [
+        -18.9,
+        67.2,
+        192.0
+       ],
+       [
+        -16.0,
+        68.1,
+        192.3
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": true,
+    "motivos": [
+     "455 mm² sem apoio (limite 30)"
+    ],
+    "suporte": "sim (pouco: sob o recorte esférico de trás, que nasce 2 a 10 mm acima da mesa; face escondida, virada para o pescoço)",
+    "veredito": "precisa de suporte (declarado)",
+    "onde": "balanço livre 432 mm² em x -28..28, y 7..18, z 1..11, vão 58; balanço livre 10 mm² em x -27..-25, y -15..-9, z 22..23, fundo 3; balanço livre 6 mm² em x -23..-22, y -14..-11, z 24..25, fundo 2; +3 regiões",
+    "material": "PLA",
+    "perimetros": 4,
+    "infill": 20,
+    "reforco": "almofadas maciças nos 2 lados do eixo; 2 nervuras que abraçam o horn; ponta do queixo maciça à frente de um plano a 45°",
+    "orientacao": "face de trás (plano de corte) na mesa, ponta do queixo para cima"
+   },
+   "mesa-cabeca": {
+    "area_total_mm2": 14439.7,
+    "mesa_mm2": 4494.6,
+    "balanco_bruto_mm2": 104.7,
+    "sem_apoio_mm2": 17.4,
+    "sem_apoio_pct": 0.12,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 8.0,
+     "furos": 38.1,
+     "pontes": 33.2,
+     "beiras": 8.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 17.4,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 12.9,
+    "maior_balanco_mm": 5.9,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 1,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 17.4,
+      "caixa": [
+       [
+        -37.0,
+        -39.0,
+        31.5
+       ],
+       [
+        -32.2,
+        -36.2,
+        32.1
+       ]
+      ],
+      "fundo_mm": 5.9,
+      "caixa_montagem": [
+       [
+        -37.4,
+        44.1,
+        194.4
+       ],
+       [
+        -32.6,
+        46.9,
+        195.0
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "balanço livre 17 mm² em x -37..-32, y -39..-36, z 32..32, fundo 6",
+    "material": "PETG",
+    "perimetros": 4,
+    "infill": 30,
+    "reforco": "placa de 4 mm; janela do servo da boca com cantos em chanfro",
+    "orientacao": "de cabeça para baixo: face de cima na mesa"
+   },
+   "crista-cabeca": {
+    "area_total_mm2": 10340.3,
+    "mesa_mm2": 3834.4,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "deitada (lâmina de 6 mm)"
+   },
+   "olho": {
+    "area_total_mm2": 6248.6,
+    "mesa_mm2": 751.1,
+    "balanco_bruto_mm2": 29.8,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 29.8,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "face de trás (plana) na mesa"
+   },
+   "olho-esq": {
+    "area_total_mm2": 6433.0,
+    "mesa_mm2": 1091.6,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "face de trás (plana) na mesa"
+   },
+   "iris": {
+    "area_total_mm2": 2300.3,
+    "mesa_mm2": 497.0,
+    "balanco_bruto_mm2": 8.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 8.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "face de trás na mesa"
+   },
+   "iris-esq": {
+    "area_total_mm2": 2245.9,
+    "mesa_mm2": 505.0,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "face de trás na mesa"
+   },
+   "pupila": {
+    "area_total_mm2": 1047.9,
+    "mesa_mm2": 226.4,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "face de trás na mesa"
+   },
+   "pupila-esq": {
+    "area_total_mm2": 1046.8,
+    "mesa_mm2": 254.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": "face de trás na mesa"
+   },
+   "chassi": {
+    "area_total_mm2": 81576.1,
+    "mesa_mm2": 11522.0,
+    "balanco_bruto_mm2": 884.0,
+    "sem_apoio_mm2": 157.6,
+    "sem_apoio_pct": 0.19,
+    "limite_mm2": 163.2,
+    "tolerado_mm2": {
+     "fragmentos": 28.6,
+     "furos": 623.8,
+     "pontes": 8.1,
+     "beiras": 66.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 157.3,
+     "teto": 0.3
+    },
+    "maior_ponte_mm": 11.0,
+    "maior_balanco_mm": 10.2,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 12,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 29.6,
+      "caixa": [
+       [
+        -24.1,
+        63.7,
+        88.5
+       ],
+       [
+        -15.1,
+        66.4,
+        88.5
+       ]
+      ],
+      "fundo_mm": 10.2,
+      "caixa_montagem": [
+       [
+        -24.1,
+        16.1,
+        97.5
+       ],
+       [
+        -15.1,
+        18.8,
+        97.5
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 25.5,
+      "caixa": [
+       [
+        14.5,
+        63.7,
+        88.5
+       ],
+       [
+        24.1,
+        66.2,
+        88.5
+       ]
+      ],
+      "fundo_mm": 5.3,
+      "caixa_montagem": [
+       [
+        14.5,
+        16.1,
+        97.5
+       ],
+       [
+        24.1,
+        18.6,
+        97.5
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 14.8,
+      "caixa": [
+       [
+        -36.2,
+        10.8,
+        59.4
+       ],
+       [
+        -34.2,
+        16.1,
+        59.4
+       ]
+      ],
+      "fundo_mm": 6.4,
+      "caixa_montagem": [
+       [
+        -36.2,
+        -36.8,
+        68.4
+       ],
+       [
+        -34.2,
+        -31.5,
+        68.4
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 12.7,
+      "caixa": [
+       [
+        35.0,
+        15.1,
+        5.5
+       ],
+       [
+        36.2,
+        22.6,
+        5.5
+       ]
+      ],
+      "fundo_mm": 2.2,
+      "caixa_montagem": [
+       [
+        35.0,
+        -32.5,
+        14.5
+       ],
+       [
+        36.2,
+        -25.0,
+        14.5
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 12.6,
+      "caixa": [
+       [
+        19.9,
+        -19.8,
+        0.6
+       ],
+       [
+        22.6,
+        -12.0,
+        2.3
+       ]
+      ],
+      "vao_mm": 6.0,
+      "fundo_mm": 3.1,
+      "caixa_montagem": [
+       [
+        19.9,
+        -67.4,
+        9.6
+       ],
+       [
+        22.6,
+        -59.6,
+        11.3
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 12.2,
+      "caixa": [
+       [
+        35.1,
+        27.2,
+        5.5
+       ],
+       [
+        36.2,
+        35.0,
+        5.5
+       ]
+      ],
+      "fundo_mm": 2.2,
+      "caixa_montagem": [
+       [
+        35.1,
+        -20.4,
+        14.5
+       ],
+       [
+        36.2,
+        -12.6,
+        14.5
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 10.3,
+      "caixa": [
+       [
+        -22.5,
+        -18.7,
+        0.6
+       ],
+       [
+        -20.4,
+        -12.0,
+        2.2
+       ]
+      ],
+      "fundo_mm": 3.0,
+      "caixa_montagem": [
+       [
+        -22.5,
+        -66.3,
+        9.6
+       ],
+       [
+        -20.4,
+        -59.6,
+        11.2
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 8.5,
+      "caixa": [
+       [
+        37.0,
+        -0.9,
+        4.0
+       ],
+       [
+        41.9,
+        0.8,
+        4.0
+       ]
+      ],
+      "fundo_mm": 3.6,
+      "caixa_montagem": [
+       [
+        37.0,
+        -48.5,
+        13.0
+       ],
+       [
+        41.9,
+        -46.8,
+        13.0
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "balanço livre 30 mm² em x -24..-15, y 64..66, z 88..88, fundo 10; balanço livre 26 mm² em x 14..24, y 64..66, z 88..88, fundo 5; balanço livre 15 mm² em x -36..-34, y 11..16, z 59..59, fundo 6; +9 regiões",
+    "material": "PETG",
+    "perimetros": 4,
+    "infill": 25,
+    "reforco": "mísulas a 45° e parede em V sob o deck do pan; travessa inteira do piso ao deck; paredes do rack alargadas a 45° desde o piso; postes maciços nos insertos",
+    "orientacao": "piso na mesa (em pé)"
+   },
+   "capa-esfera": {
+    "area_total_mm2": 1840.6,
+    "mesa_mm2": 419.8,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PETG",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": ""
+   },
+   "bandeja-pi": {
+    "area_total_mm2": 10100.3,
+    "mesa_mm2": 4099.0,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PETG",
+    "perimetros": 4,
+    "infill": 25,
+    "reforco": "placa de 3 mm apoiada nos dois trilhos em todo o comprimento do rack",
+    "orientacao": "placa na mesa, pilares para cima"
+   },
+   "bandeja-uno": {
+    "area_total_mm2": 7521.4,
+    "mesa_mm2": 2989.6,
+    "balanco_bruto_mm2": 1.5,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 1.5,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PETG",
+    "perimetros": 4,
+    "infill": 25,
+    "reforco": "placa de 3 mm; trilho na parede esquerda e apoio no topo da parede direita",
+    "orientacao": "placa na mesa, pilares para cima"
+   },
+   "garfo-pescoco": {
+    "area_total_mm2": 9259.6,
+    "mesa_mm2": 198.7,
+    "balanco_bruto_mm2": 1795.3,
+    "sem_apoio_mm2": 1488.0,
+    "sem_apoio_pct": 16.07,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 1.3,
+     "furos": 56.2,
+     "pontes": 94.9,
+     "beiras": 154.9
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 96.1,
+     "balanço livre": 1391.9,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 20.8,
+    "maior_balanco_mm": 18.4,
+    "pontes_longas": [
+     {
+      "vao_mm": 20.8,
+      "area_mm2": 96.1,
+      "caixa": [
+       [
+        -7.6,
+        -8.7,
+        1.8
+       ],
+       [
+        10.6,
+        8.7,
+        1.8
+       ]
+      ]
+     }
+    ],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 6,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 1318.3,
+      "caixa": [
+       [
+        -29.2,
+        -23.4,
+        1.8
+       ],
+       [
+        32.2,
+        23.8,
+        1.8
+       ]
+      ],
+      "fundo_mm": 18.4,
+      "caixa_montagem": [
+       [
+        -30.7,
+        -29.4,
+        137.0
+       ],
+       [
+        30.7,
+        17.8,
+        137.0
+       ]
+      ]
+     },
+     {
+      "tipo": "ponte longa",
+      "area_mm2": 135.5,
+      "caixa": [
+       [
+        -7.6,
+        -8.7,
+        1.8
+       ],
+       [
+        10.6,
+        8.7,
+        1.8
+       ]
+      ],
+      "vao_mm": 20.8,
+      "fundo_mm": 7.6,
+      "caixa_montagem": [
+       [
+        -9.1,
+        -14.7,
+        137.0
+       ],
+       [
+        9.1,
+        2.7,
+        137.0
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 19.1,
+      "caixa": [
+       [
+        30.0,
+        -2.8,
+        32.3
+       ],
+       [
+        32.0,
+        2.8,
+        33.3
+       ]
+      ],
+      "sem_ancora": true,
+      "caixa_montagem": [
+       [
+        28.5,
+        -8.8,
+        167.5
+       ],
+       [
+        30.5,
+        -3.2,
+        168.5
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 13.2,
+      "caixa": [
+       [
+        -32.0,
+        -3.8,
+        23.3
+       ],
+       [
+        -30.5,
+        3.8,
+        24.8
+       ]
+      ],
+      "fundo_mm": 2.5,
+      "caixa_montagem": [
+       [
+        -33.5,
+        -9.8,
+        158.5
+       ],
+       [
+        -32.0,
+        -2.2,
+        160.0
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 0.9,
+      "caixa": [
+       [
+        30.0,
+        -3.7,
+        25.9
+       ],
+       [
+        32.0,
+        -3.4,
+        26.0
+       ]
+      ],
+      "fundo_mm": 1.2,
+      "caixa_montagem": [
+       [
+        28.5,
+        -9.7,
+        161.1
+       ],
+       [
+        30.5,
+        -9.4,
+        161.2
+       ]
+      ]
+     },
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 0.9,
+      "caixa": [
+       [
+        30.0,
+        3.4,
+        25.9
+       ],
+       [
+        32.0,
+        3.7,
+        26.0
+       ]
+      ],
+      "fundo_mm": 1.2,
+      "caixa_montagem": [
+       [
+        28.5,
+        -2.6,
+        161.1
+       ],
+       [
+        30.5,
+        -2.3,
+        161.2
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": true,
+    "motivos": [
+     "1488 mm² sem apoio (limite 30)"
+    ],
+    "suporte": "sim (1,8 mm sob a base, em volta do anel de centragem do horn; suporte normal, fora de vista)",
+    "veredito": "precisa de suporte (declarado)",
+    "onde": "balanço livre 1318 mm² em x -29..32, y -23..24, z 2..2, fundo 18; ponte longa 136 mm² em x -8..11, y -9..9, z 2..2, vão 21; balanço livre 19 mm² em x 30..32, y -3..3, z 32..33, nasce no ar; +3 regiões",
+    "material": "PETG",
+    "perimetros": 5,
+    "infill": 40,
+    "reforco": "camadas ao longo dos montantes NÃO: a carga do tilt flete os montantes no plano das camadas, por isso 5 perímetros e 40 % de miolo",
+    "orientacao": "base na mesa, montantes para cima"
+   },
+   "berco-tilt": {
+    "area_total_mm2": 7376.9,
+    "mesa_mm2": 283.4,
+    "balanco_bruto_mm2": 639.2,
+    "sem_apoio_mm2": 515.6,
+    "sem_apoio_pct": 6.99,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.4,
+     "furos": 77.8,
+     "pontes": 0.0,
+     "beiras": 45.5
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 75.4,
+     "balanço livre": 440.2,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 21.0,
+    "maior_balanco_mm": 16.0,
+    "pontes_longas": [
+     {
+      "vao_mm": 21.0,
+      "area_mm2": 75.4,
+      "caixa": [
+       [
+        9.4,
+        -9.8,
+        69.0
+       ],
+       [
+        13.1,
+        8.8,
+        69.0
+       ]
+      ]
+     }
+    ],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 2,
+    "regioes": [
+     {
+      "tipo": "balanço livre",
+      "area_mm2": 440.2,
+      "caixa": [
+       [
+        -18.8,
+        -11.4,
+        14.6
+       ],
+       [
+        12.7,
+        10.5,
+        14.6
+       ]
+      ],
+      "fundo_mm": 16.0,
+      "caixa_montagem": [
+       [
+        -26.1,
+        -17.0,
+        207.9
+       ],
+       [
+        5.4,
+        4.9,
+        207.9
+       ]
+      ]
+     },
+     {
+      "tipo": "ponte longa",
+      "area_mm2": 75.4,
+      "caixa": [
+       [
+        9.4,
+        -9.8,
+        69.0
+       ],
+       [
+        13.1,
+        8.8,
+        69.0
+       ]
+      ],
+      "vao_mm": 21.0,
+      "caixa_montagem": [
+       [
+        2.2,
+        -15.3,
+        153.5
+       ],
+       [
+        5.8,
+        3.3,
+        153.5
+       ]
+      ]
+     }
+    ],
+    "precisa_suporte": true,
+    "motivos": [
+     "516 mm² sem apoio (limite 30)"
+    ],
+    "suporte": "sim (pouco, sob a ponte)",
+    "veredito": "precisa de suporte (declarado)",
+    "onde": "balanço livre 440 mm² em x -19..13, y -11..10, z 15..15, fundo 16; ponte longa 75 mm² em x 9..13, y -10..9, z 69..69, vão 21",
+    "material": "PETG",
+    "perimetros": 5,
+    "infill": 40,
+    "reforco": "coluna em D maciça (5 perímetros) e ponte de 4 mm entre as duas paredes do servo",
+    "orientacao": "de cabeça para baixo: topo da coluna na mesa"
+   },
+   "teste-encaixe": {
+    "area_total_mm2": 7154.6,
+    "mesa_mm2": 2030.6,
+    "balanco_bruto_mm2": 0.0,
+    "sem_apoio_mm2": 0.0,
+    "sem_apoio_pct": 0.0,
+    "limite_mm2": 30.0,
+    "tolerado_mm2": {
+     "fragmentos": 0.0,
+     "furos": 0.0,
+     "pontes": 0.0,
+     "beiras": 0.0
+    },
+    "por_tipo_mm2": {
+     "ponte longa": 0.0,
+     "balanço livre": 0.0,
+     "teto": 0.0
+    },
+    "maior_ponte_mm": 0.0,
+    "maior_balanco_mm": 0.0,
+    "pontes_longas": [],
+    "inicios_no_ar": [],
+    "n_inicios_no_ar": 0,
+    "n_regioes": 0,
+    "regioes": [],
+    "precisa_suporte": false,
+    "motivos": [],
+    "suporte": "não",
+    "veredito": "ok sem suporte",
+    "onde": "",
+    "material": "PLA",
+    "perimetros": 3,
+    "infill": 15,
+    "reforco": "",
+    "orientacao": ""
+   }
+  },
+  "teste_negativo": {
+   "peca": "chassi",
+   "antes_mm2": 157.6,
+   "tentativas": [
+    {
+     "giro": "180° em X",
+     "sem_apoio_mm2": 11536.8,
+     "sem_apoio_pct": 14.14,
+     "limite_mm2": 163.2,
+     "acusou": true
+    }
+   ]
+  }
+ },
+ "cg": [
+  {
+   "pose": "neutra",
+   "cg": [
+    -0.3,
+    -18.7,
+    108.2
+   ],
+   "margem_mm": 18.7,
+   "tomba_graus": 9.8,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "pan-esq",
+   "cg": [
+    -4.0,
+    -21.1,
+    108.2
+   ],
+   "margem_mm": 21.1,
+   "tomba_graus": 11.0,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "pan-dir",
+   "cg": [
+    3.7,
+    -20.8,
+    108.2
+   ],
+   "margem_mm": 20.8,
+   "tomba_graus": 10.9,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "tilt-cima",
+   "cg": [
+    -0.3,
+    -24.3,
+    108.8
+   ],
+   "margem_mm": 24.3,
+   "tomba_graus": 12.6,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "tilt-baixo",
+   "cg": [
+    -0.3,
+    -14.9,
+    106.5
+   ],
+   "margem_mm": 14.9,
+   "tomba_graus": 8.0,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "boca-aberta",
+   "cg": [
+    -0.3,
+    -18.8,
+    108.1
+   ],
+   "margem_mm": 18.8,
+   "tomba_graus": 9.9,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "pan+tilt-baixo+boca",
+   "cg": [
+    -7.3,
+    -19.2,
+    106.5
+   ],
+   "margem_mm": 19.2,
+   "tomba_graus": 10.2,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "pan+tilt-cima",
+   "cg": [
+    -1.2,
+    -23.6,
+    108.8
+   ],
+   "margem_mm": 23.6,
+   "tomba_graus": 12.3,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "bracos-cima",
+   "cg": [
+    -0.3,
+    -18.7,
+    108.2
+   ],
+   "margem_mm": 18.7,
+   "tomba_graus": 9.8,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "bracos-baixo",
+   "cg": [
+    -0.3,
+    -18.7,
+    108.1
+   ],
+   "margem_mm": 18.7,
+   "tomba_graus": 9.8,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "tudo-1",
+   "cg": [
+    -7.3,
+    -19.2,
+    106.5
+   ],
+   "margem_mm": 19.2,
+   "tomba_graus": 10.2,
+   "massa_g": 1597.0
+  },
+  {
+   "pose": "tudo-2",
+   "cg": [
+    6.9,
+    -19.0,
+    106.5
+   ],
+   "margem_mm": 19.0,
+   "tomba_graus": 10.1,
+   "massa_g": 1597.0
+  }
+ ],
+ "resumo": {
+  "pecas_distintas": 33,
+  "pecas_total": 34,
+  "massa_impressa_g": 1002.0,
+  "tempo_total_h": 39.9,
+  "ok": true
+ }
+}
