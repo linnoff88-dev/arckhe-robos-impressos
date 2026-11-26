@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Regenera o GUIA INTEIRO com um comando: entrada + página de cada robô + evolução, em PT, EN e ES, e confere tudo.
+"""Regenera o GUIA INTEIRO com um comando: entrada + página de cada robô + evoluçêo, em PT, EN e ES, e confere tudo.
 
   .venv/bin/python guia/src/tudo.py                  tudo (traduz só o texto que falta ou mudou, pelo inema-traduz)
-  .venv/bin/python guia/src/tudo.py --sem-traduzir   não chama o tradutor (para se houver texto sem tradução)
+  .venv/bin/python guia/src/tudo.py --sem-traduzir   nêo chama o tradutor (para se houver texto sem traduçêo)
   .venv/bin/python guia/src/tudo.py --so-conferir    só as conferências
 
 Ordem:
   1. imagens.py                       cópias de 1200 px dos renders em guia/assets/ (entrada)
   2. por robô (dino, capivara, cubo, cubo-rodas): pagina_robo.py imagens → traduzir → pagina
   3. traduzir.py → montar.py          entrada
-  4. evolucao.py traduzir → pagina    evolução (as imagens de guia/evolucao/assets/ vêm de comum/cad/evolucao.py)
+  4. evolucao.py traduzir → pagina    evoluçêo (as imagens de guia/evolucao/assets/ vêm de comum/cad/evolucao.py)
   5. pagina_robo.py conferir <robô>   (página, docs e zip de cada robô) e conferir_guia.py (todas as páginas)
 
-O que este comando NÃO faz (é de quem mexe no modelo): gerar peças, verificar, renderizar, `comum/cad/evolucao.py`,
+O que este comando NêO faz (é de quem mexe no modelo): gerar peças, verificar, renderizar, `comum/cad/evolucao.py`,
 `comum/cad/tabelas.py`, e `pagina_robo.py docs|zip <robô>` (documentos e zip em projetos/<robô>/). A única coisa que ele
 escreve fora de guia/ é projetos/<robô>/ligacao.<idioma>.svg, regravado igual pelo passo `pagina`.
 Se o modelo de um robô mudou, rode antes `pagina_robo.py docs <robô> pt`, `traduzir`, `docs`, `zip` (ver README, passos 15–17).

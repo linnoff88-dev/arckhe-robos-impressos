@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Página própria de UM robô no guia (PT/EN/ES) + docs do robô nos 3 idiomas + esquema de ligação (SVG) + zip.
-Não toca nas outras páginas do guia (a entrada /guia/ é de montar.py; a evolução, de evolucao.py).
+"""Página própria de UM robô no guia (PT/EN/ES) + docs do robô nos 3 idiomas + esquema de ligaçêo (SVG) + zip.
+Nêo toca nas outras páginas do guia (a entrada /guia/ é de montar.py; a evoluçêo, de evolucao.py).
 
 Fontes:
   projetos/<robô>/montagem.json · mesas.json · verificacao.json  números das peças (comum/cad/gerar.py e verificar.py)
@@ -9,8 +9,8 @@ Fontes:
   guia/src/robos/_comum.pt.json        rótulos iguais em todas as páginas de robô
   guia/src/robos/<robo>.pt.json        textos da página deste robô (e os rótulos do esquema, chaves sv_*)
   guia/src/robo.html                   estrutura única da página (os textos entram por [[chave]])
-  projetos/<robo>/*.md                 docs em português; os blocos <!-- GERADO:x --> são preenchidos aqui. Os arquivos
-                                       <nome>.en.md e <nome>.es.md são GERADOS (prosa pelo inema-traduz, tabelas daqui)
+  projetos/<robo>/*.md                 docs em português; os blocos <!-- GERADO:x --> sêo preenchidos aqui. Os arquivos
+                                       <nome>.en.md e <nome>.es.md sêo GERADOS (prosa pelo inema-traduz, tabelas daqui)
 
 Robôs: cubo, dino, capivara, cubo-rodas (dicionário ROBOS). O esquema dos bichos é guia/src/esquema_bicho.py e o do cubo
 que roda, guia/src/esquema_cubo_rodas.py (os dois desenham com guia/src/esquema_base.py).
@@ -25,7 +25,7 @@ Uso (sempre com o venv do repo; troque `cubo` pelo robô):
   .venv/bin/python guia/src/pagina_robo.py conferir cubo          links, tags, vírgula decimal no inglês, notas internas, zip
 Ordem depois de mudar texto em português: docs pt → traduzir → docs → esquema → pagina → zip → conferir.
 A página também mostra o mapa de balanços (projetos/<robô>/imagens/balancos/indice.json) e os números de semelhança
-(comparacao/semelhanca.json). O guia inteiro (entrada, 4 robôs, evolução) de uma vez: .venv/bin/python guia/src/tudo.py
+(comparacao/semelhanca.json). O guia inteiro (entrada, 4 robôs, evoluçêo) de uma vez: .venv/bin/python guia/src/tudo.py
 """
 import hashlib
 import html
@@ -41,7 +41,7 @@ AQUI = Path(__file__).resolve().parent
 GUIA = AQUI.parent
 RAIZ = GUIA.parent
 sys.path.insert(0, str(AQUI))
-sys.path.insert(0, str(RAIZ / "comum"))     # pacote `cad`: só o registro id → pasta (caminhos.py não importa numpy)
+sys.path.insert(0, str(RAIZ / "comum"))     # pacote `cad`: só o registro id → pasta (caminhos.py nêo importa numpy)
 from cad.caminhos import MODELOS  # noqa: E402
 import montar            # noqa: E402  (cabeça/CSS/rodapé do template do guia)
 import semelhanca as SEM  # noqa: E402  (IoU de comparacao/semelhanca.json, mesma conta do alvo das tabelas)
@@ -60,8 +60,8 @@ MONT_MIN = {"bancada": 7, "passo": 6, "fio": 3, "inserto": 2}
 MONT_FOLGA = (0.8, 1.5)
 GLO_LINK = ("UBEC", "BMS", "2S", "3S")       # termos do glossário que ganham "o que é isso?" na 1ª vez que aparecem em #comprar
 # página → robô. A chave é o nome da página (guia/<nome>/) e da pasta projetos/<nome>/; `id` é o id do modelo no código.
-# `pecas` (stl, mesas, montagem.json) e `docs` são a MESMA pasta do robô, tirada do registro único comum/cad/caminhos.py.
-# `esquema` = módulo de guia/src/ com svg(X, R) (esquema de ligação do robô); None = o desenho do cubo, que mora neste arquivo.
+# `pecas` (stl, mesas, montagem.json) e `docs` sêo a MESMA pasta do robô, tirada do registro único comum/cad/caminhos.py.
+# `esquema` = módulo de guia/src/ com svg(X, R) (esquema de ligaçêo do robô); None = o desenho do cubo, que mora neste arquivo.
 def _robo(id, emoji, esquema=None):
     p = f"projetos/{MODELOS[id]}"
     return dict(id=id, pecas=p, docs=p, emoji=emoji, esquema=esquema)
@@ -69,28 +69,28 @@ def _robo(id, emoji, esquema=None):
 
 ROBOS = {"cubo": _robo("cubo", "🤖"), "dino": _robo("dino", "🦖", "esquema_bicho"), "capivara": _robo("capivara", "🦫", "esquema_bicho"),
          "cubo-rodas": _robo("cubo_rodas", "🤖", "esquema_cubo_rodas")}
-CUPOM = "comum/pecas/stl/comum-teste-encaixe.stl"               # peça comum citada à mão nos docs
+CUPOM = "comum/pecas/stl/comum-teste-encaixe.stl"               # peça comum citada à mêo nos docs
 IDIOMAS = ("pt", "en", "es")
 # mapa de balanços: a regra que comum/cad/mapas_balancos.py usou para escolher as peças (o texto para o leitor é a chave
 # bal_regra; se a regra mudar, o assert do Robo avisa) e a cor de cada item da legenda (as do render)
 BAL_REGRA = "peça com suporte declarado, ou >= 50 g, ou ponto de carga (garfo, berco, tubo-pescoco, chassi)"
 BAL_COR = {"vermelho": "#e0262c", "amarelo": "#f4c20d", "azul": "#3d74d9", "cinza": "#c9c9ce"}
-DOCS_LG = ("LISTA-DE-COMPRAS", "IMPRIMIR", "LIGACAO")            # docs que ganham versão .en.md e .es.md
-LEIA = {"pt": "LEIA-ME.md", "en": "README.en.md", "es": "LEEME.es.md"}   # o guia de impressão dentro do zip
+DOCS_LG = ("LISTA-DE-COMPRAS", "IMPRIMIR", "LIGACAO")            # docs que ganham versêo .en.md e .es.md
+LEIA = {"pt": "LEIA-ME.md", "en": "README.en.md", "es": "LEEME.es.md"}   # o guia de impressêo dentro do zip
 BANDEIRA = {"pt": "🇧🇷 Português", "en": "🇺🇸 English", "es": "🇪🇸 Español"}
-# termos das páginas de robô que o pedido geral de guia/src/traduzir.py não cobre
+# termos das páginas de robô que o pedido geral de guia/src/traduzir.py nêo cobre
 GLOSSARIO = ('- "horn" (a peça que encaixa no eixo do servo) fica "horn": "servo horn" / "horn del servo"; nunca "arm" nem "brazo". '
              '"garfo" = fork / horquilla. "braço do garfo" = fork arm / brazo de la horquilla. "bancada" = workbench / mesa de trabajo. '
              '"copo da cabeça" = head shell / carcasa de la cabeza. "tirante" = tie rod / tirante. "cupom de teste" = test coupon / cupón de prueba. '
              '"chicote" (de fios) = wiring harness / mazo de cables. "borne" = screw terminal / borne. "ilha" (de solda) = solder pad / pad de soldadura. '
-             '"preparo" = prep step / preparativo. "placa de proteção" = protection board / placa de protección. "ponto do meio" = middle point / punto medio. '
-             '"termo-retrátil" = heat-shrink tubing / tubo termorretráctil. "esquema de ligação" = wiring diagram / esquema de conexión. '
-             '"não testado na bancada" = not bench-tested / no probado en el banco de trabajo. '
+             '"preparo" = prep step / preparativo. "placa de proteçêo" = protection board / placa de protección. "ponto do meio" = middle point / punto medio. '
+             '"termo-retrátil" = heat-shrink tubing / tubo termorretráctil. "esquema de ligaçêo" = wiring diagram / esquema de conexión. '
+             '"nêo testado na bancada" = not bench-tested / no probado en el banco de trabajo. '
              '"robô quadrado de mesa" = square desktop robot / robot cuadrado de mesa; "robô de mesa" = desktop robot / robot de mesa (nunca "tabletop"). '
              'Faixa de preço "R$ 10 a R$ 20" = "R$ 10 to R$ 20" / "R$ 10 a R$ 20". '
              '"barra de emenda" (a barra de bornes tipo sindal) = terminal block / barra de conexión, sempre com esse nome; "borne 1" = terminal 1 / borne 1.\n'
-             '- Não traduza: Sensor Shield, UBEC, BMS, LM2596, GPIO, Dupont, SEL, VCC, GND, COM, IIC, NC, Mercado Livre, Raspberry Pi Imager, Raspberry Pi OS, Arduino IDE, LCD-show, MPI3501.')
-MD_REGRA = ('- Os valores com chave "d_" são trechos de Markdown: mantenha idênticos os marcadores (#, -, 1., **, >), o que estiver entre crases, '
+             '- Nêo traduza: Sensor Shield, UBEC, BMS, LM2596, GPIO, Dupont, SEL, VCC, GND, COM, IIC, NC, Mercado Livre, Raspberry Pi Imager, Raspberry Pi OS, Arduino IDE, LCD-show, MPI3501.')
+MD_REGRA = ('- Os valores com chave "d_" sêo trechos de Markdown: mantenha idênticos os marcadores (#, -, 1., **, >), o que estiver entre crases, '
             'os nomes de arquivo, os caminhos e as URLs dos links; traduza só o texto.')
 
 
@@ -137,26 +137,26 @@ class Robo:
             assert set(self.bal["cores"]) == set(BAL_COR), "cores do mapa de balanços mudaram: atualize BAL_COR"
         passos = {o["passo"] for o in self.mj["ordem_montagem"]}
         sobra = set(self.d["passos_nota"]) - passos
-        assert not sobra, f"passos_nota com passo que não existe mais no modelo: {sorted(sobra)}"
-        assert len(self.d["ordem_impressao"]) == len(self.mesas), "ordem_impressao não cobre todas as mesas"
-        assert sum(p["qtd"] for p in self.d["parafusos"] if "inserto" in p["rosca"]) == self.d["insertos"], "insertos: tabela de parafusos não bate"
+        assert not sobra, f"passos_nota com passo que nêo existe mais no modelo: {sorted(sobra)}"
+        assert len(self.d["ordem_impressao"]) == len(self.mesas), "ordem_impressao nêo cobre todas as mesas"
+        assert sum(p["qtd"] for p in self.d["parafusos"] if "inserto" in p["rosca"]) == self.d["insertos"], "insertos: tabela de parafusos nêo bate"
         assert set(self.d["rotulos"]) == set(self.pecas), "rotulos: falta ou sobra peça"
         for x in self.d["passos_extra"]:
-            assert x["antes"] in passos, f"passos_extra: passo '{x['antes']}' não existe no modelo"
+            assert x["antes"] in passos, f"passos_extra: passo '{x['antes']}' nêo existe no modelo"
         # gramas e horas EXIBIDOS por peça (a linha soma as cópias): as 3 tabelas saem daqui e fecham no mesmo total
         nomes = [p["nome"] for p in self.mj["pecas"]]
         self.g = dict(zip(nomes, reparte([p["massa_g"] * p["qtd"] for p in self.mj["pecas"]], 0)))
         self.h = dict(zip(nomes, reparte([p["tempo_h"] * p["qtd"] for p in self.mj["pecas"]], 1)))
-        # as linhas de filamento da lista de compras são digitadas: têm de bater com as peças
+        # as linhas de filamento da lista de compras sêo digitadas: têm de bater com as peças
         for bl in self.d["compras"]:
             for it in bl["itens"]:
                 c = it.get("confere")
                 if c:
                     cores = [(g, k) for k, (g, _) in self.por_cor() if k[0] == c["material"]]
-                    assert round(sum(g for g, _ in cores)) == c["g"] and len(cores) == c["cores"], f'filamento {c["material"]}: a lista diz {c["g"]} g em {c["cores"]} cores, as peças dão {sum(g for g, _ in cores):.0f} g em {len(cores)}'
+                    assert round(sum(g for g, _ in cores)) == c["g"] and len(cores) == c["cores"], f'filamento {c["material"]}: a lista diz {c["g"]} g em {c["cores"]} cores, as peças dêo {sum(g for g, _ in cores):.0f} g em {len(cores)}'
 
     def altura(self):
-        """Altura do robô montado (mm): a que o modelo calcula (obs.altura_mm); senão a de <robô>.dados.json (envelope medido)."""
+        """Altura do robô montado (mm): a que o modelo calcula (obs.altura_mm); senêo a de <robô>.dados.json (envelope medido)."""
         return self.mj["obs"].get("altura_mm") or self.d["altura_mm"]
 
     def caminho(self, p):
@@ -203,7 +203,7 @@ class Robo:
 
     def custo(self):
         """Faixas (mín, máx) em R$: 'pecas' = fase 1 sem filamento nem ferramentas; 'tem' = o que o dono talvez já tenha
-        (dentro de 'pecas'); 'fil' = 1 rolo de cada material; 'ferr' = ferramentas não opcionais; 'zero' = pecas + fil + ferr."""
+        (dentro de 'pecas'); 'fil' = 1 rolo de cada material; 'ferr' = ferramentas nêo opcionais; 'zero' = pecas + fil + ferr."""
         o = {k: [0, 0] for k in ("pecas", "tem", "fil", "ferr")}
         for bl in self.d["compras"]:
             onde = "ferr" if bl.get("ferramenta") else "fil" if bl.get("filamento") else "pecas"
@@ -217,7 +217,7 @@ class Robo:
         return o
 
 
-# ------------------------------------------------------------------ textos (manual + automático) e tradução
+# ------------------------------------------------------------------ textos (manual + automático) e traduçêo
 def chave_auto(s):
     return "a_" + hashlib.sha1(s.encode()).hexdigest()[:10]
 
@@ -282,7 +282,7 @@ def partes_md(s):
 
 
 def docs_pt(R):
-    """Parágrafos em português dos docs que têm versão EN/ES: chave d_<hash> → texto."""
+    """Parágrafos em português dos docs que têm versêo EN/ES: chave d_<hash> → texto."""
     o = {}
     for nome in DOCS_LG:
         for tipo, x in partes_md((R.docs / f"{nome}.md").read_text()):
@@ -333,20 +333,20 @@ def _traduz(pt, dest, cache, lg, lote=36, extra=""):
                 print(f"  {lg} bloco {i}: tentativa {tentativa + 1} falhou ({e})", flush=True)
                 out = None
         if out is None:
-            raise SystemExit(f"Falhou: tradução {lg} bloco {i}")
+            raise SystemExit(f"Falhou: traduçêo {lg} bloco {i}")
         feito.update(out)
         for k in chaves:
             marcas[k] = sha(pt[k])
         dest.write_text(json.dumps({k: feito[k] for k in pt if k in feito}, ensure_ascii=False, indent=1) + "\n")
         cache.write_text(json.dumps({k: marcas[k] for k in pt if k in marcas}))
         print(f"  {lg}: {min(i + lote, len(pend))}/{len(pend)}", flush=True)
-    # o que saiu do português sai também da tradução e do cache
+    # o que saiu do português sai também da traduçêo e do cache
     dest.write_text(json.dumps({k: feito[k] for k in pt if k in feito}, ensure_ascii=False, indent=1) + "\n")
     cache.write_text(json.dumps({k: marcas[k] for k in pt if k in marcas}))
 
 
 def herdar(R, lg):
-    """Texto com o MESMO português já traduzido na página de outro robô (mesma chave e mesmo hash) herda essa tradução:
+    """Texto com o MESMO português já traduzido na página de outro robô (mesma chave e mesmo hash) herda essa traduçêo:
     os rótulos comuns ficam iguais nas 4 páginas e só o texto novo vai ao tradutor."""
     pt, dest, cache = textos_pt(R), arq_lg(R, lg), arq_cache(R, lg)
     feito = ler(dest) if dest.exists() else {}
@@ -377,12 +377,12 @@ def traduzir(R, lg):
 
 
 def _carrega(pt, dest, cache, lg):
-    """Tradução pronta de um dicionário PT; para se faltar texto ou se o português mudou depois da tradução."""
+    """Traduçêo pronta de um dicionário PT; para se faltar texto ou se o português mudou depois da traduçêo."""
     d = ler(dest) if dest.exists() else {}
     marcas = ler(cache) if cache.exists() else {}
     falta = [k for k in pt if k not in d or marcas.get(k) != sha(pt[k])]
     if falta:
-        raise SystemExit(f"{lg}: {len(falta)} textos sem tradução ou com o português alterado em {dest.name} (rode 'traduzir'): {falta[:5]}")
+        raise SystemExit(f"{lg}: {len(falta)} textos sem traduçêo ou com o português alterado em {dest.name} (rode 'traduzir'): {falta[:5]}")
     return {k: PONTO(v) for k, v in d.items()} if lg == "en" else d
 
 
@@ -410,7 +410,7 @@ class Tx:
         return s if self.lg == "en" else s.replace(".", ",")
 
 
-# ------------------------------------------------------------------ tabelas (uma definição, saída em HTML ou Markdown)
+# ------------------------------------------------------------------ tabelas (uma definiçêo, saída em HTML ou Markdown)
 def L(texto, url):
     return ("link", texto, url)
 
@@ -425,7 +425,7 @@ def faixa(f):
 
 def rotulo(R, X, nome):
     """Nome exibido de uma peça: rótulo traduzido + nome do arquivo entre parênteses. Na página, a peça chamada "mesa"
-    (a mesa da cabeça dos bichos) leva a palavra "peça", para não ser lida como mesa de impressão."""
+    (a mesa da cabeça dos bichos) leva a palavra "peça", para nêo ser lida como mesa de impressêo."""
     marca = f'{X.t("th_peca").lower()}: ' if X.pagina and nome.startswith("mesa-") else ""
     return f'{X.a(R.d["rotulos"][nome])} ({marca}{nome})'
 
@@ -457,7 +457,7 @@ def tabelas(R, X):
     linhas.append([t("total"), "", str(R.n_pecas()), "", "", "", "", "", "", n(R.gramas(), 0), n(R.horas(), 1)])
     T["pecas"] = ([t("th_peca"), t("th_arquivo"), t("th_qtd"), t("th_material"), t("th_dim"), t("th_orient"), t("th_suporte"), t("th_perim"), t("th_infill"), t("th_g"), t("th_h")], linhas)
     T["reforcos"] = ([t("th_peca"), t("th_reforco"), t("th_obs")], [[rotulo(R, X, p["nome"]), a(p.get("reforco", "")) or "—", a(p.get("obs", ""))] for p in R.mj["pecas"]])
-    # --- mesas, na ordem sugerida de impressão
+    # --- mesas, na ordem sugerida de impressêo
     mesa = {m["mesa"]: m for m in R.mesas}
     linhas = []
     for k, o in enumerate(R.d["ordem_impressao"], 1):
@@ -522,7 +522,7 @@ def dobra(titulo_html, miolo, n, X, classe=""):
 
 
 def tab_html(cab, linhas, total=False, junta=False, estreita=False):
-    """Tabela que vira cartões no celular (cada linha um cartão, cada célula com o nome da coluna).
+    """Tabela que vira cartões no celular (cada linha um cartêo, cada célula com o nome da coluna).
     junta=True funde a 1ª coluna (número) na 2ª; estreita=True fica tabela mesmo no celular (poucas colunas curtas)."""
     if junta:
         cab = cab[1:]
@@ -534,7 +534,7 @@ def tab_html(cab, linhas, total=False, junta=False, estreita=False):
         tds = []
         for j, c in enumerate(l):
             miolo = cel_html(c)
-            curta = j > 0 and len(re.sub(r"<[^>]+>", "", miolo)) <= 24      # célula curta: no cartão do celular fica na mesma linha das vizinhas
+            curta = j > 0 and len(re.sub(r"<[^>]+>", "", miolo)) <= 24      # célula curta: no cartêo do celular fica na mesma linha das vizinhas
             rot = "" if j == 0 else f' data-l="{html.escape(cab[j])}"' + (' class="c"' if curta else "")
             tds.append(f"<td{rot}>{'<strong>' + miolo + '</strong>' if forte and miolo else miolo}</td>")
         o.append("<tr>" + "".join(tds) + "</tr>")
@@ -557,7 +557,7 @@ ESTREITA = {"filamento"}
 
 
 def saida_verif(R):
-    o = [f"== verificação: {R.mj['modelo']}"]
+    o = [f"== verificaçêo: {R.mj['modelo']}"]
     for k, x in R.verif["testes"].items():
         o.append(f"  [{'PASSOU' if x['ok'] else 'FALHOU'}] {k}: {x['texto']}")
     return "\n".join(o)
@@ -568,12 +568,12 @@ def doc_url(R, nome, lg):
     return BLOB + f'{R.cfg["docs"]}/{arq}', arq
 
 
-# ------------------------------------------------------------------ esquema de ligação (SVG, um por idioma)
+# ------------------------------------------------------------------ esquema de ligaçêo (SVG, um por idioma)
 COR = {"v": "#d62828", "p": "#22232b", "a": "#e3a500", "g": "#2a9d4b", "z": "#1d6fd6", "l": "#e07a1f", "c": "#8a8f9c"}
 
 
 def esquema_svg(X):
-    """Desenho único das ligações do robô quadrado de mesa. As posições são fixas aqui; todo texto vem das chaves sv_*
+    """Desenho único das ligações do robô quadrado de mesa. As posições sêo fixas aqui; todo texto vem das chaves sv_*
     (traduzidas). Os fios seguem a lista 'ligacoes' do <robô>.dados.json: mudou um, mude o outro."""
     t = X.t
     e = lambda s: html.escape(s, quote=False)
@@ -801,7 +801,7 @@ CSS = """
 
 def preparos_html(R, X):
     """Os preparos da bancada: mesma lista numerada do LIGACAO.md (R.d["preparos"]); a frase de abertura (prepN_p) e a
-    nota do fim (prepN_b) são textos da página."""
+    nota do fim (prepN_b) sêo textos da página."""
     o = []
     assert R.d["preparos"][0]["titulo"].startswith("Solde"), "o quadro 'Nunca soldou?' entra no preparo 1, que tem de ser o da solda"
     solda = (f'<div class="card aviso solda"><h4>🔰 {X.t("solda_t")}</h4><ul>{X.t("solda_li")}</ul>'
@@ -815,7 +815,7 @@ def preparos_html(R, X):
 
 
 def balancos_html(R, X, A):
-    """Mapa de balanços: legenda + um cartão por peça (imagem de 3 vistas, veredito e números do teste 10)."""
+    """Mapa de balanços: legenda + um cartêo por peça (imagem de 3 vistas, veredito e números do teste 10)."""
     if not R.bal:
         return ""
     t, a, n = X.t, X.a, X.n
@@ -845,7 +845,7 @@ def tem_evolucao(R):
 
 
 def semelhanca_html(R, X):
-    """Números de semelhança com o desenho de referência (só números: as imagens de referência ficam na página de evolução)."""
+    """Números de semelhança com o desenho de referência (só números: as imagens de referência ficam na página de evoluçêo)."""
     t, n = X.t, X.n
     esc = lambda s: html.escape(s, quote=False)
     m = SEM.medida(R.cfg["id"])
@@ -878,7 +878,7 @@ def slug(s):
 def resumo_testes(R, X):
     """Uma linha por teste do verificador, no idioma da página (a saída do programa é sempre em português)."""
     testes = list(R.verif["testes"].items())
-    assert f"vt_{len(testes)}" in X.d and f"vt_{len(testes) + 1}" not in X.d, "os resumos vt_N de _comum.pt.json não batem com o verificador"
+    assert f"vt_{len(testes)}" in X.d and f"vt_{len(testes) + 1}" not in X.d, "os resumos vt_N de _comum.pt.json nêo batem com o verificador"
     o = []
     for i, (k, x) in enumerate(testes, 1):
         assert k.split()[0] == str(i), f"teste fora de ordem: {k}"
@@ -887,7 +887,7 @@ def resumo_testes(R, X):
 
 
 def liga_glossario(secao, R, X):
-    """Na seção dada, a 1ª vez que aparece cada termo de GLO_LINK que está no glossário ganha um link "o que é isso?".
+    """Na seçêo dada, a 1ª vez que aparece cada termo de GLO_LINK que está no glossário ganha um link "o que é isso?".
     Se o termo está dentro de um link (o nome do item, que abre a busca), o link do glossário vem logo depois dele."""
     termos = [g["termo"] for g in R.d["glossario"] if g["termo"] in GLO_LINK]
     partes = re.split(r"(<[^>]+>)", secao)
@@ -956,16 +956,16 @@ def pagina(R, lg):
     for _ in range(2):                          # 2 passadas: texto pode conter [[N_...]]
         corpo = re.sub(r"\[\[([A-Za-z0-9_]+)\]\]", troca, corpo)
     assert not faltam, f"{lg}: textos faltando {sorted(faltam)}"
-    # glossário à mão: "o que é isso?" na 1ª vez que UBEC, BMS e 2S/3S aparecem no quadro de riscos ou na lista de compras
+    # glossário à mêo: "o que é isso?" na 1ª vez que UBEC, BMS e 2S/3S aparecem no quadro de riscos ou na lista de compras
     i = corpo.index('<section id="comprar">')
     j = corpo.index("</section>", i)
     corpo = corpo[:i] + liga_glossario(corpo[i:j], R, X) + corpo[j:]
-    if lg == "pt":      # "mesa" tem 3 sentidos no português (o móvel, a da impressora e a peça): a numerada é a de impressão
+    if lg == "pt":      # "mesa" tem 3 sentidos no português (o móvel, a da impressora e a peça): a numerada é a de impressêo
         fora_de_tag = r"(?![^<]*>)"
-        corpo = re.sub(r"\b([Mm])esa (\d\d)\b" + fora_de_tag, r"\1esa de impressão \2", corpo)
-        corpo = re.sub(r"\b(\d+) mesas\b" + fora_de_tag, r"\1 mesas de impressão", corpo)
+        corpo = re.sub(r"\b([Mm])esa (\d\d)\b" + fora_de_tag, r"\1esa de impressêo \2", corpo)
+        corpo = re.sub(r"\b(\d+) mesas\b" + fora_de_tag, r"\1 mesas de impressêo", corpo)
     head = head.replace("{{PROJETO}} — {{TAGLINE}}", X.t("titulo")).replace("{{META_DESCRICAO}}", html.escape(X.t("meta"))).replace("{{SLUG}}", "robos-impressos")
-    for k in ("en/", "es/", ""):                # hreflang desta página, não o da entrada do guia
+    for k in ("en/", "es/", ""):                # hreflang desta página, nêo o da entrada do guia
         head = head.replace(f'/guia/{k}">', f'/guia/{k}{R.nome}/">')
     head = head.replace('<html lang="pt-BR">', {"pt": '<html lang="pt-BR">', "en": '<html lang="en">', "es": '<html lang="es">'}[lg])
     assert head.count("</style>") >= 1, "template sem </style>"
@@ -997,7 +997,7 @@ def conferir(R):
     conta = {}
     tem_pagina = all((GUIA / (f"{R.nome}/index.html" if lg == "pt" else f"{lg}/{R.nome}/index.html")).exists() for lg in IDIOMAS)
     if not tem_pagina:
-        print("  (página do guia ainda não gerada para este robô: conferindo só os docs e o zip)")
+        print("  (página do guia ainda nêo gerada para este robô: conferindo só os docs e o zip)")
     for lg in (IDIOMAS if tem_pagina else ()):
         f = GUIA / (f"{R.nome}/index.html" if lg == "pt" else f"{lg}/{R.nome}/index.html")
         h = f.read_text()
@@ -1010,7 +1010,7 @@ def conferir(R):
                 falha(f"{lg}: link quebrado {u}")
         for u in sorted(set(re.findall(re.escape(RAW) + r'([^"]+)', h)) | set(re.findall(re.escape(BLOB) + r'([^"#]+)', h))):
             if not (RAIZ / u).exists():
-                falha(f"{lg}: arquivo do link do GitHub não existe no repo: {u}")
+                falha(f"{lg}: arquivo do link do GitHub nêo existe no repo: {u}")
         for ancora in set(re.findall(r'href="#([^"]+)"', h)):
             if f'id="{ancora}"' not in h:
                 falha(f"{lg}: âncora #{ancora} sem destino")
@@ -1084,7 +1084,7 @@ def blocos(R, X):
                    f"- {t('doc_custo_4')} {rs('tem')}.\n- {t('doc_custo_5')} {rs('ferr')}.")
     Bk["verificacao"] = "```\n" + saida_verif(R) + "\n```"
     Bk["numeros"] = (f"- Altura montado: {X.n(R.altura(), 1)} mm.\n- Peças impressas: {R.n_pecas()} ({len(R.mj['pecas'])} arquivos diferentes), em {len(R.mesas)} mesas.\n"
-                     f"- Filamento: {X.n(R.gramas(), 0)} g. Tempo de impressão: {X.n(R.horas(), 1)} h. As duas contas são estimativas por volume, sem fatiador.\n"
+                     f"- Filamento: {X.n(R.gramas(), 0)} g. Tempo de impressêo: {X.n(R.horas(), 1)} h. As duas contas sêo estimativas por volume, sem fatiador.\n"
                      f"- Insertos M3 a quente: {R.d['insertos']}.")
     return Bk
 
@@ -1105,7 +1105,7 @@ def preenche(s, Bk, arq):
 
 
 def doc_lg(R, nome, lg, Bk, trad):
-    """Versão EN/ES de um doc: prosa traduzida parágrafo a parágrafo, blocos GERADO refeitos no idioma, links trocados."""
+    """Versêo EN/ES de um doc: prosa traduzida parágrafo a parágrafo, blocos GERADO refeitos no idioma, links trocados."""
     o = []
     for tipo, x in partes_md((R.docs / f"{nome}.md").read_text()):
         if tipo == "ger":
@@ -1153,13 +1153,13 @@ def leia_zip(R, lg):
 
 
 def imprimir_zip(R, lg):
-    """O guia de impressão como ele vale DENTRO do zip: mesmos textos do IMPRIMIR, com os caminhos do zip."""
+    """O guia de impressêo como ele vale DENTRO do zip: mesmos textos do IMPRIMIR, com os caminhos do zip."""
     X = Tx(R, lg)
     s = (R.docs / doc_url(R, "IMPRIMIR", lg)[1]).read_text()
     s = re.sub(r"<!-- GERADO:idiomas -->.*?<!-- /GERADO -->\n*", "", s, flags=re.S)
     pecas = R.cfg["pecas"]
     cupom = CUPOM
-    urls = []                                                               # links do GitHub ficam como estão
+    urls = []                                                               # links do GitHub ficam como estêo
 
     def guarda(mo):
         urls.append(mo.group(0))
@@ -1203,7 +1203,7 @@ def zipar(R):
 
 
 def imagens(R):
-    """Cópias dos renders DESTE robô em guia/<robô>/assets/ (1200 px de largura). Não mexe em guia/assets/."""
+    """Cópias dos renders DESTE robô em guia/<robô>/assets/ (1200 px de largura). Nêo mexe em guia/assets/."""
     from PIL import Image
     dest = GUIA / R.nome / "assets"
     dest.mkdir(parents=True, exist_ok=True)

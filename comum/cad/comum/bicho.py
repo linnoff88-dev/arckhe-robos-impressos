@@ -17,7 +17,7 @@ from cad.comum.geo import (Pele, arrastar, caixa, campo_blobs, casco, cil, elips
 
 RIM_Z = Z1 + 0.2          # as orelhas das cascas assentam 0,2 acima do piso
 SAIA_Z = Z0 - 2.0         # a parede do torso desce 2 mm abaixo do piso e esconde a placa
-CHAO_Z = 3.0              # borda de baixo de pernas e cauda (3 mm acima do chão)
+CHAO_Z = 3.0              # borda de baixo de pernas e cauda (3 mm acima do chêo)
 LUG_Z = (RIM_Z, RIM_Z + 7.5)
 
 
@@ -54,11 +54,11 @@ def espelhar_blobs(blobs):
     return [((-b[0][0], b[0][1], b[0][2]), b[1]) + tuple(b[2:]) for b in blobs]
 
 
-# ---------------------------------------------------------------- orelhas de fixação (insertos M3)
+# ---------------------------------------------------------------- orelhas de fixaçêo (insertos M3)
 def orelha_piso(x, y, ext: Manifold, para=(1, 0, 0), rampa=None, larg=9.0, comp=10.0):
     """Orelha com inserto M3 vertical (parafuso vem de baixo, pelo piso do chassi).
-    `para` = direção em que a orelha se estende até encontrar a parede da casca.
-    `rampa` = direção (na impressão) de onde vem a mesa: cria a rampa autoportante."""
+    `para` = direçêo em que a orelha se estende até encontrar a parede da casca.
+    `rampa` = direçêo (na impressêo) de onde vem a mesa: cria a rampa autoportante."""
     z0, z1 = LUG_Z
     para = np.asarray(para, float)
     ex = 60.0
@@ -81,7 +81,7 @@ def gordo(pele: Pele, folga=None) -> Manifold:
 # ---------------------------------------------------------------- torso
 def torso(pele: Pele, rodas=True):
     """Devolve (frente, costas, ext, int) já com: borda de baixo, abertura da gola, poços das rodas,
-    orelhas de fixação no piso e pinos-guia. Recortes do modelo (barriga, cristas...) vêm depois."""
+    orelhas de fixaçêo no piso e pinos-guia. Recortes do modelo (barriga, cristas...) vêm depois."""
     ext = pele.solido()
     inte = pele.deslocado(-F.parede)
     casca = ext - inte
@@ -181,9 +181,9 @@ def traseiro(pele: Pele, torso_gordo: Manifold):
 def cabeca(pele: Pele, boca: dict, junta=None, r_soquete=None, cabeca_z=None, recuo=None):
     """Crânio e mandíbula a partir da pele da cabeça.
     boca = {y_eixo, z_eixo, y_corte, z0, incl (dz/dy), raio_sorriso, folga}.
-    Por bicho (padrão = PESCOCO): `r_soquete` = raio da esfera oca em volta da junta (padrão gola_r + junta);
+    Por bicho (padrêo = PESCOCO): `r_soquete` = raio da esfera oca em volta da junta (padrêo gola_r + junta);
     `cabeca_z` = altura do plano de baixo da cabeça acima do centro da junta; `recuo` = quanto a mandíbula se afasta
-    da esfera do soquete (padrão: o recuo do ponto mais baixo dela na abertura máxima; quem alivia a mandíbula ângulo a
+    da esfera do soquete (padrêo: o recuo do ponto mais baixo dela na abertura máxima; quem alivia a mandíbula ângulo a
     ângulo, como o dino, passa um valor pequeno)."""
     ext = pele.solido()
     inte = pele.deslocado(-F.parede)
@@ -198,7 +198,7 @@ def cabeca(pele: Pele, boca: dict, junta=None, r_soquete=None, cabeca_z=None, re
     g = boca.get("folga", 1.2)
 
     def inferior(dz):
-        """Região abaixo da superfície da boca (cilindro de raio grande = sorriso), deslocada dz."""
+        """Regiêo abaixo da superfície da boca (cilindro de raio grande = sorriso), deslocada dz."""
         R = boca["raio_sorriso"]
         z0 = boca["z0"] + dz
         ang = np.degrees(np.arctan(boca["incl"]))
@@ -213,7 +213,7 @@ def cabeca(pele: Pele, boca: dict, junta=None, r_soquete=None, cabeca_z=None, re
     if recuo is None:
         recuo = max(zp - zb, 0.0) * np.sin(np.radians(abs(N.boca[1]))) + 1.5
     mand = mand - esfera((CX, CY, CZ), N.gola_r + junta + recuo, seg=96)
-    # crânio: tira a região da mandíbula + cunha atrás/abaixo do eixo (onde a mandíbula recua ao abrir)
+    # crânio: tira a regiêo da mandíbula + cunha atrás/abaixo do eixo (onde a mandíbula recua ao abrir)
     t = np.tan(np.radians(abs(N.boca[1]) + 3))
     cunha = prisma([(yc - g - (zp - (zb - 5)) * t, zb - 5), (yc - g, zp), (yc - g, 500), (400, 500), (400, zb - 5)], "x", -200, 200)
     cran = casca - (inferior(+g / 2) ^ cunha)
@@ -222,7 +222,7 @@ def cabeca(pele: Pele, boca: dict, junta=None, r_soquete=None, cabeca_z=None, re
 
 def olho(c, r, direcao, iris_r, pupila_r, cran, cab_ext, lado_plano=0.30):
     """Copo do olho no crânio + olho (calota), íris e pupila como peças de encaixe.
-    Devolve (cranio, olho, iris, pupila) na posição de montagem."""
+    Devolve (cranio, olho, iris, pupila) na posiçêo de montagem."""
     c = np.asarray(c, float)
     d = np.asarray(direcao, float)
     d = d / np.linalg.norm(d)
@@ -242,7 +242,7 @@ def olho(c, r, direcao, iris_r, pupila_r, cran, cab_ext, lado_plano=0.30):
 
 def olho_sensor(c, r, direcao, iris_r, pupila_r, cran, cab_ext, placa, furo_d, furos_placa=(), t_iris=0.45, t_pupila=0.62, lado_plano=0.30):
     """Olho com SENSOR atrás da pupila (câmera, ToF...). Peças: olho (calota branca com o bolso da placa aberto por
-    trás), íris (anel com degrau) e PUPILA (tampão escuro VAZADO no centro: a lente ou a janela do sensor olha por
+    trás), íris (anel com degrau) e PUPILA (tampêo escuro VAZADO no centro: a lente ou a janela do sensor olha por
     ele). A placa entra por trás e encosta na face de trás da íris; o cabo sai por trás, pela janela aberta no copo.
     placa = (largura, altura) da placa; furo_d = Ø do furo central da pupila; furos_placa = [(x, y)] dos parafusos
     M2 da placa (furo piloto na íris), no referencial do olho.
@@ -278,7 +278,7 @@ def olho_sensor(c, r, direcao, iris_r, pupila_r, cran, cab_ext, placa, furo_d, f
 
 def crista(pele: Pele, pontos_yz, n_esp, alt, larg_base, esp=6.0, fundo=4.0, inclina=0.25, dentro=(0, 0, 0)):
     """Crista no plano de simetria (X=0): lâmina de `esp` mm com `n_esp` espinhos em folha.
-    pontos_yz = lista de (y, z) FORA da pele, na ordem; cada ponto é projetado na pele na direção de `dentro`.
+    pontos_yz = lista de (y, z) FORA da pele, na ordem; cada ponto é projetado na pele na direçêo de `dentro`.
     Devolve (crista, bolso, nervura): bolso = recorte na casca; nervura = reforço por dentro."""
     from shapely.geometry import LineString, Polygon
     from shapely.ops import unary_union
@@ -340,7 +340,7 @@ def unha_local(r=9.0, alt=11.0, assento=2.4):
 
 
 def mat_de_z_para(n, p):
-    """Matriz que leva o eixo +Z local para a direção n, com origem em p."""
+    """Matriz que leva o eixo +Z local para a direçêo n, com origem em p."""
     n = np.asarray(n, float)
     n = n / np.linalg.norm(n)
     z = np.array([0, 0, 1.0])
@@ -377,8 +377,8 @@ def mecanica_cabeca(p_cab: Pele, cran, mand, c_ext, c_int, boca, zcam, camera=Tr
     dentro da cabeça e contra a esfera da junta (cabeça baixa e de queixo raso, como a da capivara).
     `eixo_oculto`: NENHUM furo no rosto. À direita o braço do horn encaixa entre 2 nervuras da almofada (sem
     parafuso por fora); à esquerda um pino Ø4 da mesa entra num soquete cego da mandíbula (ela abre e encaixa por
-    pressão). Sem bucha: a matriz devolvida é None.
-    `servo_em_pe`: o micro servo da boca vai com o corpo para CIMA (e não para a frente): mandíbula curta, em que o
+    pressêo). Sem bucha: a matriz devolvida é None.
+    `servo_em_pe`: o micro servo da boca vai com o corpo para CIMA (e nêo para a frente): mandíbula curta, em que o
     corpo do servo deitado sairia pela lateral do queixo (dino).
     `sondas`: onde (y a partir do eixo da boca) se mede a largura da mandíbula para assentar a almofada do horn;
     mandíbula curta e pontuda (dino) usa sondas mais perto do eixo.
@@ -404,7 +404,7 @@ def mecanica_cabeca(p_cab: Pele, cran, mand, c_ext, c_int, boca, zcam, camera=Tr
             for sz in (1, -1):
                 cran = cran - cil((sx * fx / 2, y_placa, zcam + sz * fz / 2), (sx * fx / 2, y_placa + 7, zcam + sz * fz / 2), F.m2_piloto / 2, seg=12)
         cran = cran - cil((0, y_placa + 1.3, zcam), (0, ycam + 40, zcam), 7.0, seg=32)
-    # fixação crânio -> mesa (feita na BANCADA, antes de a cabeça ir para o pescoço): 2 orelhas na frente,
+    # fixaçêo crânio -> mesa (feita na BANCADA, antes de a cabeça ir para o pescoço): 2 orelhas na frente,
     # junto aos cantos da boca, + 1 atrás; os 3 parafusos M3 entram por baixo, pela mesa.
     fix = [(46.0, yp + 8.0), (-46.0, yp + 8.0), (0.0, CY - 46.0)]
     for (fx_, fy_) in fix:
@@ -442,7 +442,7 @@ def mecanica_cabeca(p_cab: Pele, cran, mand, c_ext, c_int, boca, zcam, camera=Tr
         mand = mand - cil((xi_e + 2, yp, zp), (xi_e - 40, yp, zp), F.m3_passante / 2, seg=16)
     mand = mand - cil((xi_e + 0.01, yp, zp), (xi_e + 14, yp, zp), 4.3, seg=24)      # assento plano da bucha
 
-    # mesa da cabeça (fica de cabeça para baixo na impressão: o que pende, sobe)
+    # mesa da cabeça (fica de cabeça para baixo na impressêo: o que pende, sobe)
     x_ponta = xflat - P.MICRO.horn[3]
     x_aba = x_ponta - P.MICRO.aba_ate_ponta
     mesa = uniao(caixa(-30, 30, CY - 18, yp + 23.5, zm, zmt), caixa(-8, 8, CY - 52, CY - 17.9, zm, zmt),
@@ -464,7 +464,7 @@ def mecanica_cabeca(p_cab: Pele, cran, mand, c_ext, c_int, boca, zcam, camera=Tr
             - caixa(x_aba - 4, x_aba + 1, yp - jw / 2, yp + jw / 2, zcs - jl / 2, zcs + jl / 2)
         for dz in (-P.MICRO.furos_aba / 2, P.MICRO.furos_aba / 2):
             placa_s = placa_s - furo((x_aba + 0.5, yp, zcs + dz), (-1, 0, 0), 4, F.m2_piloto)
-    xl = xi_e + 4.1                      # face de fora da orelha do eixo livre (bucha de 3,4 no vão)
+    xl = xi_e + 4.1                      # face de fora da orelha do eixo livre (bucha de 3,4 no vêo)
     orelha_e = caixa(xl, xl + 7.0, yp - 5.5, yp + 5.5, zp, zm + 0.01) + cil((xl, yp, zp), (xl + 7.0, yp, zp), 5.5)
     if not eixo_oculto:
         orelha_e = orelha_e - inserto((xl, yp, zp), (1, 0, 0))
@@ -500,7 +500,7 @@ def mecanica_cabeca(p_cab: Pele, cran, mand, c_ext, c_int, boca, zcam, camera=Tr
 def frente_com_painel(p_torso: Pele, frente, costas, t_ext, t_int, bc, br, faixas=True, y_raio=-16.0, bracos=True, z_mic=None):
     """Painel da frente (barriga): janela + rebaixo no torso-frente, painel separado com a grade e o anel do
     alto-falante (fase 2), 2 parafusos do painel, 2 parafusos do torso-frente nos postes do chassi (escondidos
-    sob o painel), furos do cubo dos braços, furos de microfone, janela do sensor da frente e ventilação do Pi.
+    sob o painel), furos do cubo dos braços, furos de microfone, janela do sensor da frente e ventilaçêo do Pi.
     Devolve (frente, costas, painel, componente_alto_falante)."""
     from cad.comum import componentes as C
     from cad.comum.modelo import Comp
@@ -554,7 +554,7 @@ def frente_com_painel(p_torso: Pele, frente, costas, t_ext, t_int, bc, br, faixa
     for xm in (-18, -6, 6, 18):
         frente = frente - cil((xm, y_raio, zmic), (xm, 120, zmic), 1.0, seg=12)
     frente = frente - cil((0, y_raio, bc[1] - br[1] - 9), (0, 120, bc[1] - br[1] - 9), 5.0, seg=24)
-    # fase 2: ventilação do Pi nas costas (rasgos na altura da bandeja B)
+    # fase 2: ventilaçêo do Pi nas costas (rasgos na altura da bandeja B)
     zv = B.trilho_z[1] + 14
     for i in range(5):
         costas = costas - caixa(-22 + i * 10, -22 + i * 10 + 4, -200, -76, zv - 12, zv + 12)

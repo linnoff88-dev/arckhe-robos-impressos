@@ -2,7 +2,7 @@
 """Imagem de referência → malha 3D, LOCAL na GPU (Hunyuan3D-2, só a FORMA; sem textura, sem API, sem nuvem).
 
 Serve para ter uma malha do personagem parecida com a referência, que a etapa de CAD usa como casca externa.
-NÃO faz parte do build (comum/cad/gerar.py não depende disto) e precisa de coisas que não estão no repo:
+NêO faz parte do build (comum/cad/gerar.py nêo depende disto) e precisa de coisas que nêo estêo no repo:
   - as imagens de referência do dono e os recortes sem fundo (referencia/recortes/*-rgba.png, feitos por
     `comum/cad/comparar.py --mascaras`);
   - um venv próprio com torch+CUDA, diffusers, transformers, torchvision, einops, omegaconf, opencv, pymeshlab:
@@ -38,7 +38,7 @@ MODELOS = {
 
 
 def guarda_memoria(minimo_gb):
-    """No GB10 a memória é uma só para CPU e GPU e o cgroup não segura o CUDA: se faltar, mata o processo."""
+    """No GB10 a memória é uma só para CPU e GPU e o cgroup nêo segura o CUDA: se faltar, mata o processo."""
     def laco():
         while True:
             for linha in open("/proc/meminfo"):

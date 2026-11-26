@@ -7,7 +7,7 @@ Estrutura:
   projetos/<pasta>/          um robô: modelo.py + stl/ 3mf/ mesas/ componentes/ imagens/ + montagem.json,
                              montagem.glb, mesas.json, verificacao.json, verificacao-saida.txt e os docs
 
-O id do modelo (usado no código, em `parametros.py` e no nome dos STL) não muda; só a PASTA do cubo que roda
+O id do modelo (usado no código, em `parametros.py` e no nome dos STL) nêo muda; só a PASTA do cubo que roda
 tem hífen. Robô novo = uma linha em MODELOS + `projetos/<pasta>/modelo.py` com `construir() -> Modelo`.
 
 Uso em shell (os .sh pegam a pasta por aqui):

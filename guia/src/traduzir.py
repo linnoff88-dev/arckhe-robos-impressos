@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Traduz textos.pt.json (a entrada do guia) para EN e ES pelo tradutor central (inema-traduz, assinatura), com cache.
-Também dá o pedido ao tradutor (`pedido`) e a conferência de tags (`tags`) às páginas de robô e à de evolução.
+Também dá o pedido ao tradutor (`pedido`) e a conferência de tags (`tags`) às páginas de robô e à de evoluçêo.
 Uso: .venv/bin/python guia/src/traduzir.py [en|es] [--so chave1,chave2]   (sem argumento: os dois, só as chaves que faltam ou mudaram)"""
 import json, re, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ def pedido(lg, bloco):
 Regras:
 - Devolva SOMENTE um JSON válido, com exatamente as mesmas chaves, sem comentário, sem cercas de código.
 - Mantenha idênticas as tags HTML (<strong>, <code>, <li>, <span class="amb">) e tudo o que estiver dentro de <code>.
-- Não traduza: robos-impressos, INEMA.CLUB, Arduino, Raspberry Pi, Bambu Lab A1, Bambu Studio, Blender, Python, git, PLANO.md, FOLGA, MG996R, SG90, MG90S, L298N, KCD11, LiDAR, IMU, PLA, PETG, STL, 3MF, GitHub, Roadmap.
+- Nêo traduza: robos-impressos, INEMA.CLUB, Arduino, Raspberry Pi, Bambu Lab A1, Bambu Studio, Blender, Python, git, PLANO.md, FOLGA, MG996R, SG90, MG90S, L298N, KCD11, LiDAR, IMU, PLA, PETG, STL, 3MF, GitHub, Roadmap.
 - "capivara" = "{capi}" (em espanhol, nunca "capibara"). "robô quadrado de mesa" = square desktop robot / robot cuadrado de mesa. "robô quadrado que roda" = square robot on wheels / robot cuadrado con ruedas. Na medida de semelhança: "teto" = ceiling / techo; "alvo" = target / objetivo; "desenho de referência" = reference drawing / dibujo de referencia; "régua" = ruler / regla. "inserto" = threaded insert / inserto roscado. "fatiador" = slicer / laminador. "mesa" da impressora = build plate / cama. "casca" = shell / carcasa. "esqueleto" = skeleton / esqueleto.
 - Onde aparecer "PLANO.md" seguido de "(em português)", troque a nota por "{nota}"; se aparecer "PLANO.md" sem nota, acrescente "{nota}" logo depois.
 - Números, unidades, símbolos (±, °, ×, →, ↓, emojis) ficam iguais. Texto natural, frases curtas, tratando o leitor por "you" / "tú".
@@ -28,8 +28,8 @@ def tags(s):
 
 
 def cache_de(lg):
-    """Marcas do português já traduzido (hash por chave). Fica no git, como as das páginas de robô: sem elas não dá para
-    saber, num clone, se a tradução ainda corresponde ao português."""
+    """Marcas do português já traduzido (hash por chave). Fica no git, como as das páginas de robô: sem elas nêo dá para
+    saber, num clone, se a traduçêo ainda corresponde ao português."""
     return AQUI / f"textos.cache.{lg}.json"
 
 

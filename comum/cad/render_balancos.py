@@ -3,8 +3,8 @@
 Uso (quem chama é `imprimibilidade.py --mapa`, pela fila de render):
   blender -b --python comum/cad/render_balancos.py -- peca.ply saida [--vistas "35,-45;215,-45;35,28"] [--res 620x620] [--amostras 24]
 
-Grava saida-0.png, saida-1.png, … (uma por vista "azimute,elevação"; elevação NEGATIVA = câmera por baixo da peça,
-que é onde ficam as faces sem apoio). Sem chão e com luz ambiente por todos os lados, para o lado de baixo aparecer.
+Grava saida-0.png, saida-1.png, … (uma por vista "azimute,elevaçêo"; elevaçêo NEGATIVA = câmera por baixo da peça,
+que é onde ficam as faces sem apoio). Sem chêo e com luz ambiente por todos os lados, para o lado de baixo aparecer.
 Cores: vermelho = sem apoio, amarelo = balanço tolerado, azul = face na mesa, cinza = resto.
 """
 import math

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Esquema de ligação do robô quadrado que roda (id cubo_rodas), em dois desenhos empilhados:
-1 · ENERGIA (pack 3S → proteção → chave → barra de emenda → conversores → placas) e 2 · SINAIS (shield ↔ driver ↔ motores
-e encoders, servos, serial com o Raspberry Pi). As posições são fixas aqui; todo texto vem das chaves sv_* de
+"""Esquema de ligaçêo do robô quadrado que roda (id cubo_rodas), em dois desenhos empilhados:
+1 · ENERGIA (pack 3S → proteçêo → chave → barra de emenda → conversores → placas) e 2 · SINAIS (shield ↔ driver ↔ motores
+e encoders, servos, serial com o Raspberry Pi). As posições sêo fixas aqui; todo texto vem das chaves sv_* de
 guia/src/robos/cubo-rodas.pt.json (traduzidas). Os fios seguem a lista `ligacoes` do cubo-rodas.dados.json: mudou um,
 mude o outro. Chamado por pagina_robo.py › esquema (ROBOS["cubo-rodas"]["esquema"])."""
 from esquema_base import (AVISO, B_AZUL, B_CEL, B_CTRL, B_MOTOR, B_PECA, B_PLACA, CINZA, COR, F_AZUL, F_CEL, F_CTRL, F_MOTOR, F_NEUTRO,
@@ -30,7 +30,7 @@ def energia(D, t):
     f([(490, 106), (524, 106)], "v")                                      # suporte + → fusível → B+
     f([(402, 202), (524, 202)], "p")                                      # suporte − → B−
     f([(402, 138), (524, 138)], "a")
-    f([(402, 170), (524, 170)], "a")                                      # 2 emendas → placa de proteção
+    f([(402, 170), (524, 170)], "a")                                      # 2 emendas → placa de proteçêo
     f([(232, 138), (174, 138)], "a")
     f([(232, 170), (174, 170)], "a")                                      # 2 emendas → carregador
     f([(674, 106), (708, 106), (708, 78), (200, 78), (200, 106), (174, 106)], "v")     # P+ → carregador B+

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Depuração: mostra ONDE (caixa em mm, montagem) cada par de sólidos se sobrepõe numa pose.
+"""Depuraçêo: mostra ONDE (caixa em mm, montagem) cada par de sólidos se sobrepõe numa pose.
 Uso: .venv/bin/python comum/cad/onde.py <modelo> [pose]"""
 import json, sys
 from pathlib import Path

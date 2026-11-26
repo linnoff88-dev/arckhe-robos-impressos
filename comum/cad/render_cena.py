@@ -7,10 +7,10 @@ Uso (pela fila de render):
           [--sem-fase2]
 
 --largura = largura da cena (m) que cabe no quadro na distância dos robôs; --dx/--dy deslocam o grupo no quadro
-(fração da largura/altura: dx > 0 leva os robôs para a DIREITA, deixando a esquerda livre para o título; dy > 0 leva
+(fraçêo da largura/altura: dx > 0 leva os robôs para a DIREITA, deixando a esquerda livre para o título; dy > 0 leva
 para CIMA).
 --fundo = imagem já desfocada da sala (gerada por banners.py); sem ela, o fundo é um degradê quente.
-Nada aqui é gerado por IA: são as peças do repo, na pose neutra, cada robô só girado em torno do eixo vertical.
+Nada aqui é gerado por IA: sêo as peças do repo, na pose neutra, cada robô só girado em torno do eixo vertical.
 """
 import json
 import math
@@ -66,7 +66,7 @@ sc.cycles.sample_clamp_indirect = 4.0
 sc.cycles.max_bounces = 6
 w, h = (int(v) for v in RES.split("x"))
 sc.render.resolution_x, sc.render.resolution_y = w, h
-sc.view_settings.view_transform = "Standard"      # o mesmo dos outros renders: as cores do modelo saem como são
+sc.view_settings.view_transform = "Standard"      # o mesmo dos outros renders: as cores do modelo saem como sêo
 
 mats = {}
 
@@ -142,7 +142,7 @@ mm = bpy.data.materials.new("madeira")
 mm.use_nodes = True
 nt = mm.node_tree
 bsdf = nt.nodes["Principled BSDF"]
-geo = nt.nodes.new("ShaderNodeNewGeometry")                 # posição no MUNDO (m): a textura não depende da escala do plano
+geo = nt.nodes.new("ShaderNodeNewGeometry")                 # posiçêo no MUNDO (m): a textura nêo depende da escala do plano
 sep = nt.nodes.new("ShaderNodeSeparateXYZ")
 nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
 
@@ -239,7 +239,7 @@ cd.dof.aperture_blades = 0
 bpy.ops.mesh.primitive_plane_add(size=1, location=(centro.x, -6.0, 0.35))
 tela = bpy.context.object
 tela.rotation_euler = (math.radians(90), 0, math.radians(180))     # de frente para a câmera, sem espelhar a imagem
-tela.scale = (8.0, 2.4, 1)                                          # 8 x 2,4 m = a proporção de fundo.png (3200 x 960)
+tela.scale = (8.0, 2.4, 1)                                          # 8 x 2,4 m = a proporçêo de fundo.png (3200 x 960)
 mf = bpy.data.materials.new("fundo")
 mf.use_nodes = True
 nf = mf.node_tree

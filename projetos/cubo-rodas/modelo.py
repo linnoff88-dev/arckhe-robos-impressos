@@ -1,8 +1,8 @@
 """Modelo 4: o cubo que RODA (≥ 30 cm). Mesma cabeça-cubo do robô de mesa, maior (tela de 5" HDMI), pescoço estreito
-com pan ±170° (engrenagens 2:1 + tubo oco) e tilt por dentro. Embaixo, uma base móvel de tração diferencial:
+com pan ±170° (engrenagens 2:1 + tubo oco) e tilt por dentro. Embaixo, uma base móvel de traçêo diferencial:
 2 motores JGB37-520 com encoder + rodas de 85 mm NA FRENTE e uma bola de 40 mm atrás. Pack 3S (12 V).
 
-Pilha (de baixo para cima): base-rodas (cuba com motores, bateria num alçapão por baixo, carregador USB-C, BMS, chave)
+Pilha (de baixo para cima): base-rodas (cuba com motores, bateria num alçapêo por baixo, carregador USB-C, BMS, chave)
 → deck (servo de pan, Arduino, L298N, step-down do Pi, UBEC) → tronco (casca de cima, com o alto-falante atrás)
 → pescoço → cabeça. Parafusos só por baixo e por trás; cada motor sai pela lateral, atrás da roda, sem abrir o robô."""
 from __future__ import annotations
@@ -36,7 +36,7 @@ def construir() -> Modelo:
     zt0 = ztop - Q.tampa_esp
     AY, ZT = Q.eixo_y, Q.tilt_z
     ze = RD.d / 2                                # altura do eixo das rodas
-    zm = ze + MT.eixo_desloc                     # centro da caixa de redução (o eixo fica embaixo)
+    zm = ze + MT.eixo_desloc                     # centro da caixa de reduçêo (o eixo fica embaixo)
     xi = W / 2 - t
 
     def perfil(d=0.0):
@@ -60,7 +60,7 @@ def construir() -> Modelo:
         cortes.append(gota((s * (xi - 5.0), 0, zm), (s, 0, 0), t + 6.0, Q.furo_motor, (0, 0, 1)))
         for a in (45, 135, 225, 315):
             cortes.append(inserto((s * W / 2, fc / 2 * np.cos(np.radians(a)), zm + fc / 2 * np.sin(np.radians(a))), (-s, 0, 0)))
-    # alçapão da bateria (por baixo): abertura no piso + 4 ressaltos com inserto
+    # alçapêo da bateria (por baixo): abertura no piso + 4 ressaltos com inserto
     by = Q.bateria_y
     Lb, Wb, Hb = P.BATERIA3S.cx
     ax_, ay_ = Lb / 2 + 2.5, Wb / 2 + 2.5
@@ -99,7 +99,7 @@ def construir() -> Modelo:
     # bolso em gota por DENTRO da parede, que deixa uma pele de 0,8 mm por fora (nada aparece de frente nem de 3/4; antes
     # eram 3 entalhes abertos de 14 x 5 mm na borda da base). Ela fica entre os 2 furos piloto do suporte do sensor, na
     # mesma altura; quem montar o sensor na fase 2 vara a pele por dentro, no centro do bolso, com um prego quente (a
-    # furadeira não cabe na cuba: 124 mm entre as paredes) e alarga por FORA com broca de 6 mm.
+    # furadeira nêo cabe na cuba: 124 mm entre as paredes) e alarga por FORA com broca de 6 mm.
     cortes.append(caixa(-7, 7, y1 - t - 9, y1 - t - 3, zc - 1, zf + 1) + BS.universal_z(0, y1 - t - 6, zc, zf))
     zj, dj, pele_j = zd0 - Q.tof_z, P.TOF.janela_d + 0.5, Q.tof_pele
     cortes.append(gota((0.0, y1 - t - 0.01, zj), (0, 1, 0), t - pele_j, dj, (0, 0, 1)))
@@ -111,7 +111,7 @@ def construir() -> Modelo:
     for c in cortes:
         base = base - c
 
-    # ------------------------------------------------------------ tampa-bateria (alçapão): bateria presa nela, sai por baixo
+    # ------------------------------------------------------------ tampa-bateria (alçapêo): bateria presa nela, sai por baixo
     alc = caixa(-hx_, hx_, by - hy_, by + hy_, zc - 3.0, zc)
     soma, corte = berco_modulo(P.BATERIA3S, alt=4.0, piso=3.0)
     alc = alc + soma.translate([0, by, zc]) - corte.translate([0, by, zc])
@@ -122,7 +122,7 @@ def construir() -> Modelo:
     capa = cil((bx_, byb, zc - 12.0), (bx_, byb, zc), rw + 3.0)
     for (px, py) in pos_capa:
         capa = capa + casco(cil((px, py, zc - 3.0), (px, py, zc), 5.5, seg=24), cil((bx_, byb, zc - 3.0), (bx_, byb, zc), 12.0))
-    rl = np.sqrt(rb ** 2 - 12.0 ** 2) + 0.3                # boca de baixo: menor que a bola, ela não cai
+    rl = np.sqrt(rb ** 2 - 12.0 ** 2) + 0.3                # boca de baixo: menor que a bola, ela nêo cai
     capa = capa - cil((bx_, byb, zc - 13.0), (bx_, byb, zc - 12.0 + 0.01), rl) - cil((bx_, byb, zc - 12.0), (bx_, byb, zc - 12.0 + (rw - rl)), rl, rw) \
         - cil((bx_, byb, zc - 12.0 + (rw - rl) - 0.01), (bx_, byb, zc + 1), rw)
     for (px, py) in pos_capa:
@@ -197,19 +197,19 @@ def construir() -> Modelo:
 
     pecas += [
         Peca("base-rodas", base, material="PETG", cor="grafite", macica=True, explode=(0, 0, -70), perimetros=5, infill=25,
-             orientacao="piso na mesa", reforco="paredes dos motores com reforço de 4 mm e furo em gota; 4 postes Ø12 nos cantos; ressaltos nervurados do alçapão e da capa; assento cônico da bola a 45°; chanfro de 45° embaixo",
-             obs="cuba da base móvel: motores entram pela lateral (flange atrás da roda), bateria num alçapão por baixo, carregador USB-C e chave atrás, janela do sensor de queda no piso; por dentro, 3 janelas cegas dos sensores de distância da fase 2 (frente e lados): por fora a parede é lisa"),
+             orientacao="piso na mesa", reforco="paredes dos motores com reforço de 4 mm e furo em gota; 4 postes Ø12 nos cantos; ressaltos nervurados do alçapêo e da capa; assento cônico da bola a 45°; chanfro de 45° embaixo",
+             obs="cuba da base móvel: motores entram pela lateral (flange atrás da roda), bateria num alçapêo por baixo, carregador USB-C e chave atrás, janela do sensor de queda no piso; por dentro, 3 janelas cegas dos sensores de distância da fase 2 (frente e lados): por fora a parede é lisa"),
         Peca("tampa-bateria", alc, material="PETG", cor="grafite", macica=True, explode=(0, 0, -110), perimetros=4, infill=25,
              orientacao="face de baixo na mesa, cantoneiras para cima", reforco="4 cantoneiras + abraçadeira seguram o suporte 3x18650",
-             obs="alçapão da bateria: 4 M3x8 por baixo; a bateria desce junto com ele"),
+             obs="alçapêo da bateria: 4 M3x8 por baixo; a bateria desce junto com ele"),
         Peca("capa-esfera", capa, material="PETG", cor="grafite", macica=True, imprimir=rot("x", 180), explode=(0, 0, -100), perimetros=4, infill=40,
              orientacao="de cabeça para baixo: a face que encosta no piso na mesa; a boca fecha a 45°", reforco="4 orelhas; boca cônica a 45°",
-             obs="segura a bola de 40 mm no poço; 4 M3x8 por baixo; a 8 mm do chão"),
+             obs="segura a bola de 40 mm no poço; 4 M3x8 por baixo; a 8 mm do chêo"),
         Peca("flange-motor", fl, material="PETG", cor="grafite", macica=True, imprimir=rot("y", -90), copias=[np.eye(4), M_esq], explode=(60, 0, 0),
              perimetros=5, infill=60, orientacao="deitada, a face que encosta na parede na mesa", reforco="disco quase maciço (5 perímetros, 60 %): leva o peso e o torque do motor",
              obs="prende o motor JGB37 (6 M3x6) e fecha o furo lateral da base (4 M3x10); fica escondida atrás da roda"),
         Peca("deck", deck, material="PETG", cor="grafite", macica=True, explode=(0, 0, 20), perimetros=4, infill=25,
-             orientacao="face de baixo na mesa", reforco="postes do servo de pan com mãos-francesas; ressaltos nervurados do Uno e do L298N; berços com abraçadeira",
+             orientacao="face de baixo na mesa", reforco="postes do servo de pan com mêos-francesas; ressaltos nervurados do Uno e do L298N; berços com abraçadeira",
              obs="bandeja de eletrônica: servo de pan, Arduino Uno, L298N, step-down do Pi e UBEC; 1,5 mm para dentro (fresta de sombra entre base e tronco)"),
         Peca("tronco", tronco, material="PETG", cor="branco", macica=True, imprimir=rot("x", 180), explode=(0, 0, 60), perimetros=4, infill=15,
              orientacao="de cabeça para baixo: o topo na mesa", reforco="4 colunas Ø12 fundidas nas paredes (inserto na ponta); chanfro de 45° de 6 mm no topo; trilhos do alto-falante nascem do topo",
@@ -271,7 +271,7 @@ def construir() -> Modelo:
         dict(passo="bola e capa, por baixo (4 M3x8)", move=["bola 40 mm (apoio de trás)", "capa-esfera"], dir=nZ, curso=60),
         dict(passo="carregador USB-C e BMS no piso", move=["carregador USB-C 3S", "bms 3S 10A"], dir=Zd, curso=90),
         dict(passo="chave (por fora, atrás)", move=["chave"], dir=nY, curso=40),
-        dict(passo="bateria no alçapão, por baixo (4 M3x8)", move=["tampa-bateria", "bateria 3x18650 (3S)"], dir=nZ, curso=60),
+        dict(passo="bateria no alçapêo, por baixo (4 M3x8)", move=["tampa-bateria", "bateria 3x18650 (3S)"], dir=nZ, curso=60),
         dict(passo="servo de pan, Uno, L298N, step-down e UBEC no deck (bancada)", move=no_deck, dir=Zd, curso=80, contra=["deck"]),
         dict(passo="engrenagem do servo no horn (bancada)", move=["engrenagem-servo"], dir=Zd, curso=60, contra=["deck"] + no_deck),
         dict(passo="deck montado sobre a base", move=["deck", "engrenagem-servo"] + no_deck, dir=Zd, curso=120),
@@ -282,7 +282,7 @@ def construir() -> Modelo:
         dict(passo="cabeça sobre o tubo; 3 tirantes M3 por dentro do tronco (bancada)", move=hd.nomes + ["garfo"], dir=Zd, curso=160, contra=["tronco", "tubo-pescoco", "engrenagem-pescoco"]),
         dict(passo="LiDAR no topo da cabeça (fase 2)", move=[n_lid], dir=Zd, curso=60, contra=hd.nomes),
         dict(passo="tronco + pescoço + cabeça sobre o deck; 4 M3x12 por baixo da base", move=topo, dir=Zd, curso=180),
-        dict(passo="abrir: alçapão com a bateria sai por baixo", move=["tampa-bateria", "bateria 3x18650 (3S)"], dir=nZ, curso=60, sai=True),
+        dict(passo="abrir: alçapêo com a bateria sai por baixo", move=["tampa-bateria", "bateria 3x18650 (3S)"], dir=nZ, curso=60, sai=True),
         dict(passo="abrir: motor direito sai pela lateral (roda, depois flange + motor)", move=["adaptador-dir sextavado 12 mm", "roda-dir 85 mm", "motor-dir JGB37-520 + encoder", "flange-motor#0"], dir=Xd, curso=90, sai=True),
         dict(passo="abrir: tronco + pescoço + cabeça saem por cima (placas do deck à mostra)", move=topo, dir=Zd, curso=180, sai=True),
     ]
@@ -293,7 +293,7 @@ def construir() -> Modelo:
            "vao_livre_mm": {"piso": zc, "capa_da_bola": zc - 12.0},
            "energia": "pack 3S (12 V): XL4015 → 5 V do Pi; UBEC → 6 V dos 2 MG996R; L298N → 2 motores JGB37 12 V; carregador USB-C 3S com balanceamento + BMS 3S"}
     mod = Modelo("cubo_rodas", "Robô quadrado que roda", pecas, comps, juntas, apoios, poses, ordem=ordem, obs=obs, encaixes=encaixes)
-    # ------------------------------------------------------------ estabilidade: CG, margem e aceleração máxima sem tombar
+    # ------------------------------------------------------------ estabilidade: CG, margem e aceleraçêo máxima sem tombar
     est, pior = QD.estabilidade(mod)
     v_max = MT.rpm / 60.0 * np.pi * RD.d / 1000.0
     n0 = est["neutra"]

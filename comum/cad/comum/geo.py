@@ -1,11 +1,11 @@
 """Geometria comum: sólidos exatos (Manifold) + pele orgânica por campo de distância.
 
-Convenção de eixos (mm): X = esquerda/direita (plano de simetria X=0), +Y = frente, Z = cima, chão em Z=0.
+Convençêo de eixos (mm): X = esquerda/direita (plano de simetria X=0), +Y = frente, Z = cima, chêo em Z=0.
 
-A pele dos bichos nasce de um campo (união suave de elipsoides) avaliado numa grade e extraído por
+A pele dos bichos nasce de um campo (uniêo suave de elipsoides) avaliado numa grade e extraído por
 marching cubes. O deslocamento (cavidade interna, folga de "abraço" entre cascas) usa a distância
-euclidiana REAL até a superfície (árvore k-d nos pontos da malha), não o valor do campo: é isso que
-garante a parede mínima. Furos, bolsos, cortes e orelhas são CSG exato do Manifold.
+euclidiana REAL até a superfície (árvore k-d nos pontos da malha), nêo o valor do campo: é isso que
+garante a parede mínima. Furos, bolsos, cortes e orelhas sêo CSG exato do Manifold.
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def casco(*ms) -> Manifold:
 
 
 def girar(m: Manifold, origem, eixo, graus) -> Manifold:
-    """Gira em torno de uma reta (ponto + direção)."""
+    """Gira em torno de uma reta (ponto + direçêo)."""
     return m.transform(mat_giro(origem, eixo, graus)[:3, :])
 
 
@@ -111,9 +111,9 @@ def prisma(pts, eixo: str, a: float, b: float) -> Manifold:
     m = Manifold.extrude(cs, b - a).translate([0, 0, a])
     if eixo == "z":
         return m
-    if eixo == "x":  # (y,z) no plano, extrusão em x: x<-z, y<-x, z<-y
+    if eixo == "x":  # (y,z) no plano, extrusêo em x: x<-z, y<-x, z<-y
         return m.transform([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0]])
-    if eixo == "y":  # (x,z) no plano, extrusão em y
+    if eixo == "y":  # (x,z) no plano, extrusêo em y
         return m.transform([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]])
     raise ValueError(eixo)
 
@@ -142,7 +142,7 @@ def para_numpy(m: Manifold):
 def de_numpy(v, f) -> Manifold:
     m = Manifold(Mesh(vert_properties=np.asarray(v, np.float32), tri_verts=np.asarray(f, np.uint32)))
     if m.status().name != "NoError":
-        raise RuntimeError(f"malha não é variedade: {m.status()}")
+        raise RuntimeError(f"malha nêo é variedade: {m.status()}")
     if m.volume() < 0:
         m = Manifold(Mesh(vert_properties=np.asarray(v, np.float32), tri_verts=np.asarray(f, np.uint32)[:, ::-1].copy()))
     return m
@@ -158,7 +158,7 @@ def sdf_elipsoide(P, c, r):
 
 
 def smin(a, b, k):
-    """União suave (polinomial); k = largura da concordância em mm."""
+    """Uniêo suave (polinomial); k = largura da concordância em mm."""
     if k <= 0:
         return np.minimum(a, b)
     h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
@@ -166,7 +166,7 @@ def smin(a, b, k):
 
 
 def campo_blobs(blobs, k=10.0):
-    """blobs = [(centro, raios[, k_proprio])]. Devolve f(P) com união suave."""
+    """blobs = [(centro, raios[, k_proprio])]. Devolve f(P) com uniêo suave."""
 
     def f(P):
         d = None
@@ -220,7 +220,7 @@ class Pele:
 
                 v2, f2 = fs.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=self.reduzir, agg=3)
                 return de_numpy(v2, f2)
-            except Exception:  # decimação quebrou a variedade: usa a malha cheia
+            except Exception:  # decimaçêo quebrou a variedade: usa a malha cheia
                 pass
         return de_numpy(v, f)
 
@@ -263,7 +263,7 @@ class Pele:
         s = np.sign(val)
         i = np.where(s[1:] != s[:-1])[0]
         if len(i) == 0:
-            raise ValueError("raio não cruza a pele")
+            raise ValueError("raio nêo cruza a pele")
         i = i[0]
         t = ts[i] + 0.25 * val[i] / (val[i] - val[i + 1])
         return o + t * d
@@ -277,12 +277,12 @@ class Pele:
 class PeleGrade(Pele):
     """Pele que nasce de uma grade de distância com sinal JÁ PRONTA (malha de image-to-3D convertida por
     comum/cad/pele_malha.py e gravada em comum/cad/peles/<bicho>.npz), em vez de um campo de blobs. Mesma interface da `Pele`
-    (`.solido()`, `.deslocado()`, `.ponto_na_pele()`, `.f_pontos()`), então o resto do pipeline de casca não muda.
+    (`.solido()`, `.deslocado()`, `.ponto_na_pele()`, `.f_pontos()`), entêo o resto do pipeline de casca nêo muda.
 
-    Regiões e remendos saem por `combinar`: a função recebe (P, F) da grade e devolve o campo novo. Exemplos:
-      torso  = pele.combinar(lambda P, F: np.maximum(F, mascara(P)))          # interseção com uma região (máscara < 0 dentro)
+    Regiões e remendos saem por `combinar`: a funçêo recebe (P, F) da grade e devolve o campo novo. Exemplos:
+      torso  = pele.combinar(lambda P, F: np.maximum(F, mascara(P)))          # interseçêo com uma regiêo (máscara < 0 dentro)
       gordo  = pele.combinar(lambda P, F: smin(F, sdf_elipsoide(P, c, r), 6))  # soma suave de um blob (cobrir uma roda)
-    `recortar(lo, hi)` devolve a mesma pele numa grade menor (mais rápido quando a região é só a cabeça, por exemplo)."""
+    `recortar(lo, hi)` devolve a mesma pele numa grade menor (mais rápido quando a regiêo é só a cabeça, por exemplo)."""
 
     def __init__(self, eixos, F, reduzir=0.75, P=None):
         self.eixos = [np.asarray(e, np.float32) for e in eixos]
@@ -298,7 +298,7 @@ class PeleGrade(Pele):
 
     @classmethod
     def de_arquivo(cls, caminho, dy=0.0, dz=0.0, reduzir=0.75):
-        """Lê comum/cad/peles/<bicho>.npz. `dy` desloca o bicho em relação ao eixo das rodas (Y=0); `dz` em relação ao chão."""
+        """Lê comum/cad/peles/<bicho>.npz. `dy` desloca o bicho em relaçêo ao eixo das rodas (Y=0); `dz` em relaçêo ao chêo."""
         z = np.load(caminho)
         d = z["d"].astype(np.float32) * float(z["escala"])
         o, h = z["origem"].astype(np.float64), float(z["passo"])
@@ -340,7 +340,7 @@ def medir_parede(ext: Manifold, inte: Manifold, n=4000, semente=0):
 
 
 def arestas_beliscadas(m: Manifold):
-    """Arestas que, depois de soldar os vértices por posição (como faz o STL), ficam com mais de 2 faces."""
+    """Arestas que, depois de soldar os vértices por posiçêo (como faz o STL), ficam com mais de 2 faces."""
     v, f = para_numpy(m)
     _, inv = np.unique(np.round(v, 4), axis=0, return_inverse=True)
     inv = inv.reshape(-1)
@@ -415,7 +415,7 @@ def engrenagem(z, m, z0, z1, folga=0.2, ang_pressao=20.0, fase=0.0, pts_flanco=8
 
 
 def ret_arredondado(lx, ly, r, seg=24) -> CrossSection:
-    """Retângulo centrado com cantos de raio r (seção para extrudar)."""
+    """Retângulo centrado com cantos de raio r (seçêo para extrudar)."""
     from manifold3d import JoinType
 
     return CrossSection.square([lx - 2 * r, ly - 2 * r], True).offset(r, JoinType.Round, circular_segments=seg * 4)
@@ -428,14 +428,14 @@ def maior_corpo(m: Manifold) -> Manifold:
 
 
 def arrastar(m: Manifold, direcao, comprimento=240.0, passo=4.0) -> Manifold:
-    """Volume varrido por m ao andar `comprimento` na `direcao` (união de cópias a cada `passo` mm)."""
+    """Volume varrido por m ao andar `comprimento` na `direcao` (uniêo de cópias a cada `passo` mm)."""
     d = np.asarray(direcao, float)
     d = d / np.linalg.norm(d)
     return uniao(*[m.translate(list(d * k)) for k in np.arange(0.0, comprimento + passo, passo)])
 
 
 def _mat_z_para(n, origem) -> np.ndarray:
-    """Matriz 3x4 que leva o eixo local +Z para a direção n e a origem local para `origem`."""
+    """Matriz 3x4 que leva o eixo local +Z para a direçêo n e a origem local para `origem`."""
     n = np.asarray(n, float)
     n = n / np.linalg.norm(n)
     z = np.array([0, 0, 1.0])
@@ -458,10 +458,10 @@ def ressalto_nervurado(p, direcao, altura, d_inserto=4.0, n_nervuras=3, d_ext=No
     p          boca do furo (por onde o parafuso entra), igual ao `p` de `inserto(p, direcao)`
     direcao    para onde o furo ENTRA no ressalto (da boca para a parede em que o ressalto nasce)
     altura     comprimento do ressalto, da boca até a parede (a base fica em p + direcao*altura)
-    d_inserto  Ø do furo (inserto M3 = 4,0; piloto M3 = 2,7); o Ø externo padrão é 2,5x isso (mínimo 2x)
+    d_inserto  Ø do furo (inserto M3 = 4,0; piloto M3 = 2,7); o Ø externo padrêo é 2,5x isso (mínimo 2x)
     n_nervuras 2 a 4 nervuras; `ang0` (graus) gira a primeira em volta do eixo; `angulos` (lista, graus)
-               escolhe cada uma à mão (ex.: ressalto encostado numa parede: só as do lado livre)
-    nervura_alt cateto da nervura (padrão: min(altura, 1,5 x Ø externo)); 45° = imprime sem suporte com a
+               escolhe cada uma à mêo (ex.: ressalto encostado numa parede: só as do lado livre)
+    nervura_alt cateto da nervura (padrêo: min(altura, 1,5 x Ø externo)); 45° = imprime sem suporte com a
                parede na mesa OU com a boca para cima
     Devolve SÓ o material (ressalto + nervuras): quem chama soma na peça e depois subtrai `inserto(p, direcao)`
     (ou o furo piloto). O referencial das nervuras: ângulo 0 = eixo local +X de `_mat_z_para(-direcao)`.
@@ -486,14 +486,14 @@ def ressalto_nervurado(p, direcao, altura, d_inserto=4.0, n_nervuras=3, d_ext=No
 def berco_modulo(cx, folga=0.4, alt=4.0, esp=1.6, canto=7.0, fita=(4.4, 2.2), piso=3.0, canal=1.2, pontas=False):
     """Berço para módulo eletrônico SEM furo confiável (step-down, UBEC, carregador, BMS): 4 cantoneiras baixas em
     volta da caixa do módulo + 2 rasgos para UMA abraçadeira de nylon de 3,6 mm que passa por cima do módulo e por
-    baixo do piso. Não depende de furo de placa. Tudo vertical: imprime sem suporte com o piso na mesa.
+    baixo do piso. Nêo depende de furo de placa. Tudo vertical: imprime sem suporte com o piso na mesa.
 
     cx     (comprimento, largura, altura) do módulo, ou o próprio namespace de parametros.py (usa `.cx`)
     Local  igual ao de componentes.modulo(): centrado em XY, comprimento em X, z=0 = face de cima do piso (assento)
     alt    altura das cantoneiras; esp = espessura; canto = comprimento de cada perna do "L"
     fita   (largura, espessura) do rasgo da abraçadeira; piso = espessura do piso que os rasgos atravessam
-    canal  profundidade do canal por baixo do piso, entre os dois rasgos, para a abraçadeira não fazer calço
-           (0 = sem canal: use quando há vão livre embaixo, como num deck). O canal é uma ponte de 4,4 mm: imprime.
+    canal  profundidade do canal por baixo do piso, entre os dois rasgos, para a abraçadeira nêo fazer calço
+           (0 = sem canal: use quando há vêo livre embaixo, como num deck). O canal é uma ponte de 4,4 mm: imprime.
     pontas True = rasgos além das duas PONTAS do comprimento (a abraçadeira corre ao comprido): para módulo encostado
            numa parede lateral. fita=None = sem abraçadeira (só as cantoneiras; prenda com fita dupla-face): corte = None.
     Devolve (soma, corte): some `soma` na peça e depois subtraia `corte`, os dois já levados ao lugar com

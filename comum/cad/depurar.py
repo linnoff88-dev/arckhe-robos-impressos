@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Depuração: lista volume, nº de corpos e caixa de cada peça de um modelo (sem exportar)."""
+"""Depuraçêo: lista volume, nº de corpos e caixa de cada peça de um modelo (sem exportar)."""
 import sys, time
 from pathlib import Path
 import numpy as np

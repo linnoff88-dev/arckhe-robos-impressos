@@ -51,7 +51,7 @@
     0,
     -70
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -63,11 +63,11 @@
    "plastico_cm3": 209.9,
    "massa_g": 266.5,
    "tempo_h": 9.8,
-   "obs": "cuba da base móvel: motores entram pela lateral (flange atrás da roda), bateria num alçapão por baixo, carregador USB-C e chave atrás, janela do sensor de queda no piso; por dentro, 3 janelas cegas dos sensores de distância da fase 2 (frente e lados): por fora a parede é lisa",
+   "obs": "cuba da base móvel: motores entram pela lateral (flange atrás da roda), bateria num alçapêo por baixo, carregador USB-C e chave atrás, janela do sensor de queda no piso; por dentro, 3 janelas cegas dos sensores de distância da fase 2 (frente e lados): por fora a parede é lisa",
    "liso": false,
    "perimetros": 5,
    "infill": 25,
-   "reforco": "paredes dos motores com reforço de 4 mm e furo em gota; 4 postes Ø12 nos cantos; ressaltos nervurados do alçapão e da capa; assento cônico da bola a 45°; chanfro de 45° embaixo",
+   "reforco": "paredes dos motores com reforço de 4 mm e furo em gota; 4 postes Ø12 nos cantos; ressaltos nervurados do alçapêo e da capa; assento cônico da bola a 45°; chanfro de 45° embaixo",
    "orientacao": "piso na mesa"
   },
   {
@@ -119,7 +119,7 @@
     0,
     -110
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -131,7 +131,7 @@
    "plastico_cm3": 27.1,
    "massa_g": 34.4,
    "tempo_h": 1.33,
-   "obs": "alçapão da bateria: 4 M3x8 por baixo; a bateria desce junto com ele",
+   "obs": "alçapêo da bateria: 4 M3x8 por baixo; a bateria desce junto com ele",
    "liso": false,
    "perimetros": 4,
    "infill": 25,
@@ -187,7 +187,7 @@
     0,
     -100
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -199,7 +199,7 @@
    "plastico_cm3": 7.3,
    "massa_g": 9.2,
    "tempo_h": 0.42,
-   "obs": "segura a bola de 40 mm no poço; 4 M3x8 por baixo; a 8 mm do chão",
+   "obs": "segura a bola de 40 mm no poço; 4 M3x8 por baixo; a 8 mm do chêo",
    "liso": false,
    "perimetros": 4,
    "infill": 40,
@@ -282,7 +282,7 @@
     0,
     0
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -350,7 +350,7 @@
     0,
     20
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -366,7 +366,7 @@
    "liso": false,
    "perimetros": 4,
    "infill": 25,
-   "reforco": "postes do servo de pan com mãos-francesas; ressaltos nervurados do Uno e do L298N; berços com abraçadeira",
+   "reforco": "postes do servo de pan com mêos-francesas; ressaltos nervurados do Uno e do L298N; berços com abraçadeira",
    "orientacao": "face de baixo na mesa"
   },
   {
@@ -418,7 +418,7 @@
     0,
     60
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -486,7 +486,7 @@
     0,
     45
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -502,7 +502,7 @@
    "liso": false,
    "perimetros": 5,
    "infill": 40,
-   "reforco": "3 tirantes M3 de aço atravessam o tubo inteiro: as camadas trabalham só em compressão; flange cônica a 45°",
+   "reforco": "3 tirantes M3 de aço atravessam o tubo inteiro: as camadas trabalham só em compressêo; flange cônica a 45°",
    "orientacao": "de cabeça para baixo: o topo (lado do garfo) na mesa, a flange cônica abre a 45°"
   },
   {
@@ -554,7 +554,7 @@
     0,
     20
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -622,7 +622,7 @@
     -60,
     45
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -690,7 +690,7 @@
     0,
     70
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -706,7 +706,7 @@
    "liso": false,
    "perimetros": 5,
    "infill": 40,
-   "reforco": "camadas ao longo dos braços (flexão); bloco maciço com 3 insertos dos tirantes; furos em gota",
+   "reforco": "camadas ao longo dos braços (flexêo); bloco maciço com 3 insertos dos tirantes; furos em gota",
    "orientacao": "deitado, costas na mesa: as camadas correm do bloco para os braços"
   },
   {
@@ -758,7 +758,7 @@
     -20,
     140
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -774,7 +774,7 @@
    "liso": false,
    "perimetros": 4,
    "infill": 30,
-   "reforco": "laterais inteiras até o fundo com colunas Ø10 nos 4 insertos e mãos-francesas a 45° na travessa; servo de tilt em rasgo em U (sem ponte), 4 parafusos",
+   "reforco": "laterais inteiras até o fundo com colunas Ø10 nos 4 insertos e mêos-francesas a 45° na travessa; servo de tilt em rasgo em U (sem ponte), 4 parafusos",
    "orientacao": "frente da travessa na mesa, laterais para cima"
   },
   {
@@ -826,7 +826,7 @@
     -110,
     140
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": false,
    "dim": [
@@ -842,7 +842,7 @@
    "liso": false,
    "perimetros": 3,
    "infill": 15,
-   "reforco": "arestas compridas com raio de 20 mm (verticais na impressão) e chanfro de 45° na aresta de trás; rasgo do pescoço em gota; sem ponte nem teto",
+   "reforco": "arestas compridas com raio de 20 mm (verticais na impressêo) e chanfro de 45° na aresta de trás; rasgo do pescoço em gota; sem ponte nem teto",
    "orientacao": "costas na mesa, boca (frente) para cima, como um copo"
   },
   {
@@ -894,7 +894,7 @@
     90,
     140
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": false,
    "dim": [
@@ -1043,7 +1043,7 @@
     30,
     140
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": false,
    "macica": true,
    "dim": [
@@ -1082,7 +1082,7 @@
     0.0,
     0.0
    ],
-   "suporte": "não",
+   "suporte": "nêo",
    "comum": true,
    "macica": true,
    "dim": [
@@ -2084,7 +2084,7 @@
    "liso": false
   },
   {
-   "nome": "rosto-na-tela (imagem, não é peça)",
+   "nome": "rosto-na-tela (imagem, nêo é peça)",
    "arquivo": "componentes/rosto-na-tela.stl",
    "grupo": "cabeca",
    "grupos": [
@@ -2764,7 +2764,7 @@
    "curso": 40
   },
   {
-   "passo": "bateria no alçapão, por baixo (4 M3x8)",
+   "passo": "bateria no alçapêo, por baixo (4 M3x8)",
    "move": [
     "tampa-bateria",
     "bateria 3x18650 (3S)"
@@ -2853,7 +2853,7 @@
    "passo": "tela, painel do rosto e câmera pela frente; 4 M3 por trás do quadro, ANTES do servo (bancada)",
    "move": [
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "cabeca-face",
     "camera (fase 2)"
    ],
@@ -2885,7 +2885,7 @@
     "Raspberry Pi 4/5",
     "espacador-pi",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "cabeca-face",
     "camera (fase 2)"
    ]
@@ -2906,7 +2906,7 @@
     "servo-tilt MG996R",
     "Raspberry Pi 4/5",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "cabeca-face",
     "camera (fase 2)"
    ]
@@ -2927,7 +2927,7 @@
     "Raspberry Pi 4/5",
     "espacador-pi",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "servo-tilt MG996R",
     "cabeca-face",
     "camera (fase 2)",
@@ -2985,7 +2985,7 @@
     "Raspberry Pi 4/5",
     "espacador-pi",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "servo-tilt MG996R",
     "cabeca-face",
     "camera (fase 2)",
@@ -3020,7 +3020,7 @@
     "Raspberry Pi 4/5",
     "espacador-pi",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "servo-tilt MG996R",
     "cabeca-face",
     "camera (fase 2)",
@@ -3038,7 +3038,7 @@
     "Raspberry Pi 4/5",
     "espacador-pi",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "servo-tilt MG996R",
     "cabeca-face",
     "camera (fase 2)",
@@ -3054,7 +3054,7 @@
    "curso": 180
   },
   {
-   "passo": "abrir: alçapão com a bateria sai por baixo",
+   "passo": "abrir: alçapêo com a bateria sai por baixo",
    "move": [
     "tampa-bateria",
     "bateria 3x18650 (3S)"
@@ -3094,7 +3094,7 @@
     "Raspberry Pi 4/5",
     "espacador-pi",
     "tela 5 pol. HDMI",
-    "rosto-na-tela (imagem, não é peça)",
+    "rosto-na-tela (imagem, nêo é peça)",
     "servo-tilt MG996R",
     "cabeca-face",
     "camera (fase 2)",

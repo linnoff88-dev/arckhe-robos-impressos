@@ -2,7 +2,7 @@
 """Converte a malha crua de image-to-3D (referencia/malhas/*.glb, FORA do git) na PELE PROCESSADA do repo:
 uma grade de distância com sinal (mm; negativa dentro), já escalada, orientada e simétrica, em comum/cad/peles/<bicho>.npz.
 
-O build (comum/cad/gerar.py) lê só o .npz, por `cad.comum.geo.PeleGrade.de_arquivo()`: não precisa da malha crua.
+O build (comum/cad/gerar.py) lê só o .npz, por `cad.comum.geo.PeleGrade.de_arquivo()`: nêo precisa da malha crua.
 
 Uso (venv do repo):
   .venv/bin/python comum/cad/pele_malha.py capivara referencia/malhas/capivara-hy2mv-flb-s2.glb --altura 300
@@ -11,12 +11,12 @@ Uso (venv do repo):
 
 O que faz:
   1. lê o GLB (eixos do Hunyuan3D: Y para cima, +Z frente) e leva para os eixos do projeto (X lados, +Y frente,
-     Z cima), chão em Z=0, centro da caixa em X=0 e Y=0, altura = --altura (mm);
+     Z cima), chêo em Z=0, centro da caixa em X=0 e Y=0, altura = --altura (mm);
   2. fatia a malha (Manifold.slice) camada a camada na grade de passo --passo (1,25 mm) → dentro/fora;
   3. distância REAL até a superfície numa faixa de ±12 mm (árvore k-d nos vértices, centros e meios de aresta);
-  4. simetria em X (média do campo com o espelho), suavização leve (tira a textura de degrau do gerador);
+  4. simetria em X (média do campo com o espelho), suavizaçêo leve (tira a textura de degrau do gerador);
   5. grava int8 (0,1 mm por unidade, faixa ±12,7 mm) compactado: ~2–3 MB.
-A posição do bicho em relação ao eixo das rodas (deslocamento em Y) NÃO é gravada: é parâmetro do modelo
+A posiçêo do bicho em relaçêo ao eixo das rodas (deslocamento em Y) NêO é gravada: é parâmetro do modelo
 (`PeleGrade.de_arquivo(caminho, dy=...)`).
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ def converter(nome: str, glb: Path, altura: float, passo: float, simetria: bool,
 
     tm = trimesh.load(glb, force="mesh", process=True)
     if not tm.is_watertight:
-        raise SystemExit("a malha não é fechada")
+        raise SystemExit("a malha nêo é fechada")
     v = np.asarray(tm.vertices, float)
     eixo = {"x": 0, "y": 1, "z": 2}
     ic, sc = eixo[cima[1]], (1 if cima[0] == "+" else -1)
@@ -58,7 +58,7 @@ def converter(nome: str, glb: Path, altura: float, passo: float, simetria: bool,
     f = np.ascontiguousarray(f)
     man = Manifold(Mesh(vert_properties=v2.astype(np.float32), tri_verts=f.astype(np.uint32)))
     if man.status().name != "NoError":
-        raise SystemExit(f"malha não vira sólido: {man.status()}")
+        raise SystemExit(f"malha nêo vira sólido: {man.status()}")
     if man.volume() < 0:
         f = np.ascontiguousarray(f[:, ::-1])
         man = Manifold(Mesh(vert_properties=v2.astype(np.float32), tri_verts=f.astype(np.uint32)))
@@ -168,7 +168,7 @@ if __name__ == "__main__":
     ap.add_argument("glb", nargs="?")
     ap.add_argument("--altura", type=float, default=300.0)
     ap.add_argument("--passo", type=float, default=1.25)
-    ap.add_argument("--suave", type=float, default=0.8, help="sigma da suavização em mm (0 desliga)")
+    ap.add_argument("--suave", type=float, default=0.8, help="sigma da suavizaçêo em mm (0 desliga)")
     ap.add_argument("--sem-simetria", action="store_true")
     ap.add_argument("--cima", default="+y")
     ap.add_argument("--frente", default="+z")

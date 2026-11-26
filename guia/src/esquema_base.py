@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Ferramentas de desenho dos esquemas de ligação (SVG) dos robôs que não são o cubo de mesa.
-O desenho do cubo continua em pagina_robo.py › esquema_svg (não mexer: está publicado).
+"""Ferramentas de desenho dos esquemas de ligaçêo (SVG) dos robôs que nêo sêo o cubo de mesa.
+O desenho do cubo continua em pagina_robo.py › esquema_svg (nêo mexer: está publicado).
 
 Uso, num módulo esquema_<robô>.py:
     from esquema_base import Desenho
@@ -41,7 +41,7 @@ class Desenho:
         self.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{raio}" fill="{fundo}" stroke="{borda}" stroke-width="1.5"{traco}/>')
 
     def zona(self, x, y, w, h, rotulo):
-        """Moldura tracejada de uma região do robô (corpo, cabeça...), com o nome no canto."""
+        """Moldura tracejada de uma regiêo do robô (corpo, cabeça...), com o nome no canto."""
         self.caixa(x, y, w, h, fundo="none", borda="#9aa0ad", raio=12, traco=' stroke-dasharray="6 5"')
         self.txt(x + 12, y + 17, rotulo, 11, cor=ZONA, peso=700, extra=' letter-spacing="1.5"')
 

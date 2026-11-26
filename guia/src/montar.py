@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Monta a ENTRADA do guia (/guia/, /guia/en/, /guia/es/) a partir de corpo.html (estrutura única) + textos.<idioma>.json.
-A estrutura é a mesma por construção; só os textos mudam. Todo número (peças, horas, custo, limites de movimento, testes,
-semelhança) sai dos arquivos de cada robô na hora de montar: nada é digitado e não é preciso rodar comum/cad/tabelas.py.
+A estrutura é a mesma por construçêo; só os textos mudam. Todo número (peças, horas, custo, limites de movimento, testes,
+semelhança) sai dos arquivos de cada robô na hora de montar: nada é digitado e nêo é preciso rodar comum/cad/tabelas.py.
 
 Fontes: projetos/<robô>/montagem.json · mesas.json · verificacao.json e guia/src/robos/<robô>.dados.json (pela classe Robo de
 pagina_robo.py, a mesma das páginas de cada robô), comparacao/semelhanca.json (guia/src/semelhanca.py) e
 guia/evolucao/assets/dados.json (banner antigo × novo e, por robô, desenho de referência · antes · depois).
 
-Este módulo também dá às outras páginas do guia a cabeça, o CSS e o rodapé do template (cabeca_rodape) e a versão (VERSAO).
+Este módulo também dá às outras páginas do guia a cabeça, o CSS e o rodapé do template (cabeca_rodape) e a versêo (VERSAO).
 
 Uso: .venv/bin/python guia/src/montar.py [pt en es]      (EN e ES: antes, .venv/bin/python guia/src/traduzir.py)
 """
@@ -21,7 +21,7 @@ AQUI = Path(__file__).resolve().parent
 GUIA = AQUI.parent
 RAIZ = GUIA.parent
 TEMPLATE = Path.home() / ".claude/skills/projetos-landing-guia/assets/template.html"
-VERSAO = "v1.1.2"                       # versão do projeto mostrada no guia (a mesma do README e da tag)
+VERSAO = "v1.1.2"                       # versêo do projeto mostrada no guia (a mesma do README e da tag)
 MODELOS = ["dino", "capivara", "cubo", "cubo-rodas"]          # páginas (= pastas em projetos/), na ordem dos cartões
 PREF = {"dino": "dino", "capivara": "capi", "cubo": "cubo", "cubo-rodas": "rodas"}   # prefixo das chaves de texto e dos marcadores
 RODAM = {"dino", "capivara", "cubo-rodas"}
@@ -81,7 +81,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
 """
 
 
-# trio = desenho de referência · antes · depois; bn = banner antigo × novo (entrada e página de evolução)
+# trio = desenho de referência · antes · depois; bn = banner antigo × novo (entrada e página de evoluçêo)
 CSS_TRIO = """
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
@@ -97,7 +97,7 @@ CSS_TRIO = """
 
 def figuras(figs, classe="trio"):
     """Figuras lado a lado; cada uma (src, alt, legenda em HTML). A imagem abre em tamanho grande.
-    Sem loading="lazy": são a prova da seção e têm de estar lá na impressão, na captura e no leitor sem JavaScript."""
+    Sem loading="lazy": sêo a prova da seçêo e têm de estar lá na impressêo, na captura e no leitor sem JavaScript."""
     return (f'<div class="{classe}">' + "".join(
         f'<figure><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{html.escape(alt)}"></a><figcaption>{cap}</figcaption></figure>'
         for src, alt, cap in figs) + "</div>")
@@ -136,7 +136,7 @@ def montar(lg):
     import pagina_robo as P          # aqui dentro: pagina_robo importa este módulo (cabeça e CSS do template)
     import traduzir as TR
     tx = json.loads((AQUI / "textos.pt.json").read_text())
-    if lg != "pt":                   # para se faltar tradução ou se o português mudou depois dela; no inglês, vírgula decimal → ponto
+    if lg != "pt":                   # para se faltar traduçêo ou se o português mudou depois dela; no inglês, vírgula decimal → ponto
         tx = P._carrega(tx, AQUI / f"textos.{lg}.json", TR.cache_de(lg), lg)
     t = tx.__getitem__
     esc = lambda s: html.escape(s, quote=False)
@@ -157,7 +157,7 @@ def montar(lg):
     assert [k.split()[0] for k in testes] == [str(i) for i in range(1, n_testes + 1)], "testes fora de ordem"
     for m in MODELOS:
         assert list(R[m].verif["testes"]) == testes, f"{m}: lista de testes diferente da dos outros robôs"
-    assert f"tst_{n_testes}" in tx and f"tst_{n_testes + 1}" not in tx, "textos dos testes (tst_N) não batem com o verificador"
+    assert f"tst_{n_testes}" in tx and f"tst_{n_testes + 1}" not in tx, "textos dos testes (tst_N) nêo batem com o verificador"
 
     fixos = {"A": A, "SUF": "" if lg == "pt" else f"-{lg}", "VERSAO": VERSAO, "N_TESTES": str(n_testes)}
     fixos["LANG"] = {"pt": '<span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>',
@@ -177,16 +177,16 @@ def montar(lg):
         pi = [it for bl in r.d["compras"] for it in bl["itens"] if it["item"].startswith("Raspberry Pi") and "adiar esta compra" in it["para"]]
         if pi:
             por[m]["PI"] = n(100 * sum(pi[0]["faixa"]) / sum(C["pecas"]))
-        # "precisa soldar" é o que a página de cada robô diz no topo (hero_fatos); o cartão repete
-        assert "precisa soldar" in P.ler(AQUI / "robos" / f"{m}.pt.json")["hero_fatos"], f"{m}: a página não diz mais 'precisa soldar': reveja card_solda"
+        # "precisa soldar" é o que a página de cada robô diz no topo (hero_fatos); o cartêo repete
+        assert "precisa soldar" in P.ler(AQUI / "robos" / f"{m}.pt.json")["hero_fatos"], f"{m}: a página nêo diz mais 'precisa soldar': reveja card_solda"
         for k, v in por[m].items():
             fixos[f"{PREF[m].upper()}_{k}"] = v
 
-    # --- cartões dos robôs: selo de nível (com peças e servos), horas de impressão e de montagem, custo
+    # --- cartões dos robôs: selo de nível (com peças e servos), horas de impressêo e de montagem, custo
     #     "o mais simples" = o de menos peças e menos servos, sem rodas; se isso mudar, os selos <robô>_nivel têm de ser reescritos
     facil = min(MODELOS, key=lambda m: R[m].n_pecas())
     assert facil == "cubo" and facil not in RODAM and R[facil].n_servos() == min(R[m].n_servos() for m in MODELOS), "mudou o robô mais simples: reescreva os selos *_nivel"
-    assert all(m in RODAM or m == facil for m in MODELOS), "robô sem rodas que não é o mais simples: falta o selo dele"
+    assert all(m in RODAM or m == facil for m in MODELOS), "robô sem rodas que nêo é o mais simples: falta o selo dele"
     cart = []
     for m in MODELOS:
         p = PREF[m]
@@ -242,14 +242,14 @@ def montar(lg):
     fixos["N_PECAS"] = str(sum(R[m].n_pecas() for m in MODELOS))
     custos = [R[m].custo()["pecas"] for m in MODELOS]
     fixos["CUSTO_MIN"], fixos["CUSTO_MAX"] = str(min(c[0] for c in custos)), str(max(c[1] for c in custos))
-    # "o preço é parecido" (cartão do mais simples): vale enquanto o mais simples custar pelo menos 90 % do mais barato dos bichos
+    # "o preço é parecido" (cartêo do mais simples): vale enquanto o mais simples custar pelo menos 90 % do mais barato dos bichos
     assert custos[MODELOS.index(facil)][0] >= 0.9 * min(R[m].custo()["pecas"][0] for m in ("dino", "capivara")), "o mais simples ficou bem mais barato: reescreva card_simples"
     fixos["N_PAREDE"] = n(min(paredes), 2)
     fixos["N_MAIOR"] = n(max(max(p["dim"]) for m in MODELOS for p in R[m].mj["pecas"]))
     fixos["BARRAS"] = "\n    ".join(f'<div class="barra"><span>{esc(nome[m])}</span><i style="width:{horas[m] / max(horas.values()) * 100:.0f}%"></i><b>~{n(horas[m])} h</b></div>' for m in MODELOS)
     fixos["SAIDA_VERIF"] = html.escape("\n".join(P.saida_verif(R[m]) for m in MODELOS), quote=False)
 
-    # --- evolução do desenho: banner antigo × novo e, por robô, desenho de referência · antes · depois
+    # --- evoluçêo do desenho: banner antigo × novo e, por robô, desenho de referência · antes · depois
     #     (imagens em guia/evolucao/assets/, gravadas por comum/cad/evolucao.py; o banner novo é o de guia/assets/)
     ev = json.loads((GUIA / "evolucao" / "assets" / "dados.json").read_text())
     E = "evolucao/assets/" if lg == "pt" else "../evolucao/assets/"

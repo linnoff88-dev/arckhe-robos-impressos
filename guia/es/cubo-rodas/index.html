@@ -729,18 +729,18 @@
   <h2>La prueba de que encaja y lo que aún falta comprobar</h2>
   <p class="sub">Resultado real del verificador del proyecto para este robot: 11 pruebas realizadas en la computadora con las mismas piezas que descargas.</p>
   <p class="nota">La salida de abajo es el texto original del programa, que escribe en portugués. Después viene el resumen, una línea por prueba.</p>
-<pre class="saida">== verificação: cubo_rodas
+<pre class="saida">== verificaçêo: cubo_rodas
   [PASSOU] 1 contagem: 15 peças distintas, 19 no total (esperado 19); faltando 0; sobrando 0
   [PASSOU] 2 malha: 15 STL fechados, 1 corpo cada
-  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 182.0 mm (base-rodas)
-  [PASSOU] 4 parede: modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensêo 182.0 mm (base-rodas)
+  [PASSOU] 4 parede: modelo sem casca orgânica (paredes sêo sólidos exatos ≥ 2,4 mm)
   [PASSOU] 5 interferência: 41 sólidos (18 impressos + 23 componentes), 11 poses, 0 sobreposições; 1 encaixe(s) previsto(s) fora da conta: engrenagem-servo x servo-pan MG996R (horn do servo fica no rebaixo da engrenagem)
   [PASSOU] 6 teste negativo: 'quadro-cabeca' deslocada 3 mm em X → 2 sobreposições acusadas (tem que ser &gt; 0)
   [PASSOU] 7 peça solta: as 18 peças montadas encostam (≤ 1.5 mm) em outra
   [PASSOU] 8 equilíbrio: massa estimada 2214 g; CG neutro em x=1.0 y=-41.1 z=127.4 mm, margem 41.1 mm (tomba com 18°); pior pose 'pan+170+tilt-baixo': margem 37.6 mm (17°); mínimo exigido 10 mm
-  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
+  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado
   [PASSOU] 10 imprimibilidade: 15 peças distintas: 15 saem sem suporte; 0 com suporte declarado; 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
-  [PASSOU] 11 negativo impr.: 'deck' na orientação declarada: 0 mm² sem apoio (limite 106); girada 180° em X → 19084 mm² = 36.1 % (acusou; tem que acusar)</pre>
+  [PASSOU] 11 negativo impr.: 'deck' na orientaçêo declarada: 0 mm² sem apoio (limite 106); girada 180° em X → 19084 mm² = 36.1 % (acusou; tem que acusar)</pre>
   <h3 class="sep4">Resumen de las 11 pruebas, una por línea</h3>
   <ul class="testes"><li><strong>1. conteo:</strong> La cantidad de piezas es la esperada. <b class="ok">✓ aprobada</b></li><li><strong>2. malla:</strong> Cada archivo es un sólido cerrado de un solo cuerpo. <b class="ok">✓ aprobada</b></li><li><strong>3. cama:</strong> Cada pieza cabe en 256 × 256 × 256 mm en la posición de impresión. <b class="ok">✓ aprobada</b></li><li><strong>4. pared:</strong> Las carcasas tienen paredes de 2 mm o más. <b class="ok">✓ aprobada</b></li><li><strong>5. interferencia:</strong> Ninguna pieza ocupa el lugar de otra ni el de un componente (servo, motor, placa, batería), con las partes móviles en los extremos de su recorrido. <b class="ok">✓ aprobada</b></li><li><strong>6. interferencia negativa:</strong> La prueba también se pone a prueba: se coloca una pieza fuera de lugar a propósito y la prueba 5 debe detectarlo. <b class="ok">✓ aprobada</b></li><li><strong>7. pieza suelta:</strong> Cada pieza montada toca otra: ninguna queda flotando. <b class="ok">✓ aprobada</b></li><li><strong>8. equilibrio:</strong> El centro de gravedad queda dentro de los apoyos, con un margen de 10 mm o más, en todas las posiciones. <b class="ok">✓ aprobada</b></li><li><strong>9. recorrido:</strong> Cada pieza entra y sale por el lado indicado en el montaje, sin chocar con lo que ya está montado. <b class="ok">✓ aprobada</b></li><li><strong>10. imprimibilidad:</strong> Una pieza declarada sin soportes no tiene áreas sin apoyo por encima del límite. <b class="ok">✓ aprobada</b></li><li><strong>11. imprimibilidad negativa:</strong> Se gira una pieza boca abajo a propósito y la prueba 10 debe detectarlo. <b class="ok">✓ aprobada</b></li></ul>
   <div class="grid g2" style="margin-top:22px">

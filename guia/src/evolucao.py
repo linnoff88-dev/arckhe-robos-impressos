@@ -4,7 +4,7 @@ do desenho de referência, e o banner antigo × novo.
 
 Fontes:
   guia/evolucao/assets/dados.json   quais robôs, quais vistas, o nome de cada imagem e os banners (gravado por comum/cad/evolucao.py,
-                                    junto com as imagens; as de referência têm autorização registrada em decisions.md)
+                                    junto com as imagens; as de referência têm autorizaçêo registrada em decisions.md)
   comparacao/semelhanca.json        os números (guia/src/semelhanca.py: mesma conta do alvo das tabelas, sem arredondar)
   projetos/<robô>/montagem.json     altura da junta do pescoço e abertura da boca citadas no texto
   guia/src/evolucao.html            estrutura única; guia/src/evolucao.pt.json = textos (EN/ES pelo inema-traduz, com cache)
@@ -67,9 +67,9 @@ def traduzir(lg):
 
 
 def bicho_html(id, b, tx, n, A, porque=""):
-    """Seção de um robô: números, desenho de referência, desenho × antes × depois por vista, tabela, régua e o que mudou.
-    Robô sem malha (o cubo) não tem teto nem "caminho"; com uma vista só, a tabela não leva a linha da média.
-    `porque` = a explicação da página do robô quando ele não atingiu o alvo."""
+    """Seçêo de um robô: números, desenho de referência, desenho × antes × depois por vista, tabela, régua e o que mudou.
+    Robô sem malha (o cubo) nêo tem teto nem "caminho"; com uma vista só, a tabela nêo leva a linha da média.
+    `porque` = a explicaçêo da página do robô quando ele nêo atingiu o alvo."""
     t = tx.__getitem__
     esc = lambda s: html.escape(s, quote=False)
     m = SEM.medida(id)
@@ -163,7 +163,7 @@ def pagina(lg):
     # as frases do resumo dizem quem atingiu o alvo: se isso mudar, o texto tem de ser reescrito
     quem = {id: SEM.medida(id)["atingiu"] for id in bichos}
     assert quem == {"capivara": True, "dino": True, "cubo": False}, f"mudou quem atinge o alvo ({quem}): reescreva `resumo` e `q_p` em evolucao.pt.json"
-    porque = {id: P.Tx(P.Robo(PASTA[id]), lg).d.get("sem_extra", "") for id in bichos if not quem[id]}   # a explicação da página do robô
+    porque = {id: P.Tx(P.Robo(PASTA[id]), lg).d.get("sem_extra", "") for id in bichos if not quem[id]}   # a explicaçêo da página do robô
     bn = dados["banner"]
     esc = lambda s: html.escape(s, quote=False)
     banner = montar.figuras([(A + bn["antes"][lg], tx["bn_alt_antes"], f'<b>{esc(tx["bn_antes"])}</b>: {esc(tx["bn_antes_p"])}'),

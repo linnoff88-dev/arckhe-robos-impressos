@@ -1,6 +1,6 @@
 """Modelo 3: robô quadrado de mesa (~19 cm). Cabeça-cubo com tela de 3,5" e Raspberry Pi dentro, pan ±170°
 (servo comum de 180° + engrenagens 2:1 impressas, cabos pelo tubo oco do pescoço) e tilt por DENTRO da cabeça.
-Não roda: a base baixa e larga guarda Arduino Uno + shield, bateria 2S, step-down do Pi, UBEC dos servos,
+Nêo roda: a base baixa e larga guarda Arduino Uno + shield, bateria 2S, step-down do Pi, UBEC dos servos,
 carregador USB-C + BMS, alto-falante (fase 2) e o servo de pan. Nenhum parafuso nem furo técnico de frente ou de 3/4:
 a tampa é presa por baixo, a cabeça por trás, a grade do alto-falante, a chave e o USB-C ficam atrás."""
 from __future__ import annotations
@@ -118,7 +118,7 @@ def construir() -> Modelo:
 
     pecas += [
         Peca("base", base, material="PETG", cor="grafite", macica=True, explode=(0, 0, -60), perimetros=4, infill=20,
-             orientacao="piso na mesa", reforco="chanfro de 45° na aresta de baixo; postes da tampa Ø12 fundidos nos cantos; postes do servo com mãos-francesas; ressaltos nervurados do Uno; fendas verticais na grade",
+             orientacao="piso na mesa", reforco="chanfro de 45° na aresta de baixo; postes da tampa Ø12 fundidos nos cantos; postes do servo com mêos-francesas; ressaltos nervurados do Uno; fendas verticais na grade",
              obs="cuba: piso, paredes, postes do servo de pan, do Uno e da tampa, berços dos módulos de energia (abraçadeira), trilhos do alto-falante; chave, USB-C e grade atrás"),
         Peca("tampa-base", tampa, material="PETG", cor="grafite", macica=True, imprimir=rot("x", 180), explode=(0, 0, 25), perimetros=4, infill=25,
              orientacao="de cabeça para baixo: a face de cima na mesa", reforco="4 ressaltos de inserto com 3 nervuras a 45°; chanfro de 45° na aresta que encosta na mesa",

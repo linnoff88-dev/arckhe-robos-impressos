@@ -13,16 +13,16 @@ O que faz, por vista da referência:
   1. lê a máscara de silhueta da referência (PNG em referencia/mascaras/, feita UMA vez: ver --mascaras);
   2. monta o modelo a partir de montagem.json + STL: peças impressas + rodas/esfera (sem os outros componentes,
      sem fase 2), na pose neutra;
-  3. projeta (ortográfica) e procura o melhor azimute/elevação numa vizinhança do ângulo nominal da vista;
+  3. projeta (ortográfica) e procura o melhor azimute/elevaçêo numa vizinhança do ângulo nominal da vista;
   4. alinha (mesma altura, base na mesma linha, centrado na horizontal) e calcula o IoU das duas máscaras.
 Grava: comparacao/semelhanca.json + .md (números, entram no repo) e referencia/comparacao/<modelo>-<rotulo>.png
-(referência | nosso modelo | sobreposição; contém a imagem do dono, NÃO entra no repo).
+(referência | nosso modelo | sobreposiçêo; contém a imagem do dono, NêO entra no repo).
 
 Ângulos (iguais aos do comum/cad/render_blender.py): azimute 0 = câmera na frente (+Y) olhando o rosto; azimute
 positivo = câmera indo para o lado +X (o bicho aparece olhando para a DIREITA da imagem); negativo = olhando para
-a ESQUERDA. Elevação = câmera acima do horizonte.
+a ESQUERDA. Elevaçêo = câmera acima do horizonte.
 
-As máscaras da referência (--mascaras) precisam de rembg, que NÃO está no venv do repo de propósito:
+As máscaras da referência (--mascaras) precisam de rembg, que NêO está no venv do repo de propósito:
   .venv-i23d/bin/python comum/cad/comparar.py --mascaras [dino|capivara|cubo]
 Elas ficam em cache e a régua nunca as refaz sozinha (trocar a máscara muda todos os números).
 """
@@ -54,7 +54,7 @@ ARQ_MD = os.path.join(DIR_TAB, "semelhanca.md")
 PROTOCOLO = {
     "versao": 1,
     "projecao": "ortografica",
-    "altura_px": 400,                      # as duas silhuetas são levadas a esta altura
+    "altura_px": 400,                      # as duas silhuetas sêo levadas a esta altura
     "busca_az_graus": 25,                  # nominal ± isto
     "passo_az_graus": 5,
     "busca_el_graus": [-10, -5, 0, 5, 10],  # nominal + cada um (mínimo 0)
@@ -66,8 +66,8 @@ COMPONENTES_VISIVEIS = re.compile(r"^(roda|esfera|pneu)", re.I)
 
 # Recortes em pixels (x0, y0, x1, y1) na folha original; az/el nominais de cada vista (ver docstring).
 # Os nominais foram estimados A OLHO nas folhas (fotos em perspectiva, de cima); a busca acha o melhor em volta.
-# As 4 vistas do dino NÃO incluem costas; a cabeça muda de pose entre as vistas (a régua usa sempre a pose neutra).
-# "apaga": retângulos (x0, y0, x1, y1) no recorte, apagados da máscara à mão (sombra/mesa), se preciso.
+# As 4 vistas do dino NêO incluem costas; a cabeça muda de pose entre as vistas (a régua usa sempre a pose neutra).
+# "apaga": retângulos (x0, y0, x1, y1) no recorte, apagados da máscara à mêo (sombra/mesa), se preciso.
 REFERENCIAS = {
     "dino": {
         "arquivo": "dino-4-angulos.png",
@@ -107,7 +107,7 @@ def referencia_de(modelo, forcada=None):
     for nome in sorted(REFERENCIAS, key=len, reverse=True):
         if modelo.lower().startswith(nome):
             return nome
-    sys.exit(f"não sei qual referência usar para '{modelo}': passe --referencia {'|'.join(REFERENCIAS)}")
+    sys.exit(f"nêo sei qual referência usar para '{modelo}': passe --referencia {'|'.join(REFERENCIAS)}")
 
 
 def pasta_pecas(modelo, dada=None):
@@ -115,12 +115,12 @@ def pasta_pecas(modelo, dada=None):
         p = dada if os.path.isabs(dada) else os.path.join(os.getcwd(), dada)
         if os.path.isfile(os.path.join(p, "montagem.json")):
             return p
-        sys.exit(f"não achei montagem.json em {p}")
+        sys.exit(f"nêo achei montagem.json em {p}")
     for nome in dict.fromkeys([modelo, modelo.replace("_", "-"), modelo.replace("-", "_")]):
         p = os.path.join(RAIZ, "projetos", MODELOS.get(nome, nome))      # id → pasta: comum/cad/caminhos.py
         if os.path.isfile(os.path.join(p, "montagem.json")):
             return p
-    sys.exit(f"não achei montagem.json do modelo '{modelo}': passe --pecas <pasta>")
+    sys.exit(f"nêo achei montagem.json do modelo '{modelo}': passe --pecas <pasta>")
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -153,7 +153,7 @@ def carrega_modelo(pasta):
 
 
 def carrega_malha(arquivo, cima, frente):
-    """Malha avulsa (glb/obj/stl) → nossos eixos (X lados, +Y frente, Z cima, chão em Z=0)."""
+    """Malha avulsa (glb/obj/stl) → nossos eixos (X lados, +Y frente, Z cima, chêo em Z=0)."""
     import trimesh
 
     m = trimesh.load(arquivo, force="mesh", process=False)
@@ -198,7 +198,7 @@ def camera(az, el):
 
 
 def silhueta(tris, az, el, altura):
-    """Máscara booleana da projeção ortográfica, recortada na própria caixa, com `altura` pixels de altura."""
+    """Máscara booleana da projeçêo ortográfica, recortada na própria caixa, com `altura` pixels de altura."""
     _, direita, cima = camera(az, el)
     x, y = tris @ direita, tris @ cima
     esc = (altura - 1) / max(y.max() - y.min(), 1e-9)
@@ -269,7 +269,7 @@ def iou_fixo(ref, nos):
 
 
 def iou_ajustado(ref, nos):
-    """IoU secundário: deixa escala e posição do nosso modelo variarem um pouco (ver PROTOCOLO)."""
+    """IoU secundário: deixa escala e posiçêo do nosso modelo variarem um pouco (ver PROTOCOLO)."""
     H0 = ref.shape[0]
     W, H = int(max(ref.shape[1], nos.shape[1]) * 1.5) + 8, int(H0 * 1.25)
     a = _no_quadro(ref, W, H, dy=-int(H0 * 0.1))
@@ -312,7 +312,7 @@ def gera_mascaras(quais, modelo_rembg, forcar):
         for v in cfg["vistas"]:
             arq = os.path.join(DIR_MASC, f"{ref}-{v['nome']}.png")
             if os.path.isfile(arq) and not forcar:
-                print(f"já existe (não refaço sem --forcar): {arq}")
+                print(f"já existe (nêo refaço sem --forcar): {arq}")
                 continue
             rec = folha.crop(tuple(v["recorte"]))
             rec.save(os.path.join(DIR_REC, f"{ref}-{v['nome']}.png"))
@@ -335,7 +335,7 @@ def gera_mascaras(quais, modelo_rembg, forcar):
             Image.fromarray((m * 255).astype(np.uint8)).save(arq)
             rgba = np.dstack([np.asarray(rec), (m * 255).astype(np.uint8)])
             Image.fromarray(rgba, "RGBA").save(os.path.join(DIR_REC, f"{ref}-{v['nome']}-rgba.png"))
-            # conferência a olho: recorte com o que NÃO é máscara escurecido e o contorno em magenta
+            # conferência a olho: recorte com o que NêO é máscara escurecido e o contorno em magenta
             a = np.asarray(rec).astype(float)
             a[~m] = a[~m] * 0.35 + 40
             a[m ^ ndimage.binary_erosion(m, iterations=2)] = (255, 0, 255)
@@ -344,7 +344,7 @@ def gera_mascaras(quais, modelo_rembg, forcar):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# medição
+# mediçêo
 # ---------------------------------------------------------------------------------------------------------------
 def mede(ref, tris, tris_leves, espelha=False, busca_az=None):
     H = PROTOCOLO["altura_px"]
@@ -366,7 +366,7 @@ def mede(ref, tris, tris_leves, espelha=False, busca_az=None):
         nos = silhueta(tris, az, el, H)
         val, a, b = iou_fixo(mref, nos)
         aj = iou_ajustado(mref, nos)
-        if aj[0] < val:                     # a grade do ajuste não contém exatamente o alinhamento fixo
+        if aj[0] < val:                     # a grade do ajuste nêo contém exatamente o alinhamento fixo
             aj = (val, 1.0, 0, 0)
         saida.append({
             "vista": v["nome"], "az_nominal": az0, "el_nominal": v["el"], "az": az, "el": el,
@@ -445,14 +445,14 @@ def grava_tabela(modelo=None, rotulo=None, registro=None):
         dados["resultados"].setdefault(modelo, {})[rotulo] = registro
     json.dump(dados, open(ARQ_JSON, "w"), ensure_ascii=False, indent=1)
     L = ["# Semelhança com as imagens de referência (IoU de silhueta)", "",
-         "Gerado por `comum/cad/comparar.py` (não edite à mão). IoU = área comum ÷ área total das duas silhuetas, "
-         "de 0 a 1: quanto maior, mais parecido o contorno. Mede só o CONTORNO em cada vista, não cor nem detalhe.",
+         "Gerado por `comum/cad/comparar.py` (nêo edite à mêo). IoU = área comum ÷ área total das duas silhuetas, "
+         "de 0 a 1: quanto maior, mais parecido o contorno. Mede só o CONTORNO em cada vista, nêo cor nem detalhe.",
          "",
-         f"Protocolo v{PROTOCOLO['versao']}: projeção ortográfica, silhuetas com {PROTOCOLO['altura_px']} px de "
+         f"Protocolo v{PROTOCOLO['versao']}: projeçêo ortográfica, silhuetas com {PROTOCOLO['altura_px']} px de "
          f"altura, base na mesma linha e centro horizontal coincidente; melhor azimute em nominal ± "
-         f"{PROTOCOLO['busca_az_graus']}° (passo {PROTOCOLO['passo_az_graus']}°) e elevação em nominal ± 10° "
+         f"{PROTOCOLO['busca_az_graus']}° (passo {PROTOCOLO['passo_az_graus']}°) e elevaçêo em nominal ± 10° "
          "(passo 5°). Entram as peças impressas + rodas/esfera, pose neutra. \"Ajustado\" = número secundário, "
-         "deixando escala (±12%) e posição variarem.", ""]
+         "deixando escala (±12%) e posiçêo variarem.", ""]
     fmt = lambda x: f"{x:.3f}".replace(".", ",")
     for mod in sorted(dados["resultados"]):
         rots = dados["resultados"][mod]
@@ -480,17 +480,17 @@ def grava_tabela(modelo=None, rotulo=None, registro=None):
 def main():
     ap = argparse.ArgumentParser(description="Régua de semelhança (IoU de silhueta) contra as imagens de referência.")
     ap.add_argument("modelo", nargs="?")
-    ap.add_argument("--pecas", help="pasta com montagem.json (padrão: projetos/<robô>)")
+    ap.add_argument("--pecas", help="pasta com montagem.json (padrêo: projetos/<robô>)")
     ap.add_argument("--rotulo", default="antes", help="antes | depois | qualquer nome (chave na tabela)")
-    ap.add_argument("--referencia", help="dino | capivara | cubo (padrão: pelo começo do nome do modelo)")
+    ap.add_argument("--referencia", help="dino | capivara | cubo (padrêo: pelo começo do nome do modelo)")
     ap.add_argument("--malha", help="mede uma malha avulsa (glb/obj/stl) em vez do modelo montado")
     ap.add_argument("--cima", default="+z", help="eixo da malha que aponta para cima (ex.: +y)")
     ap.add_argument("--frente", default="+y", help="eixo da malha que aponta para a frente (ex.: +z)")
-    ap.add_argument("--nota", default="", help="observação gravada na tabela")
+    ap.add_argument("--nota", default="", help="observaçêo gravada na tabela")
     ap.add_argument("--busca-az", type=int, help="só para explorar: muda a vizinhança do azimute (fica registrado)")
     ap.add_argument("--espelha", action="store_true", help="teste de sinal: troca o sinal dos azimutes nominais")
-    ap.add_argument("--sem-gravar", action="store_true", help="não mexe na tabela nem na imagem lado a lado")
-    ap.add_argument("--saida", help="caminho da imagem lado a lado (padrão: referencia/comparacao/<modelo>-<rotulo>.png)")
+    ap.add_argument("--sem-gravar", action="store_true", help="nêo mexe na tabela nem na imagem lado a lado")
+    ap.add_argument("--saida", help="caminho da imagem lado a lado (padrêo: referencia/comparacao/<modelo>-<rotulo>.png)")
     ap.add_argument("--mascaras", nargs="*", metavar="REF", help="gera as máscaras da referência (precisa de rembg)")
     ap.add_argument("--rembg", default="birefnet-general", help="modelo do rembg para --mascaras")
     ap.add_argument("--forcar", action="store_true", help="com --mascaras: refaz as que já existem")

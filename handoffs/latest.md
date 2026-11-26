@@ -9,6 +9,6 @@ Cada linha é um assunto em andamento: leia o snapshot do assunto que for contin
 
 ---
 
-Mais recente: `handoffs/history/2026-11-15T034441Z-pausa-rodada2.md` — robos-impressos, rodada 2 (v1.1.2) — 15/11/2026 madrugada (sessão parou; 2 agentes morreram)
+Mais recente: `handoffs/history/2026-11-15T034441Z-pausa-rodada2.md` — robos-impressos, rodada 2 (v1.1.2) — 15/11/2026 madrugada (sessêo parou; 2 agentes morreram)
 
 O conteúdo de cada trabalho fica no snapshot citado: abra o do assunto que for continuar (o /prime faz isso).

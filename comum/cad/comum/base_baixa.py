@@ -1,7 +1,7 @@
 """Esqueleto BAIXO E LARGO dos bichos cuja casca vem de malha (rodada 2). Diferente do esqueleto alto de base.py:
 a junta do pescoço desce (capivara: Z=150 em vez de 185), o rack das placas fica ATRÁS (Pi no nível de baixo, Uno +
 shield no de cima, bateria no piso; tudo sai por trás, pela porta da casca), a torre do servo de pan fica na FRENTE e
-as esferas de apoio vão sob as patas da frente (o centro de gravidade cai à frente do eixo das rodas).
+as esferas de apoio vêo sob as patas da frente (o centro de gravidade cai à frente do eixo das rodas).
 
 Tudo recebe `E` = esqueleto(K): os parâmetros `K.esq` do bicho (comum/cad/parametros.py) já no referencial do robô.
 O que continua igual ao esqueleto alto e é reaproveitado de base.py sem mudança de geometria: garfo e berço do pescoço
@@ -43,14 +43,14 @@ def esqueleto(K) -> NS:
     assert abs(E.x1 - BS.X1) < 1e-9, "as matrizes dos motores de base.py valem para a parede em X=34"
     E.x_roda = E.x1 + P.TT.caixa[2] + P.RODA.folga_caixa
     E.eixo_roda_z = P.RODA.d / 2
-    E.T = np.array(E.centro) - np.array(N.centro)          # do pescoço padrão (base.py) para o deste bicho
+    E.T = np.array(E.centro) - np.array(N.centro)          # do pescoço padrêo (base.py) para o deste bicho
     assert abs(E.deck_z - (BS.B.deck_z + E.T[2])) < 1e-6, "deck_z tem de ficar 48 mm abaixo do centro da junta"
     return E
 
 
 # ------------------------------------------------------------------ piso
 def poligono_piso(E, pele):
-    """Contorno do piso: a seção da PRÓPRIA pele em z do piso, recuada para dentro (parede + folga), limitada a
+    """Contorno do piso: a seçêo da PRÓPRIA pele em z do piso, recuada para dentro (parede + folga), limitada a
     |x| <= piso_x, mais um braço até cada esfera de apoio. Simétrico em X."""
     from shapely import affinity
     from shapely.geometry import Point, box
@@ -180,10 +180,10 @@ def chassi(E, pol) -> Peca:
     cortes.append(caixa(kx - rw / 2, kx + rw / 2, ky - rh / 2, ky + rh / 2, Z0 - 1, Z1 + 1))
     cortes.append(caixa(kx - rw / 2 - 3, kx + rw / 2 + 3, ky - rh / 2 - 3, ky + rh / 2 + 3, Z0 + P.CHAVE.painel, Z1 + 1))
     corpo = uniao(corpo, *somas) - uniao(*cortes)
-    return Peca("chassi", corpo, material="PETG", cor="grafite", grupo="corpo", macica=True, suporte="não", explode=(0, 0, 0),
+    return Peca("chassi", corpo, material="PETG", cor="grafite", grupo="corpo", macica=True, suporte="nêo", explode=(0, 0, 0),
                 perimetros=4, infill=25, orientacao="piso na mesa (em pé)",
                 reforco="mísulas e arco a 45° sob o deck do pan; travessa inteira do piso ao deck; postes de trás engrossados (10 mm de parede em volta dos insertos); orelhas da gola em mísula; trilhos com teto em chanfro",
-                obs="piso recortado da seção da pele + rack das bandejas (atrás) + torre e deck do servo de pan (frente) + ressaltos das 2 esferas")
+                obs="piso recortado da seçêo da pele + rack das bandejas (atrás) + torre e deck do servo de pan (frente) + ressaltos das 2 esferas")
 
 
 def mat_modulo(E, nome):
@@ -295,7 +295,7 @@ def apoios(E):
 
 def sombra_abaixo(solido, niveis, folga=0.6):
     """Tudo o que fica ABAIXO de um sólido (a "sombra" vertical dele, com folga), em fatias: entre niveis[i] e
-    niveis[i+1] vale a projeção do que o sólido tem acima de niveis[i]. É o que uma casca que DESCE por cima do
+    niveis[i+1] vale a projeçêo do que o sólido tem acima de niveis[i]. É o que uma casca que DESCE por cima do
     sólido tem de deixar livre."""
     from manifold3d import JoinType, Manifold
 

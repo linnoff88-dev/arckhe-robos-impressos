@@ -6,9 +6,9 @@
 Saída: projetos/<robô>/imagens/balancos/<id>-<peça>.jpg (3 vistas lado a lado: por BAIXO pela frente/direita, por
 BAIXO por trás/esquerda, por cima como sai da mesa) + `indice.json` (números de cada peça, para a legenda da página).
 Cores: vermelho = sem apoio (balanço livre, teto, ponte longa), amarelo = balanço tolerado (furo, ponte curta,
-beira), azul = face na mesa, cinza = sem balanço. A peça aparece NA ORIENTAÇÃO DE IMPRESSÃO.
+beira), azul = face na mesa, cinza = sem balanço. A peça aparece NA ORIENTAÇêO DE IMPRESSêO.
 
-Peça principal (regra, sem lista à mão): tem suporte declarado ("sim…") OU pesa >= 50 g OU é ponto de carga pelo
+Peça principal (regra, sem lista à mêo): tem suporte declarado ("sim…") OU pesa >= 50 g OU é ponto de carga pelo
 nome (garfo, berço, tubo do pescoço, chassi). O cálculo é o do teste 10 (comum/cad/comum/imprimibilidade.py); o PLY
 com a cor por face fica em .preview/balancos/ (fora do git). Render: Blender pela fila de render da máquina.
 """
@@ -36,7 +36,7 @@ LARGURA = 1500                       # largura final do JPG (3 vistas)
 def principais(mj: dict) -> list[dict]:
     fica = []
     for p in mj["pecas"]:
-        sup = str(p.get("suporte", "não")).strip().lower()
+        sup = str(p.get("suporte", "nêo")).strip().lower()
         if sup.startswith("sim") or p.get("massa_g", 0) >= MASSA_MIN_G or any(p["nome"].startswith(c) for c in CARGA):
             fica.append(p)
     return sorted(fica, key=lambda p: -p.get("massa_g", 0))
@@ -85,7 +85,7 @@ def um(modelo: str) -> int:
         nome = p["nome"]
         tm = IMP._carrega(base / p["arquivo"])
         d = IMP.exportar_mapa(tm, RAIZ / ".preview" / "balancos" / f"{mid}-{nome}.ply", lim)
-        sup = p.get("suporte", "não")
+        sup = p.get("suporte", "nêo")
         ok = render(RAIZ / ".preview" / "balancos" / f"{mid}-{nome}.ply", dest / f"{mid}-{nome}.jpg")
         falhas += 0 if ok else 1
         indice.append({

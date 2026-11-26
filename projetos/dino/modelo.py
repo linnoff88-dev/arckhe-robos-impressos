@@ -39,9 +39,9 @@ def _v(p, o):
 
 # ====================================================================== esqueleto próprio do dino
 def _chassi(E, p_corpo, dentro) -> Peca:
-    """Piso recortado da seção da pele + rack (atrás, com alargamento a 45° onde a anca é estreita) + torre e deck
+    """Piso recortado da seçêo da pele + rack (atrás, com alargamento a 45° onde a anca é estreita) + torre e deck
     do servo de pan (sobre o eixo das rodas) + orelhas dos servos dos braços + postes da gola e do corpo + ressalto
-    da esfera de trás. `dentro` = pele do corpo recuada (parede + folga): as paredes são aparadas por ela."""
+    da esfera de trás. `dentro` = pele do corpo recuada (parede + folga): as paredes sêo aparadas por ela."""
     from shapely import affinity
     from shapely.geometry import Point, box
     from shapely.ops import unary_union
@@ -60,7 +60,7 @@ def _chassi(E, p_corpo, dentro) -> Peca:
     a = e.alarga_x
     pp = e.poste
 
-    # --- piso: seção da pele em z do piso, recuada; lança até a esfera de trás; sem a faixa das abas do corpo
+    # --- piso: seçêo da pele em z do piso, recuada; lança até a esfera de trás; sem a faixa das abas do corpo
     sec = CA.contorno_secao(p_corpo, Z0, E.piso_nivel)
     pol = sec.intersection(box(-E.piso_x, -1000, E.piso_x, 1000))
     pol = unary_union([pol, box(-11, ye, 11, ype), Point(0, ye).buffer(14.5)])
@@ -108,7 +108,7 @@ def _chassi(E, p_corpo, dentro) -> Peca:
     poste_c = sim(caixa(pp.x[0] - 0.01, pp.x[1], pp.y[0] + DY, pp.y[1] + DY, Z1 - 0.01, pp.z_topo))
     # --- ressalto da esfera de apoio (atrás)
     ress = cil((0, ye, Z0), (0, ye, Z0 + 10.5), 14.5)
-    # mesinha do carregador USB-C sobre o ressalto da esfera (nasce na mesa de impressão)
+    # mesinha do carregador USB-C sobre o ressalto da esfera (nasce na mesa de impressêo)
     ycg, zcg = e.carregador[0] + DY, e.carregador[1]
     Lc, Wc, _ = P.CARREGADOR2S.cx
     mesinha = caixa(-Wc / 2 - 2.2, Wc / 2 + 2.2, ycg - Lc / 2 - 2.2, ycg + Lc / 2 + 2.2, Z0, zcg) \
@@ -167,10 +167,10 @@ def _chassi(E, p_corpo, dentro) -> Peca:
     cortes.append(caixa(kx - rw / 2, kx + rw / 2, ky - rh / 2, ky + rh / 2, Z0 - 1, Z1 + 1))
     cortes.append(caixa(kx - rw / 2 - 3, kx + rw / 2 + 3, ky - rh / 2 - 3, ky + rh / 2 + 3, Z0 + P.CHAVE.painel, Z1 + 1))
     corpo = maior_corpo(uniao(corpo, *somas) - uniao(*cortes))
-    return Peca("chassi", corpo, material="PETG", cor="grafite", grupo="corpo", macica=True, suporte="não", explode=(0, 0, 0),
+    return Peca("chassi", corpo, material="PETG", cor="grafite", grupo="corpo", macica=True, suporte="nêo", explode=(0, 0, 0),
                 perimetros=4, infill=25, orientacao="piso na mesa (em pé)",
                 reforco="mísulas a 45° e parede em V sob o deck do pan; travessa inteira do piso ao deck; paredes do rack alargadas a 45° desde o piso; postes maciços nos insertos",
-                obs="piso recortado da seção da pele + rack das bandejas (atrás) + torre e deck do servo de pan + orelhas dos servos dos braços + ressalto da esfera de trás")
+                obs="piso recortado da seçêo da pele + rack das bandejas (atrás) + torre e deck do servo de pan + orelhas dos servos dos braços + ressalto da esfera de trás")
 
 
 def _bandeja_uno(E) -> Peca:
@@ -237,7 +237,7 @@ def _comps(E):
 
 def _obstaculos(E, chassi_solido, outros, folga=0.6):
     """O que o corpo tem de contornar ao DESCER por cima do chassi já com rodas, motores e servos. O corpo do dino
-    estreita para cima: a sombra é calculada em fatias finas (cada fatia só vê o que o chassi tem ACIMA dela), senão
+    estreita para cima: a sombra é calculada em fatias finas (cada fatia só vê o que o chassi tem ACIMA dela), senêo
     a casca seria cortada também acima das paredes."""
     Z0, Z1 = E.piso_z
     niv = [-5.0, Z1 + 0.2, Z0 + 10.5 + 0.2] + [float(z) for z in np.arange(24.0, E.z_gola + 12.0, 5.0)]
@@ -256,7 +256,7 @@ def construir() -> Modelo:
     pecas, comps = [], []
     E = BB.esqueleto(K)
     C0 = np.array(E.centro)
-    T = E.T                                            # pescoço padrão de base.py -> pescoço deste bicho
+    T = E.T                                            # pescoço padrêo de base.py -> pescoço deste bicho
     DY = K.dy
     dyv = np.array([0.0, DY, 0.0])
     r_gola = K.soquete_r - K.folga_junta
@@ -309,7 +309,7 @@ def construir() -> Modelo:
     tilts = np.unique(np.concatenate([np.linspace(N.tilt[0], 0, 3), np.linspace(0, N.tilt[1], 3)]))
     S = CA.zona_varrida(base, H, C0, pans, tilts, (-95, C0[1] - 115, 100), (95, C0[1] + 70, z_top + 14), chave=f"{K.pele}|{DY}|{K.soquete_r}|{zb}")
     del H, Hj
-    p_livre = cheia.combinar(lambda Pp, Fp: np.maximum(Fp, K.folga_junta - S))      # pele fora da zona varrida (a barriga sobe até onde a cabeça não passa)
+    p_livre = cheia.combinar(lambda Pp, Fp: np.maximum(Fp, K.folga_junta - S))      # pele fora da zona varrida (a barriga sobe até onde a cabeça nêo passa)
 
     # ------------------------------------------------------------ peças em relevo e assentos (regiões no robô)
     lo, hi = (_v(v, dyv) for v in K.barriga.caixa)
@@ -324,7 +324,7 @@ def construir() -> Modelo:
         rel[f"mancha-{lado}"] = CA.Relevo(R.organica_x([((ly + DY, lz), lr) for (ly, lz, lr) in mc.lobos], xa, xb, mc.k), cm, (s, 0, 0))
     assentos = []                                      # o relevo dos braços da malha sai (entram os braços que giram)
     for s in (1, -1):
-        # ombro: assento plano a folga_ax da base do braço (o braço gira colado nele: de frente não sobra fenda). Sai o
+        # ombro: assento plano a folga_ax da base do braço (o braço gira colado nele: de frente nêo sobra fenda). Sai o
         # que a malha tem além desse plano numa caixa cujas faces de trás, de baixo e de cima ABREM a 45° (rampa em vez
         # de degrau reto atrás e embaixo do braço; na gola, nenhum teto reto) e de quinas arredondadas (suave).
         n_ = np.asarray(br.mao_n, float) * (s, 1, 1)
@@ -348,7 +348,7 @@ def construir() -> Modelo:
 
         def f_ombreira(Pq, n_o=n_o, p_o=p_o, s=s):
             alt = np.maximum(CA.campo_meio_espaco(Pq, p_o, n_o), 0.0)
-            fora_esfera = (r_gola + 0.6) - np.linalg.norm(Pq - C0.astype(np.float32), axis=-1)     # a esfera da gola não se toca
+            fora_esfera = (r_gola + 0.6) - np.linalg.norm(Pq - C0.astype(np.float32), axis=-1)     # a esfera da gola nêo se toca
             return np.maximum(np.maximum(np.maximum(ya - Pq[..., 1] - alt, Pq[..., 1] - yb), (K.z_gola - 4.0) - Pq[..., 2]),
                               np.maximum(30.0 - s * Pq[..., 0], fora_esfera))
 
@@ -403,7 +403,7 @@ def construir() -> Modelo:
     c_car = [c.solido for c in comps_esq if c.nome.startswith("carregador")][0]
     obst_t = (chassi.solido ^ caixa(-400, 400, -400, yd + 3.0, -50, 400)) + cil((0, ye, -5.0), (0, ye, E.piso_z[0] + 10.5 + 0.6), 14.5) + c_car
     tras = maior_corpo(tras - CA.sombra_frente(obst_t, list(np.arange(yd - 140.0, yd + 2.6, 2.5)), 0.6))
-    tras = tras + (ext ^ cil((0.0, yd - 104.0, 58.0), (0.0, yd - 164.0, 58.0), 0.05, 60.0))          # ponta da cauda maciça, em cone de 45° (sem teto na impressão em pé)
+    tras = tras + (ext ^ cil((0.0, yd - 104.0, 58.0), (0.0, yd - 164.0, 58.0), 0.05, 60.0))          # ponta da cauda maciça, em cone de 45° (sem teto na impressêo em pé)
     # carregador USB-C: o plugue entra por trás, por um rasgo sob a raiz da cauda
     ycg, zcg = K.esq.carregador[0] + DY, K.esq.carregador[1]
     tras = tras - caixa(-6.5, 6.5, yd - 160.0, ycg - P.CARREGADOR2S.cx[0] / 2 + 1.0, zcg + 0.2, zcg + 7.5)
@@ -467,7 +467,7 @@ def construir() -> Modelo:
 
     # ------------------------------------------------------------ peças em relevo (barriga e dedos creme) e braços
     pc = {nm: r_.peca(p_livre if nm == "barriga" else cheia) for nm, r_ in rel.items()}
-    creme = dict(cor="creme", macica=True, suporte="não", orientacao="base plana (face de colar) na mesa")
+    creme = dict(cor="creme", macica=True, suporte="nêo", orientacao="base plana (face de colar) na mesa")
     pecas.append(Peca("barriga", pc["barriga"], imprimir=rel["barriga"].imprimir, explode=(0, 110, 0), obs="barriga creme; cola no assento plano do corpo", **creme))
     for nm in rel:
         if nm.startswith("dedo"):
@@ -480,7 +480,7 @@ def construir() -> Modelo:
         ym, zm_ = mc.c[0] + DY, mc.c[1]
         jan = lambda d_: cil((sx * (mc.x - 8.0), ym, zm_), (sx * (mc.x + 30.0), ym, zm_), d_ / 2, seg=24)
         corpo = corpo - jan(P.TOF.janela_d)
-        pecas.append(Peca(f"mancha-{lado}", maior_corpo(pc[f"mancha-{lado}"] - jan(mc.janela_d)), cor="verde-escuro", macica=True, suporte="não", imprimir=rel[f"mancha-{lado}"].imprimir,
+        pecas.append(Peca(f"mancha-{lado}", maior_corpo(pc[f"mancha-{lado}"] - jan(mc.janela_d)), cor="verde-escuro", macica=True, suporte="nêo", imprimir=rel[f"mancha-{lado}"].imprimir,
                           explode=(sx * 110, 0, 0), orientacao="base plana (face de colar) na mesa",
                           obs="mancha do flanco, de contorno orgânico e nivelada com a pele em volta: a janela do sensor de distância lateral (fase 2) é o furo pequeno, fora do centro; cola no assento plano do corpo"))
         cx_ = caixa(xb_ - P.TOF.esp, xb_, ym - P.TOF.placa[0] / 2, ym + P.TOF.placa[0] / 2, zm_ - P.TOF.placa[1] / 2, zm_ + P.TOF.placa[1] / 2)
@@ -490,20 +490,20 @@ def construir() -> Modelo:
     hl, hd, hp, he = P.MICRO.horn
     xh0 = br.x_ponta - he - 0.2                          # face de dentro do horn
     xs1 = br.x_base + br.encaixe                         # fundo do encaixe do cubo dentro do braço
-    chato = lambda fol: caixa(-200, 200, oy - 50, oy + 50, oz - 6.5 - fol, oz + 6.5 + fol)        # o cubo tem 2 faces chatas (não gira dentro do braço)
+    chato = lambda fol: caixa(-200, 200, oy - 50, oy + 50, oz - 6.5 - fol, oz + 6.5 + fol)        # o cubo tem 2 faces chatas (nêo gira dentro do braço)
     braco = maior_corpo(p_br.solido() ^ caixa(br.x_base, 300, -400, 400, -50, 400))
     braco = braco - (cil((br.x_base - 1, oy, oz), (xs1 + 0.3, oy, oz), br.r_cubo + 0.15) ^ chato(0.15))
     cubo = cil((xh0, oy, oz), (br.x_base - 0.3, oy, oz), br.r_cubo) + (cil((br.x_base - 0.31, oy, oz), (xs1, oy, oz), br.r_cubo) ^ chato(0.0))
     cubo = cubo - casco(cil((xh0 - 0.1, oy, oz), (br.x_ponta + 0.4, oy, oz), hd / 2 + 0.3, seg=24),
                         cil((xh0 - 0.1, oy + hl, oz), (br.x_ponta + 0.4, oy + hl, oz), hp / 2 + 0.3, seg=24))
     cubo = cubo - cil((xh0, oy, oz), (xs1 + 1, oy, oz), 1.4, seg=12) - cil((br.x_ponta + 3.0, oy, oz), (xs1 + 1, oy, oz), 2.9, seg=16)
-    verde = dict(cor="verde", macica=True, suporte="não", perimetros=3, infill=20, orientacao="face de dentro (plana) na mesa")
+    verde = dict(cor="verde", macica=True, suporte="nêo", perimetros=3, infill=20, orientacao="face de dentro (plana) na mesa")
     pecas += [
         Peca("braco-dir", braco, grupo="braco_d", imprimir=rot("y", -90), explode=(70, 20, 0),
-             obs="braço direito; encaixa por pressão no cubo (2 faces chatas), sem parafuso por fora", **verde),
+             obs="braço direito; encaixa por pressêo no cubo (2 faces chatas), sem parafuso por fora", **verde),
         Peca("braco-esq", espelho_x(braco), grupo="braco_e", imprimir=rot("y", 90), explode=(-70, 20, 0), obs="braço esquerdo", **verde),
         Peca("cubo-braco", cubo, material="PETG", cor="grafite", macica=True, imprimir=rot("y", 90), copias=[np.eye(4), ESP.copy()], grupos=["braco_d", "braco_e"],
-             explode=(55, 20, 0), suporte="não", perimetros=4, infill=60, orientacao="ponta de fora (2 faces chatas) na mesa, rebaixo do horn para cima",
+             explode=(55, 20, 0), suporte="nêo", perimetros=4, infill=60, orientacao="ponta de fora (2 faces chatas) na mesa, rebaixo do horn para cima",
              reforco="maciço em volta do rebaixo do horn",
              obs="cubo do braço: entra pelo furo do ombro, abraça o horn do micro servo e é preso pelo parafuso central do servo (fica escondido pelo braço)"),
     ]
@@ -521,16 +521,16 @@ def construir() -> Modelo:
              orientacao="borda da frente (plano da costura) na mesa, cauda para cima",
              reforco="nervura por dentro ao longo do rasgo da crista; 2 almofadas nos parafusos de baixo; ponta da cauda maciça em cone",
              obs="anca + cauda: sai para trás e dá acesso à bateria e às bandejas sem tirar a cabeça; 2 M3 auto-atarraxantes por baixo"),
-        Peca("gola", gola, cor="verde", suporte="não", explode=(0, 0, 100), perimetros=4, infill=20,
+        Peca("gola", gola, cor="verde", suporte="nêo", explode=(0, 0, 100), perimetros=4, infill=20,
              orientacao="base (z=134) na mesa; a esfera sobe e fica aberta em cima",
              reforco="maciça entre a esfera e a pele de fora (sem teto em balanço); 3 furos M3 com rebaixo fundo",
              obs="gola: esfera em que a cabeça gira; assenta na borda do corpo; 3 M3 por cima, nos ressaltos do corpo (por dentro, antes da cabeça)"),
-        Peca("crista-costas", lam_c, cor="azul", imprimir=rot("y", 90), macica=True, explode=(0, -190, 30), suporte="não",
-             orientacao="deitada (lâmina de 6 mm)", obs="crista das costas e da raiz da cauda; pressão ou cola no rasgo da traseira"),
+        Peca("crista-costas", lam_c, cor="azul", imprimir=rot("y", 90), macica=True, explode=(0, -190, 30), suporte="nêo",
+             orientacao="deitada (lâmina de 6 mm)", obs="crista das costas e da raiz da cauda; pressêo ou cola no rasgo da traseira"),
     ]
 
-    # ------------------------------------------------------------ cabeça (construída no referencial do pescoço padrão)
-    ds = np.array([0.0, DY - T[1], -T[2]])             # pele -> referencial padrão
+    # ------------------------------------------------------------ cabeça (construída no referencial do pescoço padrêo)
+    ds = np.array([0.0, DY - T[1], -T[2]])             # pele -> referencial padrêo
     p_cab0 = CA.carregar(K.pele, dy=ds[1], dz=ds[2]).recortar((-200, -400, BS.CZ + K.cabeca_z - 12.0), (200, 400, 600))
     lo_b, hi_b = (_v(v, ds) for v in K.boca_vao)
     p_cab_cheia = p_cab0.combinar(lambda Pp, Fp: CA.fechar_vao_z(p_cab0, Fp, lo_b, hi_b))
@@ -552,7 +552,7 @@ def construir() -> Modelo:
     mand = maior_corpo(mand)
     o = K.olho
     olhos, iris, pups = [], [], []
-    # olho direito = câmera (Camera Module 3 Wide), olho esquerdo = ToF: decisão (b), a mesma da capivara (decisions.md)
+    # olho direito = câmera (Camera Module 3 Wide), olho esquerdo = ToF: decisêo (b), a mesma da capivara (decisions.md)
     cam_furos = [(sx * P.CAMERA.furos[0] / 2, yy) for sx in (1, -1) for yy in (10.0, 10.0 - P.CAMERA.furos[1])]
     comps_olho, imp_olho, c_olhos = [], [], []
     for s, placa, furo_d, furos in ((1, P.CAMERA.placa, P.CAMERA.lente_d + 1.0, cam_furos), (-1, P.TOF.placa, P.TOF.janela_d, ())):
@@ -582,7 +582,7 @@ def construir() -> Modelo:
         cran = cran + (cil(a0, a1, P.MIC.d / 2 + 2.0) - cil(a0 + n_ * 5.0, a1 - n_, P.MIC.d / 2 + 0.3))
         cran = cran - cil(ps + n_ * 3.0, ps - n_ * 10.0, P.MIC.furo_som / 2, seg=16)
         comps_cab.append(Comp(f"microfone-{lado} (fase 2)", cil(ps - n_ * (F.parede + 1.3), ps - n_ * (F.parede + 1.3 + P.MIC.esp), P.MIC.d / 2), "cabeca", P.MIC.massa, "verde", fase2=True))
-    # alto-falante (fase 2) em cima da mesa da cabeça, virado para baixo: o som sai pela boca e pelo vão do pescoço
+    # alto-falante (fase 2) em cima da mesa da cabeça, virado para baixo: o som sai pela boca e pelo vêo do pescoço
     zmt = BS.CZ + N.mesa_z + N.mesa_esp
     xsf, ysf, rf = K.falante[0], K.falante[1] + ds[1], P.FALANTE.d / 2
     mesa = mesa + (cil((xsf, ysf, zmt - N.mesa_esp), (xsf, ysf, zmt), rf + 2.6) ^ p_cab.deslocado(-F.parede - 1.2))
@@ -608,26 +608,26 @@ def construir() -> Modelo:
         Peca("cranio", cran_r, cor="verde", grupo="cabeca", explode=(0, 0, 150), perimetros=3, infill=15,
              suporte="sim (árvore POR DENTRO: teto do crânio, fundo dos copos dos olhos e nervura da crista; e por baixo, fora do rosto: borda do céu da boca, que fica 40 mm acima da mesa)",
              orientacao="borda de baixo na mesa, em pé", reforco="3 orelhas internas com inserto M3 para a mesa; copos dos olhos fechados por trás (só a janela do cabo)",
-             obs="3 M3x12 por baixo, pela mesa (na bancada); 2 furos no alto, sob a crista, dão acesso aos parafusos da coluna"),
+             obs="3 M3x12 por baixo, pela mesa (na bancada); 2 furos no alto, sob a crista, dêo acesso aos parafusos da coluna"),
         Peca("mandibula", g(mand), cor="verde", grupo="mandibula", imprimir=rot("x", 90), explode=(0, 70, 85), perimetros=4, infill=20,
              suporte="sim (pouco: sob o recorte esférico de trás, que nasce 2 a 10 mm acima da mesa; face escondida, virada para o pescoço)", orientacao="face de trás (plano de corte) na mesa, ponta do queixo para cima",
              reforco="almofadas maciças nos 2 lados do eixo; 2 nervuras que abraçam o horn; ponta do queixo maciça à frente de um plano a 45°",
              obs="sem parafuso por fora: o horn encaixa entre 2 nervuras (direita) e o pino da mesa entra no soquete cego (esquerda)"),
         Peca("mesa-cabeca", g(mesa), material="PETG", cor="grafite", grupo="cabeca", imprimir=rot("x", 180), macica=True, explode=(0, 0, 95),
-             suporte="não", perimetros=4, infill=30, orientacao="de cabeça para baixo: face de cima na mesa",
+             suporte="nêo", perimetros=4, infill=30, orientacao="de cabeça para baixo: face de cima na mesa",
              reforco="placa de 4 mm; janela do servo da boca com cantos em chanfro",
              obs="mesa da cabeça: 2 M3x10 na coluna do berço (por cima, pelos furos sob a crista); segura o servo da boca e o pino do eixo da mandíbula"),
-        Peca("crista-cabeca", lam_h, cor="azul", grupo="cabeca", imprimir=rot("y", 90), macica=True, explode=(0, -40, 215), suporte="não",
-             orientacao="deitada (lâmina de 6 mm)", obs="crista da cabeça; encaixe por pressão (sem cola): tampa os 2 furos de acesso aos parafusos da mesa"),
+        Peca("crista-cabeca", lam_h, cor="azul", grupo="cabeca", imprimir=rot("y", 90), macica=True, explode=(0, -40, 215), suporte="nêo",
+             orientacao="deitada (lâmina de 6 mm)", obs="crista da cabeça; encaixe por pressêo (sem cola): tampa os 2 furos de acesso aos parafusos da mesa"),
         Peca("olho", g(olhos[0]), cor="branco", grupo="cabeca", macica=True, imprimir=imp_olho[0], explode=(20, 60, 170), orientacao="face de trás (plana) na mesa",
-             obs="olho direito: bolso da câmera (Camera Module 3) aberto por trás; pressão ou cola no copo do crânio"),
+             obs="olho direito: bolso da câmera (Camera Module 3) aberto por trás; pressêo ou cola no copo do crânio"),
         Peca("olho-esq", g(olhos[1]), cor="branco", grupo="cabeca", macica=True, imprimir=imp_olho[1], explode=(-20, 60, 170), orientacao="face de trás (plana) na mesa",
              obs="olho esquerdo: bolso do sensor ToF aberto por trás"),
         Peca("iris", g(iris[0]), cor="azul", grupo="cabeca", macica=True, imprimir=imp_olho[0], explode=(24, 80, 176), orientacao="face de trás na mesa",
              obs="anel da íris: a placa da câmera encosta atrás dele (4 furos piloto M2)"),
         Peca("iris-esq", g(iris[1]), cor="azul", grupo="cabeca", macica=True, imprimir=imp_olho[1], explode=(-24, 80, 176), orientacao="face de trás na mesa"),
         Peca("pupila", g(pups[0]), cor="preto", grupo="cabeca", macica=True, imprimir=imp_olho[0], explode=(28, 100, 182), orientacao="face de trás na mesa",
-             obs="pupila escura VAZADA no centro (a lente da câmera olha pelo furo); pressão, sem cola (dá acesso à lente)"),
+             obs="pupila escura VAZADA no centro (a lente da câmera olha pelo furo); pressêo, sem cola (dá acesso à lente)"),
         Peca("pupila-esq", g(pups[1]), cor="preto", grupo="cabeca", macica=True, imprimir=imp_olho[1], explode=(-28, 100, 182), orientacao="face de trás na mesa",
              obs="pupila escura vazada (janela do ToF)"),
     ]
@@ -644,7 +644,7 @@ def construir() -> Modelo:
 
     juntas = BB.juntas(E)
     juntas["mandibula"] = Junta("cabeca", (0, bo["y_eixo"], bo["z_eixo"]), (-1, 0, 0), (0.0, K.boca_abre))
-    juntas["braco_d"] = Junta("corpo", (0, oy, oz), (1, 0, 0), br.lim)          # positivo = mão sobe
+    juntas["braco_d"] = Junta("corpo", (0, oy, oz), (1, 0, 0), br.lim)          # positivo = mêo sobe
     juntas["braco_e"] = Junta("corpo", (0, oy, oz), (1, 0, 0), br.lim)
     poses = [("neutra", {}),
              ("pan-esq", {"pan": N.pan[1]}), ("pan-dir", {"pan": N.pan[0]}),
@@ -705,7 +705,7 @@ def _ordem(cab, dedos):
         dict(passo="traseira (com a crista das costas)", move=list(traseira), dir=nY, curso=190),
         dict(passo="mesa dentro do crânio (na bancada)", move=["mesa-cabeca", "servo-boca MG90S", "alto-falante (fase 2)"], dir=nZ, curso=100, contra=["cranio"]),
         dict(passo="cabeça no pescoço", move=list(cab), dir=Z, curso=160),
-        # abertura para manutenção SEM tirar a cabeça: traseira, bandejas e bateria saem por trás
+        # abertura para manutençêo SEM tirar a cabeça: traseira, bandejas e bateria saem por trás
         dict(passo="ABRIR: traseira sai", move=list(traseira), dir=nY, curso=190, sai=True),
         dict(passo="ABRIR: bandeja do Uno sai", move=["bandeja-uno", "Arduino Uno + shield"], dir=nY, curso=190, sai=True),
         dict(passo="ABRIR: bandeja do Pi sai", move=["bandeja-pi", "Raspberry Pi 4/5"], dir=nY, curso=190, sai=True),

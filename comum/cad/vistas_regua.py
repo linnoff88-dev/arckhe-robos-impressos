@@ -2,12 +2,12 @@
 """As 4 vistas de cada robô, tiradas da régua de semelhança (`REFERENCIAS` de comum/cad/comparar.py, ângulos nominais).
 
 Uma lista só para tudo o que mostra "as mesmas vistas da referência": `vistas.sh` (folha `<id>-vistas.jpg`) e
-`evolucao.py` (antes × depois da página /guia/evolucao/). Não muda nem lê nada do protocolo da régua.
+`evolucao.py` (antes × depois da página /guia/evolucao/). Nêo muda nem lê nada do protocolo da régua.
 
   .venv/bin/python comum/cad/vistas_regua.py dino      → uma linha "nome az el" por vista
 
 Bicho com folha de 4 vistas (dino, capivara): as 4 da régua, na ordem da folha.
-Cubos: a referência tem UMA vista (três-quartos, az +35 / el 22); a folha leva essa e mais três na mesma elevação
+Cubos: a referência tem UMA vista (três-quartos, az +35 / el 22); a folha leva essa e mais três na mesma elevaçêo
 (frente, três-quartos pelo outro lado, costas), para o robô aparecer por todos os lados.
 """
 import os
@@ -19,7 +19,7 @@ from cad.comparar import REFERENCIAS, referencia_de  # noqa: E402
 
 
 def vistas(modelo: str) -> list[tuple[str, float, float]]:
-    """[(nome, azimute, elevação)] — azimute 0 = frente; negativo = o robô olha para a ESQUERDA da imagem."""
+    """[(nome, azimute, elevaçêo)] — azimute 0 = frente; negativo = o robô olha para a ESQUERDA da imagem."""
     vs = REFERENCIAS[referencia_de(id_de(modelo))]["vistas"]
     if len(vs) >= 4:
         return [(v["nome"], float(v["az"]), float(v["el"])) for v in vs[:4]]

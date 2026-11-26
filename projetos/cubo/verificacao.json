@@ -11,11 +11,11 @@
   },
   "3 mesa": {
    "ok": true,
-   "texto": "todas cabem em 256 x 256 x 256 mm; maior dimensão 158.0 mm (base)"
+   "texto": "todas cabem em 256 x 256 x 256 mm; maior dimensêo 158.0 mm (base)"
   },
   "4 parede": {
    "ok": true,
-   "texto": "modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)"
+   "texto": "modelo sem casca orgânica (paredes sêo sólidos exatos ≥ 2,4 mm)"
   },
   "5 interferência": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "9 caminho": {
    "ok": true,
-   "texto": "21 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado"
+   "texto": "21 passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado"
   },
   "10 imprimibilidade": {
    "ok": true,
@@ -43,7 +43,7 @@
   },
   "11 negativo impr.": {
    "ok": true,
-   "texto": "'tampa-base' na orientação declarada: 0 mm² sem apoio (limite 96); girada 180° em X → 21240 mm² = 44.0 % (acusou; tem que acusar)"
+   "texto": "'tampa-base' na orientaçêo declarada: 0 mm² sem apoio (limite 96); girada 180° em X → 21240 mm² = 44.0 % (acusou; tem que acusar)"
   }
  },
  "interferencias": [],
@@ -89,13 +89,13 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
     "perimetros": 4,
     "infill": 20,
-    "reforco": "chanfro de 45° na aresta de baixo; postes da tampa Ø12 fundidos nos cantos; postes do servo com mãos-francesas; ressaltos nervurados do Uno; fendas verticais na grade",
+    "reforco": "chanfro de 45° na aresta de baixo; postes da tampa Ø12 fundidos nos cantos; postes do servo com mêos-francesas; ressaltos nervurados do Uno; fendas verticais na grade",
     "orientacao": "piso na mesa"
    },
    "tampa-base": {
@@ -125,7 +125,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
@@ -161,7 +161,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
@@ -197,13 +197,13 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
     "perimetros": 5,
     "infill": 40,
-    "reforco": "3 tirantes M3 de aço atravessam o tubo inteiro: as camadas trabalham só em compressão; flange cônica a 45°",
+    "reforco": "3 tirantes M3 de aço atravessam o tubo inteiro: as camadas trabalham só em compressêo; flange cônica a 45°",
     "orientacao": "de cabeça para baixo: o topo (lado do garfo) na mesa, a flange cônica abre a 45°"
    },
    "engrenagem-pescoco": {
@@ -233,7 +233,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
@@ -269,7 +269,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
@@ -305,13 +305,13 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
     "perimetros": 5,
     "infill": 40,
-    "reforco": "camadas ao longo dos braços (flexão); bloco maciço com 3 insertos dos tirantes; furos em gota",
+    "reforco": "camadas ao longo dos braços (flexêo); bloco maciço com 3 insertos dos tirantes; furos em gota",
     "orientacao": "deitado, costas na mesa: as camadas correm do bloco para os braços"
    },
    "quadro-cabeca": {
@@ -341,13 +341,13 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PETG",
     "perimetros": 4,
     "infill": 30,
-    "reforco": "laterais inteiras até o fundo com colunas Ø10 nos 4 insertos e mãos-francesas a 45° na travessa; servo de tilt em rasgo em U (sem ponte), 4 parafusos",
+    "reforco": "laterais inteiras até o fundo com colunas Ø10 nos 4 insertos e mêos-francesas a 45° na travessa; servo de tilt em rasgo em U (sem ponte), 4 parafusos",
     "orientacao": "frente da travessa na mesa, laterais para cima"
    },
    "cabeca-corpo": {
@@ -377,13 +377,13 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PLA",
     "perimetros": 3,
     "infill": 15,
-    "reforco": "arestas compridas com raio de 20 mm (verticais na impressão) e chanfro de 45° na aresta de trás; rasgo do pescoço em gota; sem ponte nem teto",
+    "reforco": "arestas compridas com raio de 20 mm (verticais na impressêo) e chanfro de 45° na aresta de trás; rasgo do pescoço em gota; sem ponte nem teto",
     "orientacao": "costas na mesa, boca (frente) para cima, como um copo"
    },
    "cabeca-face": {
@@ -413,7 +413,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PLA",
@@ -449,7 +449,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PLA",
@@ -485,7 +485,7 @@
     "regioes": [],
     "precisa_suporte": false,
     "motivos": [],
-    "suporte": "não",
+    "suporte": "nêo",
     "veredito": "ok sem suporte",
     "onde": "",
     "material": "PLA",

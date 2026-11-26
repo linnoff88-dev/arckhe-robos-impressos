@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Banners do guia (live e grade, PT/EN/ES), hero e capa, feitos dos MODELOS REAIS: a cena é renderizada no Blender
 (comum/cad/render_cena.py: os 4 robôs do repo sobre mesa de madeira, luz quente, fundo desfocado) e o texto entra
-por composição (PIL), nunca por IA.
+por composiçêo (PIL), nunca por IA.
 
   .venv/bin/python comum/cad/banners.py fundo     # a "sala" desfocada que vai atrás da mesa (.preview/banner/fundo.png)
   .venv/bin/python comum/cad/banners.py cenas     # 3 renders pela fila de render (live, grade, hero) em .preview/banner/
   .venv/bin/python comum/cad/banners.py montar    # guia/assets/banner[-grade][-en|-es].jpg, guia/assets/hero.png, capa/capa.png
   .venv/bin/python comum/cad/banners.py tudo
-  opções: --rascunho (cenas em 1/2 da resolução e poucas amostras, para conferir o enquadramento)
+  opções: --rascunho (cenas em 1/2 da resoluçêo e poucas amostras, para conferir o enquadramento)
 
 Textos: comum/cad/banners.textos.json (PT original; EN/ES pelo inema-traduz). Fontes: Sora (variável) e Montserrat
 Black, procuradas em ~/.claude/skills/projetos-landing-guia/assets/fontes e ~/.local/share/fonts (se faltarem, cai
-na DejaVu e avisa). Padrão INEMA (~/projetos/inema-design/DESIGN.md, linha Banner): fundo escuro com luz âmbar, letras
+na DejaVu e avisa). Padrêo INEMA (~/projetos/inema-design/DESIGN.md, linha Banner): fundo escuro com luz âmbar, letras
 brancas + UMA palavra grande em dourado, 1400 px, um banner por idioma.
 """
 import json
@@ -33,7 +33,7 @@ W, H = 1400, 788
 OURO = (250, 204, 21)                # #FACC15
 BRANCO = (255, 255, 255)
 
-# cena de cada saída: resolução do render (2x a final: sem denoiser, a redução limpa o ruído), largura da cena (m)
+# cena de cada saída: resoluçêo do render (2x a final: sem denoiser, a reduçêo limpa o ruído), largura da cena (m)
 # na distância dos robôs e deslocamento do grupo no quadro
 CENAS = {
     "live": dict(res=(2800, 1576), amostras=256, largura=1.62, dx=0.222, dy=-0.03, el=9, fstop=3.2),
@@ -70,7 +70,7 @@ def fonte(tam, peso="Bold"):
         return ft
     if "f" not in _avisou:
         _avisou.add("f")
-        print("AVISO: fontes Sora/Montserrat não encontradas; usando DejaVu")
+        print("AVISO: fontes Sora/Montserrat nêo encontradas; usando DejaVu")
     return ImageFont.truetype(_arquivo("DejaVuSans-Bold.ttf") or "DejaVuSans-Bold.ttf", tam)
 
 
@@ -125,7 +125,7 @@ def dourado(im, xy, txt, ft, brilho=18, forca=0.9):
 
 
 def sombra_texto(im, desenha, raio=6, forca=0.75):
-    """Desenha o texto (função que recebe um ImageDraw) com uma sombra escura suave por baixo, para ler sobre a cena."""
+    """Desenha o texto (funçêo que recebe um ImageDraw) com uma sombra escura suave por baixo, para ler sobre a cena."""
     cam = Image.new("L", im.size, 0)
     desenha(ImageDraw.Draw(cam), 255)
     sb = cam.filter(ImageFilter.GaussianBlur(raio)).point(lambda v: min(255, int(v * forca * 1.6)))
@@ -300,7 +300,7 @@ def live(lg, rascunho=False):
 
 # ----------------------------------------------------------------------------------------------- ícones (grade)
 def icone(n, tam=64, cor=OURO):
-    """Ícones de traço dourado, desenhados à mão (4x e reduzidos): 0 escolher, 1 imprimir, 2 servo, 3 casca,
+    """Ícones de traço dourado, desenhados à mêo (4x e reduzidos): 0 escolher, 1 imprimir, 2 servo, 3 casca,
     4 cabeça que vira, 5 pronto."""
     s = 4
     t = tam * s
@@ -336,7 +336,7 @@ def icone(n, tam=64, cor=OURO):
         L([(0.30, 0.68), (0.70, 0.68)])
         L([(0.26, 0.78), (0.74, 0.78)])
         L([(0.04, 0.90), (0.96, 0.90)])
-    elif n == 2:                                 # servo: corpo com as duas orelhas de fixação, eixo e braço
+    elif n == 2:                                 # servo: corpo com as duas orelhas de fixaçêo, eixo e braço
         R(0.22, 0.34, 0.78, 0.90, 0.05)
         L([(0.06, 0.48), (0.22, 0.48)])
         L([(0.78, 0.48), (0.94, 0.48)])
@@ -364,7 +364,7 @@ def icone(n, tam=64, cor=OURO):
 
 
 def quebra2(txt, ft, larg):
-    """Quebra em até 2 linhas equilibradas, se não couber em uma."""
+    """Quebra em até 2 linhas equilibradas, se nêo couber em uma."""
     if ft.getlength(txt) <= larg:
         return [txt]
     ps = txt.split(" ")
@@ -452,7 +452,7 @@ def hero(rascunho=False):
 
 
 def capa(rascunho=False):
-    """Capa 1280 x 720 no desenho da anterior: marca + selo + título à esquerda, cartão com a cena real à direita."""
+    """Capa 1280 x 720 no desenho da anterior: marca + selo + título à esquerda, cartêo com a cena real à direita."""
     T = TEXTOS["capa"]
     cw, ch = 1280, 720
     im = Image.new("RGB", (cw, ch), (12, 12, 16))                     # #0c0c10
@@ -460,7 +460,7 @@ def capa(rascunho=False):
     ImageDraw.Draw(brilho).ellipse([760, -200, 1500, 420], fill=(64, 44, 16))
     ImageDraw.Draw(brilho).ellipse([-300, 480, 420, 1000], fill=(16, 26, 36))
     im = ImageChops.add(im, brilho.filter(ImageFilter.GaussianBlur(170)))
-    # cartão com a cena (recorte 4:3 do hero, centrado nos robôs)
+    # cartêo com a cena (recorte 4:3 do hero, centrado nos robôs)
     h_ = hero(rascunho)
     rw, rh = 1500, 1125
     rec = h_.crop(((1800 - rw) // 2, 1200 - rh - 30, (1800 - rw) // 2 + rw, 1200 - 30)).resize((600, 450), Image.LANCZOS)

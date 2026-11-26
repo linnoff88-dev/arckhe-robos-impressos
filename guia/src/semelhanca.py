@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Números de semelhança (IoU de silhueta) de um robô, lidos de comparacao/semelhanca.json.
 
-Uma conta só para as páginas dos robôs, a entrada do guia e a página de evolução, igual à de
+Uma conta só para as páginas dos robôs, a entrada do guia e a página de evoluçêo, igual à de
 comum/cad/tabelas.py › linhas_semelhanca: teto = a melhor malha crua (maior média); alvo = metade do caminho entre o
-antes e o teto, ou antes + 0,10 quando não há malha; tudo calculado com os valores SEM arredondar (por isso o alvo do
-dinossauro é 0,855 e não 0,856, que é o que dá a mesma conta feita com os números já arredondados da tabela).
+antes e o teto, ou antes + 0,10 quando nêo há malha; tudo calculado com os valores SEM arredondar (por isso o alvo do
+dinossauro é 0,855 e nêo 0,856, que é o que dá a mesma conta feita com os números já arredondados da tabela).
 
 Uso (conferência): .venv/bin/python guia/src/semelhanca.py [id]
 """
@@ -17,7 +17,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 def medida(id):
     """dict(antes, depois, teto, alvo, atingiu, novo, malha, vistas=[dict(vista, antes, depois, teto, alvo)]).
-    Campos sem medida vêm None. `novo` = robô sem "antes" (não tem meta)."""
+    Campos sem medida vêm None. `novo` = robô sem "antes" (nêo tem meta)."""
     r = json.loads((RAIZ / "comparacao" / "semelhanca.json").read_text())["resultados"].get(id, {})
     malhas = {k: v for k, v in r.items() if k.startswith("malha")}
     nome_teto = max(malhas, key=lambda k: malhas[k]["media"]) if malhas else None

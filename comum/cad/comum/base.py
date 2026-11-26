@@ -1,7 +1,7 @@
 """Esqueleto comum dos bichos que rodam: chassi (piso + rack + deck), bandejas das placas,
 garfo e berço do pescoço (pan + tilt) e as peças pequenas iguais em todos os modelos.
 
-Tudo na posição de montagem. Medidas em comum/cad/parametros.py (BASE, PESCOCO, FOLGA, componentes).
+Tudo na posiçêo de montagem. Medidas em comum/cad/parametros.py (BASE, PESCOCO, FOLGA, componentes).
 """
 from __future__ import annotations
 
@@ -23,19 +23,19 @@ def sim(m):
 
 
 def furo(p, d, comp, diam):
-    """Furo cilíndrico a partir de p na direção d."""
+    """Furo cilíndrico a partir de p na direçêo d."""
     p = np.asarray(p, float)
     d = np.asarray(d, float)
     return cil(p, p + d / np.linalg.norm(d) * comp, diam / 2, seg=24)
 
 
 def inserto(p, d):
-    """Furo para inserto M3 a quente, entrando em p na direção d."""
+    """Furo para inserto M3 a quente, entrando em p na direçêo d."""
     return furo(np.asarray(p, float) - np.asarray(d, float) * 0.01, d, F.inserto_prof, F.inserto_d)
 
 
 def rasgo(p0, p1, d, eixo, comp):
-    """Rasgo oblongo de p0 a p1 (centros), diâmetro d, atravessando `comp` na direção `eixo`."""
+    """Rasgo oblongo de p0 a p1 (centros), diâmetro d, atravessando `comp` na direçêo `eixo`."""
     a = furo(p0, eixo, comp, d)
     b = furo(p1, eixo, comp, d)
     return casco(a, b)
@@ -49,7 +49,7 @@ def universal_z(x, y, z0, z1, ao_longo="x"):
         furo((x + d[0], y + d[1], z0 - 0.5), (0, 0, 1), z1 - z0 + 1, F.m3_passante)
 
 
-# posição dos servos (matrizes local -> montagem)
+# posiçêo dos servos (matrizes local -> montagem)
 def M_pan():
     # eixo local z -> +Z; corpo (x local) para a frente (+Y)
     return C.M([(0, 1, 0), (-1, 0, 0), (0, 0, 1)], (0, B.pescoco_y, B.deck_z))
@@ -62,7 +62,7 @@ def M_braco(lado):
 
 
 def M_tilt():
-    # servo padrão em pé: eixo local z -> +X; corpo (x local) para cima (+Z); face de apoio da aba em X_ABA_TILT
+    # servo padrêo em pé: eixo local z -> +X; corpo (x local) para cima (+Z); face de apoio da aba em X_ABA_TILT
     return C.M([(0, 0, 1), (0, -1, 0), (1, 0, 0)], (X_ABA_TILT, CY, CZ))
 
 
@@ -194,7 +194,7 @@ def chassi() -> Peca:
             cortes.append(inserto((sx * px, pyt, pz), (0, -1, 0)))
     corpo = corpo - uniao(*cortes)
     return Peca("chassi", corpo, material="PETG", cor="grafite", grupo="corpo", comum=True, macica=True,
-                suporte="não", explode=(0, 0, 0),
+                suporte="nêo", explode=(0, 0, 0),
                 obs="piso + rack das bandejas + deck do servo de pan; imprime em pé, piso na mesa")
 
 
@@ -227,14 +227,14 @@ def _bandeja_base(nivel=0):
 
 
 def _vazados(m, zt, furos_xy):
-    # rasgos de ventilação/alívio, longe dos pilares
+    # rasgos de ventilaçêo/alívio, longe dos pilares
     for (x, y, lx, ly) in furos_xy:
         m = m - caixa(x - lx / 2, x + lx / 2, y - ly / 2, y + ly / 2, zt - 4, zt + 1)
     return m
 
 
 def pos_uno(nivel=0):
-    """Posição dos furos do Uno na bandeja: (x, y) em montagem. USB para trás."""
+    """Posiçêo dos furos do Uno na bandeja: (x, y) em montagem. USB para trás."""
     return [(yd - P.UNO.placa[1] / 2, B.bandeja_y0 + 16.5 + x) for (x, yd) in P.UNO.furos]
 
 
@@ -299,7 +299,7 @@ def garfo() -> Peca:
     return Peca("garfo-pescoco", m, material="PETG", cor="grafite", grupo="pan", comum=True, macica=True,
                 suporte="sim (1,8 mm sob a base, em volta do anel de centragem do horn; suporte normal, fora de vista)",
                 perimetros=5, infill=40, orientacao="base na mesa, montantes para cima",
-                reforco="camadas ao longo dos montantes NÃO: a carga do tilt flete os montantes no plano das camadas, por isso 5 perímetros e 40 % de miolo",
+                reforco="camadas ao longo dos montantes NêO: a carga do tilt flete os montantes no plano das camadas, por isso 5 perímetros e 40 % de miolo",
                 explode=(0, 0, 30), obs="gira com o servo de pan (horn redondo) e segura o eixo do tilt")
 
 
@@ -431,7 +431,7 @@ def ordem_bicho(traseira, pernas, cabeca, extras_frente=(), extras_costas=(), br
     ]
     if bracos:
         o += [dict(passo="braço direito", move=["braco-dir"], dir=X, curso=60), dict(passo="braço esquerdo", move=["braco-esq"], dir=nX, curso=60)]
-    # abertura para manutenção (teste de saída): cabeça, traseira, costas e bandejas.
+    # abertura para manutençêo (teste de saída): cabeça, traseira, costas e bandejas.
     # A cabeça sai antes porque a metade de trás da esfera do pescoço fica dentro dela.
     o += [
         dict(passo="ABRIR: cabeça sai para cima", move=list(cabeca), dir=Z, curso=140, sai=True),

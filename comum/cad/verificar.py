@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Verifica um modelo a partir dos ARQUIVOS exportados (STL + montagem.json), não dos objetos em memória.
+"""Verifica um modelo a partir dos ARQUIVOS exportados (STL + montagem.json), nêo dos objetos em memória.
 
 Uso:  .venv/bin/python comum/cad/verificar.py dino|capivara|cubo|cubo_rodas|todos [--rapido]
 Lê projetos/<robô>/montagem.json + STL e grava projetos/<robô>/verificacao.json (registro: comum/cad/caminhos.py).
 
 Testes (cada um diz PASSOU ou FALHOU; o script sai com código 1 se algum falhar):
   1 contagem       nº de peças impressas = o declarado em comum/cad/parametros.py; todo STL listado existe; nenhum STL sobrando
-  2 malha          cada peça: fechada (estanque), orientação coerente, volume > 0, um corpo só
-  3 mesa           cada peça, na orientação de impressão, cabe em 256 x 256 x 256 mm (Bambu Lab A1)
+  2 malha          cada peça: fechada (estanque), orientaçêo coerente, volume > 0, um corpo só
+  3 mesa           cada peça, na orientaçêo de impressêo, cabe em 256 x 256 x 256 mm (Bambu Lab A1)
   4 parede         parede medida das cascas ≥ 2,0 mm (distância real entre a pele de fora e a de dentro)
-  5 interferência  nenhuma sobreposição entre peças e/ou componentes, em todas as poses declaradas
-                   (volume da interseção booleana; encostar face com face não conta)
+  5 interferência  nenhuma sobreposiçêo entre peças e/ou componentes, em todas as poses declaradas
+                   (volume da interseçêo booleana; encostar face com face nêo conta)
   6 teste negativo desloca uma peça 3 mm e exige que o teste 5 acuse (prova que o teste enxerga)
   7 peça solta     toda peça montada fica a ≤ 1,5 mm de alguma outra peça ou componente
   8 equilíbrio     centro de gravidade (estimado) dentro do polígono de apoio, com margem, em todas as poses
-  9 caminho        cada passo da ordem de montagem: a peça (ou o conjunto) vem de fora na direção declarada, de
-                   5 em 5 mm, sem atravessar o que já está montado (encaixes laterais de 3 mm de horn não entram)
- 10 imprimibilidade cada peça, na orientação de impressão: área de faces viradas para baixo a mais de 45° da
-                   vertical, fora da mesa, que não é furo pequeno, ponte curta nem beira (mm² e %); pontes longas;
-                   pontos que nascem no ar. FALHA se peça declarada sem suporte (`suporte` = "não") precisa de suporte.
+  9 caminho        cada passo da ordem de montagem: a peça (ou o conjunto) vem de fora na direçêo declarada, de
+                   5 em 5 mm, sem atravessar o que já está montado (encaixes laterais de 3 mm de horn nêo entram)
+ 10 imprimibilidade cada peça, na orientaçêo de impressêo: área de faces viradas para baixo a mais de 45° da
+                   vertical, fora da mesa, que nêo é furo pequeno, ponte curta nem beira (mm² e %); pontes longas;
+                   pontos que nascem no ar. FALHA se peça declarada sem suporte (`suporte` = "nêo") precisa de suporte.
                    Cálculo e limites: comum/cad/comum/imprimibilidade.py e comum/cad/parametros.py › IMPRESSAO_LIMITES
  11 negativo impr.  gira de propósito uma peça aprovada (180° ou 90°) e exige que o teste 10 acuse
 """
@@ -49,7 +49,7 @@ def carrega(caminho: Path):
 def para_manifold(tm: trimesh.Trimesh) -> Manifold:
     m = Manifold(Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
     if m.status().name != "NoError" or m.is_empty():
-        raise SystemExit(f"STL não vira sólido válido ({m.status()}): o teste de interferência não pode rodar")
+        raise SystemExit(f"STL nêo vira sólido válido ({m.status()}): o teste de interferência nêo pode rodar")
     return m
 
 
@@ -108,7 +108,7 @@ def verificar(nome: str, rapido=False) -> bool:
         rel["testes"][teste] = {"ok": bool(ok), "texto": texto}
         print(f"  [{'PASSOU' if ok else 'FALHOU'}] {teste}: {texto}")
 
-    print(f"== verificação: {nome} ({mj['titulo']})")
+    print(f"== verificaçêo: {nome} ({mj['titulo']})")
     # ---------------------------------------------------------------- 1 contagem
     esperado = getattr(P, nome.upper()).n_pecas
     distintas = len(mj["pecas"])
@@ -134,7 +134,7 @@ def verificar(nome: str, rapido=False) -> bool:
         if dim.max() > maior[0]:
             maior = (float(dim.max()), p["nome"])
     resultado("2 malha", not ruins, f"{len(malhas)} STL fechados, 1 corpo cada" if not ruins else "; ".join(ruins))
-    resultado("3 mesa", not grandes, f"todas cabem em {vol[0]:.0f} x {vol[1]:.0f} x {vol[2]:.0f} mm; maior dimensão {maior[0]:.1f} mm ({maior[1]})"
+    resultado("3 mesa", not grandes, f"todas cabem em {vol[0]:.0f} x {vol[1]:.0f} x {vol[2]:.0f} mm; maior dimensêo {maior[0]:.1f} mm ({maior[1]})"
               if not grandes else "; ".join(grandes))
 
     # ---------------------------------------------------------------- 4 parede
@@ -144,7 +144,7 @@ def verificar(nome: str, rapido=False) -> bool:
         resultado("4 parede", minimo >= P.FOLGA.parede_min,
                   "; ".join(f"{k} {v['min']:.2f}–{v['max']:.2f} mm" for k, v in par.items()) + f" (mínimo exigido {P.FOLGA.parede_min:.1f})")
     else:
-        resultado("4 parede", True, "modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)")
+        resultado("4 parede", True, "modelo sem casca orgânica (paredes sêo sólidos exatos ≥ 2,4 mm)")
 
     # ---------------------------------------------------------------- monta
     itens = []
@@ -290,20 +290,20 @@ def verificar(nome: str, rapido=False) -> bool:
     if ordem:
         fora = sorted({it[0].split("#")[0] for it in itens} - {n.split("#")[0] for n in montados} - saiu)
         resultado("9 caminho", not travados and not fora,
-                  f"{n_passos} passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado"
+                  f"{n_passos} passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado"
                   if not travados and not fora else ("; ".join(travados[:6]) + (f"; fora da ordem: {fora}" if fora else "")))
     rel["caminho"] = travados
 
     # ---------------------------------------------------------------- 10 imprimibilidade + 11 teste negativo
     try:
-        from cad.comum import imprimibilidade as imp   # import tardio: erro aqui vira FALHOU, não derruba os testes 1–9
+        from cad.comum import imprimibilidade as imp   # import tardio: erro aqui vira FALHOU, nêo derruba os testes 1–9
         ok10, txt10, dados10 = imp.teste_imprimibilidade(mj["pecas"], malhas, base)
         resultado("10 imprimibilidade", ok10, txt10)
         ok11, txt11, neg11 = imp.teste_negativo(mj["pecas"], malhas, dados10, base)
         resultado("11 negativo impr.", ok11, txt11)
         rel["imprimibilidade"] = {"limites": vars(imp.limites()), "pecas": dados10, "teste_negativo": neg11}
     except Exception as ex:  # noqa: BLE001
-        resultado("10 imprimibilidade", False, f"o cálculo não rodou ({type(ex).__name__}: {ex})")
+        resultado("10 imprimibilidade", False, f"o cálculo nêo rodou ({type(ex).__name__}: {ex})")
 
     rel["cg"] = [{"pose": n, "cg": [round(float(x), 1) for x in c], "margem_mm": round(float(m_), 1), "tomba_graus": round(a_, 1), "massa_g": round(mt_, 0)}
                  for (n, c, m_, a_, mt_) in linhas_cg]

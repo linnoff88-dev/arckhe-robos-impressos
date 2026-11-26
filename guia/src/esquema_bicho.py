@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Esquema de ligação (SVG) dos bichos que rodam: dino e capivara. Um desenho só; o que muda entre eles vem de
+"""Esquema de ligaçêo (SVG) dos bichos que rodam: dino e capivara. Um desenho só; o que muda entre eles vem de
 <robô>.dados.json › "servos" (lista [chave sv_ do nome, pino do shield]) e dos textos sv_* do <robô>.pt.json.
-As posições são fixas aqui. Os fios seguem a lista `ligacoes` do dados.json: mudou um, mude o outro.
+As posições sêo fixas aqui. Os fios seguem a lista `ligacoes` do dados.json: mudou um, mude o outro.
 Chamado por pagina_robo.py (comandos `esquema` e `pagina`)."""
 from esquema_base import (AVISO, B_AZUL, B_CEL, B_CTRL, B_MOTOR, B_PECA, CINZA, COR, F_AZUL, F_CEL, F_CTRL, F_MOTOR,
                           F_NEUTRO, F_PECA, Desenho)
@@ -60,7 +60,7 @@ def svg(X, R):
                     (370, 280, "v"), (110, 439, "v"), (640, 540, "v"), (716, 540, "p"), (400, 822, "p")):
         D.no(x, y, c)
 
-    # ---- bateria, proteção e carga
+    # ---- bateria, proteçêo e carga
     D.caixa(24, 92, 190, 96)
     D.txt(34, 110, t("sv_suporte"), 12, peso=700)
     for y, k in ((120, "sv_cel1"), (152, "sv_cel2")):

@@ -20,7 +20,7 @@ J="$PASTA/montagem.json"
 r "$J" "$OUT/$M-montado.png"   --az 32 --el 13 --res 1400x1400 --amostras 96 --sem-fase2
 r "$J" "$OUT/$M-explodido.png" --az 38 --el 16 --res 1600x1400 --amostras 96 --explodir 1.0
 r "$J" "$OUT/$M-esqueleto.png" --az 32 --el 13 --res 1400x1400 --amostras 96 --so-material PETG --sem-fase2
-# mesas: o render_blender enquadra pelas PLACAS (não pelas peças: com fileira incompleta a placa da ponta saía cortada)
+# mesas: o render_blender enquadra pelas PLACAS (nêo pelas peças: com fileira incompleta a placa da ponta saía cortada)
 # e numera cada uma; --az 180 = ordem de leitura (mesa 01 em cima, à esquerda)
 r "$PASTA/mesas.json" "$OUT/$M-mesas.png" --az 180 --el 62 --res 1800x1200 --amostras 64 --mesa --sem-componentes --orto
 "$CAD/vistas.sh" "$M" "$OUT/$M-vistas.png" 800x800 64 --sem-fase2 >/dev/null

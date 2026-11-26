@@ -24,7 +24,7 @@ from skimage import measure
 from cad.caminhos import DIR_PELES, DIR_PREVIA
 from cad.comum.geo import PeleGrade, caixa, mat_giro, para_numpy, prisma, uniao
 
-DIR_CACHE = DIR_PREVIA / "cache"      # só acelera builds repetidos; apagar não muda o resultado
+DIR_CACHE = DIR_PREVIA / "cache"      # só acelera builds repetidos; apagar nêo muda o resultado
 
 
 def carregar(nome: str, dy=0.0, dz=0.0, reduzir=0.75) -> PeleGrade:
@@ -65,7 +65,7 @@ def reamostrar(pele: PeleGrade, campo, M, fatia=None):
 
 def zona_varrida(pele: PeleGrade, campo, centro, pans, tilts, caixa_lo, caixa_hi, chave=None):
     """Mínimo do campo da cabeça sobre todas as poses pan (em Z) x tilt (em X) em torno de `centro`: < 0 onde a
-    cabeça passa em alguma pose. Fora da caixa devolve +99 (não foi calculado)."""
+    cabeça passa em alguma pose. Fora da caixa devolve +99 (nêo foi calculado)."""
     def calc():
         sl = tuple(slice(max(int(np.searchsorted(pele.eixos[i], caixa_lo[i])) - 1, 0),
                          min(int(np.searchsorted(pele.eixos[i], caixa_hi[i])) + 1, len(pele.eixos[i]))) for i in range(3))
@@ -104,7 +104,7 @@ def sobra(pele: PeleGrade, solido: Manifold, margem=0.0):
 
 # ---------------------------------------------------------------- seções
 def contorno_secao(pele: PeleGrade, z, nivel=0.0, simplificar=0.3):
-    """Seção horizontal da pele em z, no nível `nivel` do campo (negativo = recuada para dentro): polígono shapely."""
+    """Seçêo horizontal da pele em z, no nível `nivel` do campo (negativo = recuada para dentro): polígono shapely."""
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
 
@@ -136,7 +136,7 @@ def fatia_z(m: Manifold, z0, z1) -> Manifold:
 
 
 def meio_espaco(p0, n, lado=600.0) -> Manifold:
-    """Meio-espaço {q: n·(q - p0) >= 0} como caixa grande (para interseção)."""
+    """Meio-espaço {q: n·(q - p0) >= 0} como caixa grande (para interseçêo)."""
     from cad.comum.geo import _mat_z_para
 
     cx = Manifold.cube([lado, lado, lado], True).translate([0, 0, lado / 2])
@@ -146,7 +146,7 @@ def meio_espaco(p0, n, lado=600.0) -> Manifold:
 def relevo(ext: Manifold, regiao: Manifold, p0, n, folga=0.25):
     """Peça colorida em RELEVO recortada da própria pele: tudo o que a pele tem dentro de `regiao` além do plano
     (p0, n). A base é plana (imprime com ela na mesa, sem suporte). Devolve (peça, corte): `corte` é o que se tira do
-    campo/da casca do corpo (a região além do plano, com folga) para o corpo ficar com um assento plano."""
+    campo/da casca do corpo (a regiêo além do plano, com folga) para o corpo ficar com um assento plano."""
     n = np.asarray(n, float)
     n = n / np.linalg.norm(n)
     p0 = np.asarray(p0, float)
@@ -163,7 +163,7 @@ def campo_meio_espaco(P, p0, n):
 
 
 def mat_imprimir_base(n):
-    """Rotação montagem -> mesa que põe o plano de normal n (a base da peça fica do lado -n) virado para baixo."""
+    """Rotaçêo montagem -> mesa que põe o plano de normal n (a base da peça fica do lado -n) virado para baixo."""
     from cad.comum.geo import _mat_z_para
 
     R = _mat_z_para(n, (0, 0, 0))[:, :3]      # leva +Z para n
@@ -224,7 +224,7 @@ class Regiao:
 
     @classmethod
     def organica_x(cls, lobos, x0, x1, k=3.0):
-        """Mancha de contorno ORGÂNICO, vista de lado: união suave (largura k) de círculos `lobos` = [((y, z), raio), ...]
+        """Mancha de contorno ORGÂNICO, vista de lado: uniêo suave (largura k) de círculos `lobos` = [((y, z), raio), ...]
         no plano (y, z), de x0 a x1. O sólido é só o envelope (o `Relevo` usa a caixa dele); quem recorta é o campo."""
         from cad.comum.geo import cil, smin, uniao
 
@@ -258,7 +258,7 @@ class Regiao:
 
 
 class Relevo:
-    """Uma peça colorida em relevo: região + plano (p0, n). `tirar(P, d)` devolve o campo sem a parte da região além
+    """Uma peça colorida em relevo: regiêo + plano (p0, n). `tirar(P, d)` devolve o campo sem a parte da regiêo além
     do plano (o corpo fica com um assento plano e a casca nasce com parede atrás dele); `peca(ext)` recorta a peça
     da pele ORIGINAL (base plana, imprime sem suporte com `imprimir`)."""
 
@@ -269,17 +269,17 @@ class Relevo:
 
     def tirar(self, P, d):
         alem = campo_meio_espaco(P, self.p0 - self.n * self.folga, self.n)          # > 0 além do plano (com folga)
-        corte = -np.maximum(self.regiao.campo(P), -alem)                   # > 0 dentro de (região ∩ além do plano)
-        if self.suave > 0:                                                 # quinas arredondadas (raio ~suave): região de contorno curvo,
-            from cad.comum.geo import smin                                 # que não segue a grade, sai sem serrilha na borda
+        corte = -np.maximum(self.regiao.campo(P), -alem)                   # > 0 dentro de (regiêo ∩ além do plano)
+        if self.suave > 0:                                                 # quinas arredondadas (raio ~suave): regiêo de contorno curvo,
+            from cad.comum.geo import smin                                 # que nêo segue a grade, sai sem serrilha na borda
 
             return -smin(-d, -corte, self.suave)
-        return np.maximum(d, corte)                                        # tira (região ∩ além do plano)
+        return np.maximum(d, corte)                                        # tira (regiêo ∩ além do plano)
 
     def peca(self, pele: PeleGrade, chanfro=1.6, folga_lado=0.3) -> Manifold:
-        """A peça, recortada da pele ORIGINAL (sem os assentos). A borda da base sai com chanfro de 45° (a região
-        começa `chanfro` mm menor na base e abre até o tamanho cheio): a base não encosta no canto arredondado do
-        rebaixo e não fica com rebarba em balanço."""
+        """A peça, recortada da pele ORIGINAL (sem os assentos). A borda da base sai com chanfro de 45° (a regiêo
+        começa `chanfro` mm menor na base e abre até o tamanho cheio): a base nêo encosta no canto arredondado do
+        rebaixo e nêo fica com rebarba em balanço."""
         from cad.comum.geo import maior_corpo
 
         b = self.regiao.solido.bounding_box()
@@ -304,7 +304,7 @@ def autoportante(pele: PeleGrade, campo, lo, hi, cos45=0.7071):
     sólido encolhidas e descidas: uma face a 45° fica como está, uma mais deitada ganha material embaixo até virar
     45°. Só ACRESCENTA material (para fora da pele, sob a face em balanço) e vale para peça impressa com Z para cima.
     LIMITE (medido na capivara): só funciona em face que já sobe inclinada (barriga por baixo, fundo de trás). Sob
-    face QUASE HORIZONTAL ele pendura uma massa rasa em vez de um cone a 45° (a distância 3D do campo engana): NÃO
+    face QUASE HORIZONTAL ele pendura uma massa rasa em vez de um cone a 45° (a distância 3D do campo engana): NêO
     use na cabeça, em tetos nem perto da junta do pescoço (na capivara ele fez a mandíbula aberta "comer" a gola)."""
     sl = [slice(max(int(np.searchsorted(pele.eixos[i], lo[i])), 0), min(int(np.searchsorted(pele.eixos[i], hi[i])) + 1, len(pele.eixos[i]))) for i in range(3)]
     out = campo.copy()
@@ -336,7 +336,7 @@ def _fatia(pele: PeleGrade, lo, hi):
 
 
 def fechar_vao_z(pele: PeleGrade, campo, lo, hi, valor=-1.0):
-    """Fecha, dentro da caixa (lo, hi), o vão VERTICAL entre dois sólidos (boca aberta da malha: enche entre a
+    """Fecha, dentro da caixa (lo, hi), o vêo VERTICAL entre dois sólidos (boca aberta da malha: enche entre a
     mandíbula e o céu da boca só nas colunas em que existe mandíbula embaixo e focinho em cima). Só acrescenta."""
     sl = _fatia(pele, lo, hi)
     out = campo.copy()
@@ -401,7 +401,7 @@ def cil_x_redondo(P, c_yz, r, x0, x1, arred):
 
 
 def sombra_frente(solido: Manifold, ys, folga=0.6) -> Manifold:
-    """Tudo o que fica À FRENTE (+Y) de um sólido, em fatias: entre ys[i] e ys[i+1] (ys crescente) vale a projeção em
+    """Tudo o que fica À FRENTE (+Y) de um sólido, em fatias: entre ys[i] e ys[i+1] (ys crescente) vale a projeçêo em
     (x, z) do que o sólido tem ATRÁS de ys[i+1]. É o que uma casca que sai para TRÁS (-Y) tem de deixar livre para
     passar por cima do sólido. Mesma ideia de base_baixa.sombra_abaixo, girada 90° em X."""
     from manifold3d import JoinType

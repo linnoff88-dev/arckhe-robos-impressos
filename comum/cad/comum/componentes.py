@@ -1,7 +1,7 @@
 """Envelopes dos componentes comprados (caixas e cilindros com as medidas de comum/cad/parametros.py).
 
 Servem para duas coisas: (1) o verificador testa interferência entre peças impressas e componentes,
-(2) os renders mostram onde cada componente vai. Cada função devolve o sólido num sistema LOCAL
+(2) os renders mostram onde cada componente vai. Cada funçêo devolve o sólido num sistema LOCAL
 documentado; quem monta aplica a matriz 4x4.
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ def motor_tt(t=P.TT, encoder=0.0):
     cx = caixa(0, E, -W / 2, W / 2, zf, zf + Lc)
     orelha = caixa(E / 2 - 2.5, E / 2 + 2.5, -5, 5, zf - t.orelha_alem, zf)
     ztopo = zf - t.orelha_alem + t.comp_total
-    lata = cil((E / 2, 0, zf + Lc), (E / 2, 0, ztopo + encoder), t.lata_d / 2) ^ caixa(0, E, -W, W, zf, ztopo + encoder + 1)   # lata achatada: não passa da espessura da caixa
+    lata = cil((E / 2, 0, zf + Lc), (E / 2, 0, ztopo + encoder), t.lata_d / 2) ^ caixa(0, E, -W, W, zf, ztopo + encoder + 1)   # lata achatada: nêo passa da espessura da caixa
     eixo = cil((-t.eixo_saliente, 0, 0), (E + t.eixo_saliente, 0, 0), t.eixo_d / 2)
     return uniao(cx, orelha, lata, eixo)
 
@@ -110,14 +110,14 @@ def tela35(t=P.TELA35):
 
 def modulo(c):
     """Módulo eletrônico sem furo confiável (step-down, UBEC, carregador, BMS…): caixa `c.cx` = (comprimento, largura,
-    altura). Local: centrado em XY, base em z=0, comprimento ao longo de X. Fixação: geo.berco_modulo (cantoneiras +
+    altura). Local: centrado em XY, base em z=0, comprimento ao longo de X. Fixaçêo: geo.berco_modulo (cantoneiras +
     abraçadeira). Ex.: Comp("step-down 5V", C.modulo(P.STEPDOWN5V).translate([x, y, z_do_piso]), "corpo", P.STEPDOWN5V.massa)."""
     L, W, H = c.cx
     return caixa(-L / 2, L / 2, -W / 2, W / 2, 0, H)
 
 
 def motor_jgb37(m=P.JGB37):
-    """Motor JGB37-520 com encoder. Local: eixo de saída em +X; origem no EIXO, sobre a face da caixa de redução
+    """Motor JGB37-520 com encoder. Local: eixo de saída em +X; origem no EIXO, sobre a face da caixa de reduçêo
     (o corpo vai para -X). O centro da caixa fica `eixo_desloc` ACIMA do eixo (+Z)."""
     dz = m.eixo_desloc
     cx = cil((-m.caixa_comp, 0, dz), (0, 0, dz), m.caixa_d / 2)
@@ -152,7 +152,7 @@ def lidar_ld19(l=P.LD19):
 
 
 def M(R=None, t=(0, 0, 0)):
-    """Matriz 4x4 a partir de colunas (para onde vão os eixos locais x, y, z) e translação."""
+    """Matriz 4x4 a partir de colunas (para onde vêo os eixos locais x, y, z) e translaçêo."""
     m = np.eye(4)
     if R is not None:
         m[:3, :3] = np.array(R, float).T

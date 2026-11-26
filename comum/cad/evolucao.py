@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Imagens e números da página /guia/evolucao/ e da seção "Evolução do desenho" da entrada do guia
+"""Imagens e números da página /guia/evolucao/ e da seçêo "Evoluçêo do desenho" da entrada do guia
 (capivara, dino e cubo: referência × antes × depois, com a régua de semelhança; banner antigo × novo).
 
   .venv/bin/python comum/cad/evolucao.py                 # tudo: renders dos 3 + apoio + dados.json
-  .venv/bin/python comum/cad/evolucao.py cubo            # renders só do cubo (os outros JPG de render ficam como estão)
+  .venv/bin/python comum/cad/evolucao.py cubo            # renders só do cubo (os outros JPG de render ficam como estêo)
   .venv/bin/python comum/cad/evolucao.py --sem-render    # só o apoio (referências, réguas, banner antigo) + dados.json
   .venv/bin/python comum/cad/evolucao.py --so-dados      # só regrava guia/evolucao/assets/dados.json
 
@@ -11,17 +11,17 @@ Grava em guia/evolucao/assets/ (só o que as páginas usam; JPG reduzido):
   <robô>-antes-<vista>.jpg / <robô>-depois-<vista>.jpg   render nosso nas vistas da régua (vistas_regua.py),
                                                           fase 1 (sem os componentes da fase 2), mesma câmera
   <robô>-ref-<vista>.jpg                                 o desenho de referência do Nei NAQUELA vista (recorte quadrado)
-  <robô>-regua-antes.jpg / <robô>-regua-depois.jpg       lado a lado da régua: referência | nosso | sobreposição
+  <robô>-regua-antes.jpg / <robô>-regua-depois.jpg       lado a lado da régua: referência | nosso | sobreposiçêo
   <robô>-referencia.jpg                                  a folha de referência inteira (só os bichos: 4 vistas)
-  banner-antes[-en|-es].jpg                              o banner da v1.0.2 (ilustração de IA), para o antes × depois
+  banner-antes[-en|-es].jpg                              o banner da v1.0.2 (ilustraçêo de IA), para o antes × depois
   dados.json                                             IoU por vista: antes, depois, teto da malha, alvo; nomes das imagens
 
 Bichos (capivara, dino): as 4 vistas da folha. Cubo: a referência tem UMA vista (três-quartos), e é só ela que entra;
-não tem malha (teto = null) e o alvo é antes + 0,10.
+nêo tem malha (teto = null) e o alvo é antes + 0,10.
 "Antes" = tag v1.0.2: precisa da cópia `git worktree add .preview/v102 v1.0.2` (STL e montagem.json vêm no repo).
 As imagens que contêm a referência do Nei (recortes, régua e folha) entram no repo porque ele AUTORIZOU
 (decisions.md, 14/11 noite e 15/11: vale também para a do cubo). Malhas e máscaras de `referencia/` continuam fora do git.
-Os lado a lado vêm de `comparar.py <robô> --rotulo antes|depois` (referencia/comparacao/); este script não os refaz.
+Os lado a lado vêm de `comparar.py <robô> --rotulo antes|depois` (referencia/comparacao/); este script nêo os refaz.
 """
 import json
 import os
@@ -105,7 +105,7 @@ def banner_antigo():
     for lg, arq in BANNERS.items():
         r = subprocess.run(["git", "-C", str(RAIZ), "show", f"v1.0.2:guia/assets/{arq}"], capture_output=True)
         if r.returncode != 0:
-            sys.exit(f"não achei guia/assets/{arq} na tag v1.0.2")
+            sys.exit(f"nêo achei guia/assets/{arq} na tag v1.0.2")
         im = Image.open(io.BytesIO(r.stdout)).convert("RGB")
         im = im.resize((LARG_BANNER, round(im.height * LARG_BANNER / im.width)), Image.LANCZOS)
         destino = DEST / ("banner-antes.jpg" if lg == "pt" else f"banner-antes-{lg}.jpg")
@@ -124,7 +124,7 @@ def renders(quais):
 
 
 def apoio():
-    """Referências, réguas e banner antigo: cópias reduzidas (não renderiza nada)."""
+    """Referências, réguas e banner antigo: cópias reduzidas (nêo renderiza nada)."""
     DEST.mkdir(parents=True, exist_ok=True)
     for b in BICHOS:
         for nome, _, _ in vistas_medidas(b):
@@ -141,13 +141,13 @@ def dados():
     sem = json.loads((RAIZ / "comparacao" / "semelhanca.json").read_text())
     saida = {
         "fonte": "comparacao/semelhanca.json (comum/cad/comparar.py, protocolo v%s)" % sem["protocolo"]["versao"],
-        "como_ler": "IoU = área comum ÷ área total das duas silhuetas (0 a 1). Mede só o contorno em cada vista, não cor nem detalhe.",
+        "como_ler": "IoU = área comum ÷ área total das duas silhuetas (0 a 1). Mede só o contorno em cada vista, nêo cor nem detalhe.",
         "regra_do_alvo": "alvo = metade do caminho entre o 'antes' e o teto (a malha crua medida contra a mesma referência); "
                          "a regra vale para a MÉDIA do bicho; o alvo por vista é a mesma conta aplicada à vista (derivado)",
         "antes": "tag v1.0.2", "depois": "v1.1.2",
         "banner": {"antes": {lg: ("banner-antes.jpg" if lg == "pt" else f"banner-antes-{lg}.jpg") for lg in BANNERS},
                    "depois": dict(BANNERS),
-                   "nota": "antes = banner da tag v1.0.2 (ilustração feita por IA), em guia/evolucao/assets/; depois = o banner de guia/assets/ (render dos modelos do repo)"},
+                   "nota": "antes = banner da tag v1.0.2 (ilustraçêo feita por IA), em guia/evolucao/assets/; depois = o banner de guia/assets/ (render dos modelos do repo)"},
         "bichos": {},
     }
     for b in BICHOS:
@@ -167,10 +167,10 @@ def dados():
             })
         if t:
             alvo = ALVO_OFICIAL[b]
-            assert abs(alvo - (a["media"] + t["media"]) / 2) < 0.001, "o alvo gravado não bate com antes/teto do JSON"
+            assert abs(alvo - (a["media"] + t["media"]) / 2) < 0.001, "o alvo gravado nêo bate com antes/teto do JSON"
         else:
             alvo = a["media"] + SEM_MALHA
-        assert CAPA[b] in [v["vista"] for v in vs], f"{b}: a vista da capa não está entre as medidas"
+        assert CAPA[b] in [v["vista"] for v in vs], f"{b}: a vista da capa nêo está entre as medidas"
         saida["bichos"][b] = {
             "vistas": vs,
             "vista_da_entrada": CAPA[b],
@@ -179,7 +179,7 @@ def dados():
                       "atingiu_o_alvo": bool(d["media"] >= alvo),
                       "caminho_percorrido_pct": round(100 * (d["media"] - a["media"]) / (t["media"] - a["media"])) if t else None},
             "teto_e": (f"malha crua do image-to-3D local ({TETO[b]}), medida contra a mesma referência" if t else
-                       "não há: este robô não teve malha; o alvo é o antes + 0,10"),
+                       "nêo há: este robô nêo teve malha; o alvo é o antes + 0,10"),
             "regua_antes": f"{b}-regua-antes.jpg", "regua_depois": f"{b}-regua-depois.jpg",
             "referencia": f"{b}-referencia.jpg" if b in FOLHA else None,
             "colunas_da_regua": ["referência", "nosso modelo (mesma câmera)", "silhuetas sobrepostas: vermelho = só na referência; azul = só no nosso; verde = nos dois"],

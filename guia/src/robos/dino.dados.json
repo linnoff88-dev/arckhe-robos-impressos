@@ -1,5 +1,5 @@
 {
- "_": "Dados do dinossauro que NÃO saem do montagem.json: lista de compras (usa / comprar), parafusos, notas dos passos, ordem de impressão, rótulos das peças, ligações elétricas (fonte única do esquema SVG, da tabela da página e do LIGACAO.md), glossário e riscos. Fonte: projetos/dino/modelo.py, comum/cad/comum/, comum/cad/parametros.py. Quem lê: guia/src/pagina_robo.py e guia/src/esquema_bicho.py.",
+ "_": "Dados do dinossauro que NêO saem do montagem.json: lista de compras (usa / comprar), parafusos, notas dos passos, ordem de impressêo, rótulos das peças, ligações elétricas (fonte única do esquema SVG, da tabela da página e do LIGACAO.md), glossário e riscos. Fonte: projetos/dino/modelo.py, comum/cad/comum/, comum/cad/parametros.py. Quem lê: guia/src/pagina_robo.py e guia/src/esquema_bicho.py.",
  "preco_data": "14/11/2026",
  "preco_fonte": "usinainfo.com.br",
  "altura_mm": 300.0,
@@ -25,7 +25,7 @@
    "D9"
   ]
  ],
- "glossario_traducao": "\"gola\" (a peça em volta do pescoço) = collar / collar. \"berço\" (do tilt) = cradle / cuna. \"mesa da cabeça\" (peça que fica dentro da cabeça) = head plate / placa de la cabeza; \"mesa\" sozinha, de impressão, continua build plate / cama. \"bandeja\" = tray / bandeja. \"traseira\" = rear shell / carcasa trasera. \"crista\" = crest / cresta. \"topete\" = tuft / copete. \"focinho\" = snout / hocico. \"bacia\" = body shell / carcasa del cuerpo. \"rabo\" = tail / cola. \"aro\" = ring / aro. \"miolo\" = centre disc / disco central. \"esfera de apoio\" = support ball / esfera de apoyo. \"driver\" (dos motores) = motor driver / driver de motores. \"dinossauro\" = dinosaur / dinosaurio. \"pan\" e \"tilt\" ficam pan e tilt. \"suporte\" de impressão = supports / soportes; \"suporte das baterias\" = battery holder / portapilas. Não traduza: LM2596, L298N, ENA, ENB, IN1, IN2, IN3, IN4, OUT1, OUT2, OUT3, OUT4, VL53L1X, ToF.",
+ "glossario_traducao": "\"gola\" (a peça em volta do pescoço) = collar / collar. \"berço\" (do tilt) = cradle / cuna. \"mesa da cabeça\" (peça que fica dentro da cabeça) = head plate / placa de la cabeza; \"mesa\" sozinha, de impressêo, continua build plate / cama. \"bandeja\" = tray / bandeja. \"traseira\" = rear shell / carcasa trasera. \"crista\" = crest / cresta. \"topete\" = tuft / copete. \"focinho\" = snout / hocico. \"bacia\" = body shell / carcasa del cuerpo. \"rabo\" = tail / cola. \"aro\" = ring / aro. \"miolo\" = centre disc / disco central. \"esfera de apoio\" = support ball / esfera de apoyo. \"driver\" (dos motores) = motor driver / driver de motores. \"dinossauro\" = dinosaur / dinosaurio. \"pan\" e \"tilt\" ficam pan e tilt. \"suporte\" de impressêo = supports / soportes; \"suporte das baterias\" = battery holder / portapilas. Nêo traduza: LM2596, L298N, ENA, ENB, IN1, IN2, IN3, IN4, OUT1, OUT2, OUT3, OUT4, VL53L1X, ToF.",
  "compras": [
   {
    "bloco": "Cérebro e movimento",
@@ -45,7 +45,7 @@
      "ml": "raspberry-pi-4-model-b-4gb"
     },
     {
-     "item": "Cartão microSD 32 GB classe 10",
+     "item": "Cartêo microSD 32 GB classe 10",
      "usa": "1",
      "comprar": "1",
      "n": 1,
@@ -63,7 +63,7 @@
      "usa": "1 kit",
      "comprar": "1 kit",
      "n": 1,
-     "para": "O Raspberry Pi fica fechado dentro do corpo, que é de PLA e não tem abertura de ventilação. Os dissipadores colados nos chips baixam a temperatura.",
+     "para": "O Raspberry Pi fica fechado dentro do corpo, que é de PLA e nêo tem abertura de ventilaçêo. Os dissipadores colados nos chips baixam a temperatura.",
      "faixa": [
       8,
       25
@@ -74,7 +74,7 @@
      "nc": "altura do dissipador: sobre o Raspberry Pi sobram cerca de 17 mm até a bandeja de cima"
     },
     {
-     "item": "Servo MG996R de 180° (posição, não o de rotação contínua)",
+     "item": "Servo MG996R de 180° (posiçêo, nêo o de rotaçêo contínua)",
      "usa": "2",
      "comprar": "2",
      "n": 2,
@@ -89,7 +89,7 @@
      "nc": "espessura e furos das abas, diâmetro e espessura do horn redondo"
     },
     {
-     "item": "Micro servo de 9 g, de 180°: MG90S ou SG90 (posição, não o de rotação contínua)",
+     "item": "Micro servo de 9 g, de 180°: MG90S ou SG90 (posiçêo, nêo o de rotaçêo contínua)",
      "usa": "3",
      "comprar": "3",
      "n": 3,
@@ -104,11 +104,11 @@
      "nc": "espessura da aba, distância entre os furos e tamanho do horn de 1 braço"
     },
     {
-     "item": "Extensão de servo de 30 cm (cabo extensor de 3 fios, macho-fêmea)",
+     "item": "Extensêo de servo de 30 cm (cabo extensor de 3 fios, macho-fêmea)",
      "usa": "2",
      "comprar": "2",
      "n": 2,
-     "para": "Uma leva o cabo do servo da boca até o Arduino; a outra é para o servo de tilt, se o cabo dele não alcançar.",
+     "para": "Uma leva o cabo do servo da boca até o Arduino; a outra é para o servo de tilt, se o cabo dele nêo alcançar.",
      "faixa": [
       5,
       15
@@ -119,11 +119,11 @@
      "nc": "comprimento do cabo de fábrica de cada servo (de 15 a 30 cm): meça o caminho antes de fechar"
     },
     {
-     "item": "Motor DC 3 a 6 V com caixa de redução 1:48 (motor TT amarelo)",
+     "item": "Motor DC 3 a 6 V com caixa de reduçêo 1:48 (motor TT amarelo)",
      "usa": "2",
      "comprar": "2",
      "n": 2,
-     "para": "Tração: um em cada roda. Se vier sem fios, você solda 2 fios em cada um no preparo 1.",
+     "para": "Traçêo: um em cada roda. Se vier sem fios, você solda 2 fios em cada um no preparo 1.",
      "faixa": [
       7,
       20
@@ -138,7 +138,7 @@
      "usa": "2",
      "comprar": "2",
      "n": 2,
-     "para": "Encaixa por pressão no eixo do motor. Muitas lojas vendem o par motor + roda.",
+     "para": "Encaixa por pressêo no eixo do motor. Muitas lojas vendem o par motor + roda.",
      "faixa": [
       5,
       15
@@ -176,7 +176,7 @@
      "base": "cada",
      "conf": "R$ 21,51 a R$ 29,18",
      "ml": "driver-ponte-h-l298n",
-     "nc": "distância entre os 4 furos (37 mm no modelo); se não bater, prenda com fita dupla-face"
+     "nc": "distância entre os 4 furos (37 mm no modelo); se nêo bater, prenda com fita dupla-face"
     },
     {
      "item": "Arduino Uno R3",
@@ -198,7 +198,7 @@
      "usa": "1",
      "comprar": "1",
      "n": 1,
-     "para": "Encaixa em cima do Uno e dá os conectores de 3 pinos dos servos, com alimentação separada pelo borne azul. O Arduino recebe os 5,1 V pelo pino + do conector COM do shield.",
+     "para": "Encaixa em cima do Uno e dá os conectores de 3 pinos dos servos, com alimentaçêo separada pelo borne azul. O Arduino recebe os 5,1 V pelo pino + do conector COM do shield.",
      "faixa": [
       11,
       35
@@ -213,7 +213,7 @@
      "usa": "3",
      "comprar": "1 pacote de 10",
      "n": 1,
-     "para": "Divisor de tensão na serial: baixa os 5 V do Arduino para os 3,3 V que o Raspberry Pi aceita. Os 3 ficam presos na barra de emenda.",
+     "para": "Divisor de tensêo na serial: baixa os 5 V do Arduino para os 3,3 V que o Raspberry Pi aceita. Os 3 ficam presos na barra de emenda.",
      "faixa": [
       1,
       5
@@ -261,7 +261,7 @@
      "usa": "1",
      "comprar": "1 (e 1 fusível de reserva)",
      "n": 1,
-     "para": "No fio positivo, logo depois do suporte das baterias. É de 3 A porque a chave é de 3 A: numa sobrecarga, o fusível abre antes de a chave esquentar. É retardado porque a partida dos servos e a carga do capacitor dão picos de uma fração de segundo, que queimariam um fusível rápido sem haver defeito. Não tem lugar modelado: fica solto no fio.",
+     "para": "No fio positivo, logo depois do suporte das baterias. É de 3 A porque a chave é de 3 A: numa sobrecarga, o fusível abre antes de a chave esquentar. É retardado porque a partida dos servos e a carga do capacitor dêo picos de uma fraçêo de segundo, que queimariam um fusível rápido sem haver defeito. Nêo tem lugar modelado: fica solto no fio.",
      "faixa": [
       4,
       12
@@ -271,7 +271,7 @@
      "ml": "porta-fusivel-5x20-fio"
     },
     {
-     "item": "Placa de proteção BMS 2S 10 A (modelo 10A2S, ~24 × 11 mm)",
+     "item": "Placa de proteçêo BMS 2S 10 A (modelo 10A2S, ~24 × 11 mm)",
      "usa": "1",
      "comprar": "1",
      "n": 1,
@@ -305,7 +305,7 @@
      "usa": "1",
      "comprar": "1",
      "n": 1,
-     "para": "Baixa a tensão do pack para os 5 V do Raspberry Pi e do Arduino. Ajuste para 5,1 V com o multímetro ANTES de ligar qualquer placa. A placa aguenta cerca de 2 A contínuos sem dissipador. O XL4015 não serve aqui: pede no mínimo 8 V.",
+     "para": "Baixa a tensêo do pack para os 5 V do Raspberry Pi e do Arduino. Ajuste para 5,1 V com o multímetro ANTES de ligar qualquer placa. A placa aguenta cerca de 2 A contínuos sem dissipador. O XL4015 nêo serve aqui: pede no mínimo 8 V.",
      "faixa": [
       8,
       20
@@ -313,7 +313,7 @@
      "base": "cada",
      "conf": "R$ 10,22",
      "ml": "modulo-step-down-lm2596",
-     "nc": "os 2 A contínuos são o valor usual desta placa, sem ficha que confirme"
+     "nc": "os 2 A contínuos sêo o valor usual desta placa, sem ficha que confirme"
     },
     {
      "item": "UBEC 6 V 3 A (Hobbywing UBEC 3A 2-6S ou equivalente)",
@@ -377,7 +377,7 @@
      "usa": "3 vias (bornes 1, 2 e 3)",
      "comprar": "1 barra de 12 vias; corte um pedaço com 3",
      "n": 1,
-     "para": "Fica dentro do corpo e evita soldar com o robô montado. Borne 1: os 5,1 V. Borne 2: o negativo. Borne 3: o fio azul da serial e os resistores do divisor. De um lado entram os fios que vêm do conversor; do outro, os que vão ao Raspberry Pi, ao Arduino e ao driver. Não tem lugar modelado: fica solta.",
+     "para": "Fica dentro do corpo e evita soldar com o robô montado. Borne 1: os 5,1 V. Borne 2: o negativo. Borne 3: o fio azul da serial e os resistores do divisor. De um lado entram os fios que vêm do conversor; do outro, os que vêo ao Raspberry Pi, ao Arduino e ao driver. Nêo tem lugar modelado: fica solta.",
      "faixa": [
       3,
       10
@@ -403,10 +403,10 @@
    ]
   },
   {
-   "bloco": "Fixação",
+   "bloco": "Fixaçêo",
    "itens": [
     {
-     "item": "Inserto de latão M3 a quente (para furo de 4,0 mm, até 5,7 mm de comprimento)",
+     "item": "Inserto de latêo M3 a quente (para furo de 4,0 mm, até 5,7 mm de comprimento)",
      "usa": "13",
      "comprar": "1 pacote de 20 ou mais",
      "n": 1,
@@ -430,7 +430,7 @@
       8
      ],
      "base": "kit com 10",
-     "conf": "R$ 6,14 o kit com 10 (tipo de cabeça não informado)",
+     "conf": "R$ 6,14 o kit com 10 (tipo de cabeça nêo informado)",
      "ml": "parafuso-allen-m3x8"
     },
     {
@@ -480,13 +480,13 @@
      "usa": "4",
      "comprar": "1 kit de 10",
      "n": 1,
-     "para": "Prende os 2 motores das rodas. Com M3 × 25 a porca pega só 1,4 mm de rosca: são 18,6 mm de motor mais 5 mm de parede.",
+     "para": "Prende os 2 motores das rodas. Com M3 × 25 a porca pega só 1,4 mm de rosca: sêo 18,6 mm de motor mais 5 mm de parede.",
      "faixa": [
       3,
       10
      ],
      "base": "o kit de 10",
-     "conf": "R$ 3,44 o kit com 10 de M3 × 25 (o de 30 mm não foi visto)",
+     "conf": "R$ 3,44 o kit com 10 de M3 × 25 (o de 30 mm nêo foi visto)",
      "ml": "parafuso-m3x30"
     },
     {
@@ -551,7 +551,7 @@
      "usa": "3",
      "comprar": "1 pacote de 100",
      "n": 1,
-     "para": "Prendem o conversor, o UBEC e a placa de proteção nos berços do chassi.",
+     "para": "Prendem o conversor, o UBEC e a placa de proteçêo nos berços do chassi.",
      "faixa": [
       8,
       20
@@ -579,7 +579,7 @@
      "usa": "algumas gotas",
      "comprar": "1 tubo pequeno",
      "n": 1,
-     "para": "Cola as peças coloridas que não têm parafuso nem pressão.",
+     "para": "Cola as peças coloridas que nêo têm parafuso nem pressêo.",
      "faixa": [
       5,
       20
@@ -599,7 +599,7 @@
      "usa": "271 g, em 2 cores sugeridas (grafite e amarelo)",
      "comprar": "1 rolo de qualquer cor (ou um rolo de cada cor sugerida)",
      "n": 1,
-     "para": "As peças que fazem força: chassi, bandejas, garfo, berço, mesa da cabeça e capa da esfera. A cor é só sugestão; o material não: mantenha PETG.",
+     "para": "As peças que fazem força: chassi, bandejas, garfo, berço, mesa da cabeça e capa da esfera. A cor é só sugestêo; o material nêo: mantenha PETG.",
      "faixa": [
       90,
       150
@@ -618,7 +618,7 @@
      "usa": "731 g, em 7 cores sugeridas (verde, azul, creme, branco, cinza, verde-escuro e preto)",
      "comprar": "1 rolo de 1 kg, se for tudo de uma cor só; nas cores sugeridas, 1 rolo da cor do corpo e sobras ou rolos pequenos das outras",
      "n": 1,
-     "para": "As peças que vestem o robô: corpo, cabeça, olhos e as peças coloridas. A cor é só sugestão.",
+     "para": "As peças que vestem o robô: corpo, cabeça, olhos e as peças coloridas. A cor é só sugestêo.",
      "faixa": [
       80,
       140
@@ -635,7 +635,7 @@
    ]
   },
   {
-   "bloco": "Ferramentas e material de solda (se você não tiver)",
+   "bloco": "Ferramentas e material de solda (se você nêo tiver)",
    "ferramenta": true,
    "itens": [
     {
@@ -672,7 +672,7 @@
      "usa": "menos de 1 m",
      "comprar": "1 tubo",
      "n": 1,
-     "para": "Todas as emendas de fio e as ilhas da placa de proteção.",
+     "para": "Todas as emendas de fio e as ilhas da placa de proteçêo.",
      "faixa": [
       8,
       25
@@ -710,7 +710,7 @@
      "ml": "multimetro-digital"
     },
     {
-     "item": "Chave de fenda de precisão de 2 mm e chave Phillips pequena (PH0 ou PH1)",
+     "item": "Chave de fenda de precisêo de 2 mm e chave Phillips pequena (PH0 ou PH1)",
      "usa": "1",
      "comprar": "1",
      "n": 1,
@@ -798,7 +798,7 @@
      "usa": "1",
      "comprar": "1",
      "n": 1,
-     "para": "Carrega o pack pela boca USB-C do carregador e liga o Raspberry Pi na bancada, no preparo 4. Para o Pi 4 ela tem de entregar 5 V e 3 A: muita fonte de celular não chega a isso (leia a etiqueta). A fonte oficial do Raspberry Pi 4, de 5,1 V e 3 A, é a opção segura.",
+     "para": "Carrega o pack pela boca USB-C do carregador e liga o Raspberry Pi na bancada, no preparo 4. Para o Pi 4 ela tem de entregar 5 V e 3 A: muita fonte de celular nêo chega a isso (leia a etiqueta). A fonte oficial do Raspberry Pi 4, de 5,1 V e 3 A, é a opçêo segura.",
      "faixa": [
       25,
       80
@@ -822,11 +822,11 @@
      "ml": "cabo-usb-a-b-arduino-uno"
     },
     {
-     "item": "Leitor de cartão microSD (USB)",
+     "item": "Leitor de cartêo microSD (USB)",
      "usa": "1",
      "comprar": "1",
      "n": 1,
-     "para": "Grava o sistema do Raspberry Pi no cartão, pelo seu computador. Muitos notebooks já têm a entrada.",
+     "para": "Grava o sistema do Raspberry Pi no cartêo, pelo seu computador. Muitos notebooks já têm a entrada.",
      "faixa": [
       10,
       30
@@ -861,7 +861,7 @@
    ],
    "conf": "",
    "ml": "cabo-flat-camera-raspberry-pi-50cm",
-   "nc": "comprimento: os 50 cm são estimativa pelo modelo"
+   "nc": "comprimento: os 50 cm sêo estimativa pelo modelo"
   },
   {
    "item": "Parafuso M2 × 6 mm auto-atarraxante",
@@ -901,7 +901,7 @@
   {
    "item": "Alto-falante de 40 mm, 3 W",
    "qtd": "1",
-   "onde": "Em cima da mesa da cabeça, virado para baixo. O som sai pela fresta da boca e pelo vão do pescoço: não há grade à mostra.",
+   "onde": "Em cima da mesa da cabeça, virado para baixo. O som sai pela fresta da boca e pelo vêo do pescoço: nêo há grade à mostra.",
    "faixa": [
     7,
     20
@@ -1064,33 +1064,33 @@
  "passos_nota": {
   "motor direito": "2 × M3 × 30 com porca, pelos rasgos da parede. A ponta de dentro do eixo passa pelo furo da parede. Leve os 2 fios do motor pelo furo de 6 mm, à frente dele, até o lugar do driver.",
   "motor esquerdo": "Igual ao direito.",
-  "BMS 2S (no piso, sob o lugar do L298N)": "1 abraçadeira. A placa de proteção já está soldada no chicote e fica deitada no piso.",
+  "BMS 2S (no piso, sob o lugar do L298N)": "1 abraçadeira. A placa de proteçêo já está soldada no chicote e fica deitada no piso.",
   "chave (por baixo do piso)": "Já está no lugar desde o preparo 1: encaixada por baixo, com os 2 fios passando pelo recorte.",
-  "roda direita": "Encaixa por pressão no eixo do motor. Se a roda trouxer parafuso, aperte-o pelo centro.",
+  "roda direita": "Encaixa por pressêo no eixo do motor. Se a roda trouxer parafuso, aperte-o pelo centro.",
   "roda esquerda": "Igual à direita.",
-  "driver L298N (pela frente da torre)": "Antes, tire do módulo os 3 jumpers: ENA, ENB e o do regulador de 5 V. 4 × M3 × 8 na travessa. Aperte nos bornes: os 2 fios de cada motor, o vermelho e o preto do chicote (alimentação dos motores e GND) e o fio de 5,1 V que vem do borne 1 da barra de emenda. Encaixe os 6 jumpers de sinal nos pinos ENA, IN1, IN2, IN3, IN4 e ENB e deixe as outras pontas soltas, marcadas com fita.",
-  "servo de pan": "4 × M3 × 12 com porca, eixo para cima. O servo já está em 90° (preparo 2): não gire o eixo com a mão.",
+  "driver L298N (pela frente da torre)": "Antes, tire do módulo os 3 jumpers: ENA, ENB e o do regulador de 5 V. 4 × M3 × 8 na travessa. Aperte nos bornes: os 2 fios de cada motor, o vermelho e o preto do chicote (alimentaçêo dos motores e GND) e o fio de 5,1 V que vem do borne 1 da barra de emenda. Encaixe os 6 jumpers de sinal nos pinos ENA, IN1, IN2, IN3, IN4 e ENB e deixe as outras pontas soltas, marcadas com fita.",
+  "servo de pan": "4 × M3 × 12 com porca, eixo para cima. O servo já está em 90° (preparo 2): nêo gire o eixo com a mêo.",
   "berço + servo de tilt": "Na bancada: servo de tilt em pé no berço, 4 × M3 × 12 com porca, e o horn redondo encaixado no eixo. Desça o berço entre os montantes do garfo até o horn assentar no rebaixo do montante direito (abra os montantes 1 mm com os dedos). Prenda o horn por FORA, com 4 × M2 × 8 pelos rasgos e o parafuso central do servo pelo furo de 9 mm. No montante esquerdo entra o M3 × 10, pelo inserto: a ponta dele é o pino do berço. Aperte até encostar e volte um quarto de volta, porque a cabeça inclina nele. Passe o cabo do servo pela face chata da coluna e pelo rasgo da base do garfo.",
-  "bandeja do Pi": "Na bancada: Raspberry Pi na bandeja com 4 × M2,5 × 8, blocos USB para trás, cartão microSD já gravado (preparo 4) e dissipadores colados. Encaixe os conectores ANTES de deslizar a bandeja: vermelhos nos pinos 2 e 4, pretos nos pinos 6 e 9, verde no 32, azul no 33 e preto da serial no 34. Dobre os fios logo acima dos conectores: sobra pouca altura sobre o Pi. É o trilho de baixo.",
+  "bandeja do Pi": "Na bancada: Raspberry Pi na bandeja com 4 × M2,5 × 8, blocos USB para trás, cartêo microSD já gravado (preparo 4) e dissipadores colados. Encaixe os conectores ANTES de deslizar a bandeja: vermelhos nos pinos 2 e 4, pretos nos pinos 6 e 9, verde no 32, azul no 33 e preto da serial no 34. Dobre os fios logo acima dos conectores: sobra pouca altura sobre o Pi. É o trilho de baixo.",
   "ABRIR: bandeja do Uno sai": "Desencaixe os conectores do shield, marcando cada um com fita e o nome do pino, e solte do borne azul os fios do UBEC. Puxe a bandeja para trás.",
   "ABRIR: bandeja do Pi sai": "Desencaixe os conectores dos pinos do Raspberry Pi e puxe a bandeja para trás.",
-  "chassi": "Antes deste passo, faça os 4 preparos da bancada (energia ajustada, 5 servos em 90°, cabos do Raspberry Pi e divisor prontos, cartão gravado) e assente os 13 insertos a quente: 2 nos postes do chassi, 2 no ressalto da esfera, 3 na borda do corpo, 3 no crânio, 2 no topo do berço e 1 no garfo.",
+  "chassi": "Antes deste passo, faça os 4 preparos da bancada (energia ajustada, 5 servos em 90°, cabos do Raspberry Pi e divisor prontos, cartêo gravado) e assente os 13 insertos a quente: 2 nos postes do chassi, 2 no ressalto da esfera, 3 na borda do corpo, 3 no crânio, 2 no topo do berço e 1 no garfo.",
   "step-down 5 V (parede esquerda, abraçadeira)": "O conversor já vem soldado no chicote do preparo 1. 1 abraçadeira; fica em pé na face de fora da parede esquerda do rack, com o parafuso de ajuste à mostra.",
   "UBEC 6 V (parede direita, abraçadeira)": "1 abraçadeira, em pé na face de fora da parede direita do rack.",
   "esfera de apoio + capa": "A esfera entra no soquete por baixo e a capa prende com 2 × M3 × 8. A esfera tem de girar solta.",
   "servo do braço direito": "Micro servo na orelha do chassi, eixo para fora, com os 2 parafusos do kit. Já está em 90° (preparo 2). Encaixe o horn de 1 braço apontando para trás e para cima: apontado para a frente ele raspa no corpo quando o corpo desce.",
   "servo do braço esquerdo": "Igual ao direito.",
   "carregador USB-C (na mesinha de trás, fita dupla-face)": "Fita dupla-face, com a boca USB-C para trás. Já está soldado no chicote.",
-  "corpo desce por cima do chassi": "Cole antes a barriga, os 6 dedos e as 2 manchas nos assentos planos (as manchas só na fase 2, se você for pôr os sensores laterais). O corpo desce por cima do chassi. 2 × M3 × 16 horizontais, por trás das coxas, nos insertos dos postes. Na frente não há parafuso: quem trava a frente é o encaixe com a traseira.",
+  "corpo desce por cima do chassi": "Cole antes a barriga, os 6 dedos e as 2 manchas nos assentos planos (as manchas só na fase 2, se você for pôr os sensores laterais). O corpo desce por cima do chassi. 2 × M3 × 16 horizontais, por trás das coxas, nos insertos dos postes. Na frente nêo há parafuso: quem trava a frente é o encaixe com a traseira.",
   "garfo (por dentro da boca do corpo)": "Prenda o horn redondo do servo de pan por baixo do garfo, com 4 × M2 × 8 pelos rasgos. Com o servo em 90°, encaixe o garfo no eixo com os montantes para os lados e aperte o parafuso central do servo pelo furo do meio.",
   "gola": "A gola assenta na borda do corpo. 3 × M3 × 10 por cima, nos insertos da borda. Passe por dentro dela o cabo do servo de tilt (e, na fase 2, o cabo flat da câmera).",
-  "cubo + braço direito": "O cubo entra pelo furo do ombro e abraça o horn do micro servo. Prenda-o com o parafuso central do servo. O braço encaixa no cubo por pressão, pelas 2 faces chatas, sem parafuso por fora.",
+  "cubo + braço direito": "O cubo entra pelo furo do ombro e abraça o horn do micro servo. Prenda-o com o parafuso central do servo. O braço encaixa no cubo por pressêo, pelas 2 faces chatas, sem parafuso por fora.",
   "cubo + braço esquerdo": "Igual ao direito.",
-  "bateria (entra por trás, por cima do carregador, e desce no piso)": "O suporte já está soldado no chicote desde o preparo 1, sem as células. Ele entra por trás, passa por cima do carregador e desce no piso; prenda com fita dupla-face. Com a chave desligada, ponha agora as 2 células, conferindo o lado do positivo com o multímetro. Daqui em diante o chicote tem tensão: não deixe ponta de fio solta encostar em metal.",
-  "bandeja do Uno": "Na bancada: Arduino Uno com o shield na bandeja, 4 × M3 × 8, atravessado (o USB fica de lado). Deslize a bandeja no trilho de cima e refaça no shield as ligações do preparo 2: fios do UBEC e capacitor no borne azul, os 2 jumpers da barra no + e no − do conector COM, os 5 servos (D9, D10, D11, D2 e D3). Ligue os 6 sinais do driver (D5, D4, D7, D8, D12 e D6, só no pino S) e a serial: verde no S do D0, preto no G do D0 e o jumper do divisor no S do D1. No D0 e no D1, o pino do meio (V) fica vazio: ele tem os 6 V dos servos. Faça essas ligações com a bandeja ainda para fora, apoiada na entrada do trilho, e só então empurre-a até o fim, acomodando os fios. Esta manobra nunca foi ensaiada com as peças impressas.",
-  "traseira (com a crista das costas)": "Encaixe a crista das costas no rasgo da traseira (pressão ou cola). A traseira entra por trás e a borda dela encaixa no lábio do corpo. 2 parafusos auto-atarraxantes de 3 × 8 mm por baixo.",
-  "mesa dentro do crânio (na bancada)": "Micro servo da boca na mesa, com os 2 parafusos do kit, já em 90°. A mesa entra por baixo, para dentro do crânio: 3 × M3 × 12 nos insertos. Mandíbula, com a boca fechada: o braço do horn entra entre as 2 nervuras (lado direito) e o pino da mesa entra no soquete cego (lado esquerdo), por pressão. Olhos e íris: pressão ou cola. Pupilas: só pressão. O alto-falante é da fase 2.",
-  "cabeça no pescoço": "Ligue a extensão de 30 cm no cabo do servo da boca e desça-a pela face chata da coluna, junto com o cabo do servo de tilt. A cabeça desce até a mesa assentar na coluna do berço: 2 × M3 × 10 por cima, pelos 2 furos do alto do crânio. A crista da cabeça tampa os furos: encaixe por pressão, sem cola.",
+  "bateria (entra por trás, por cima do carregador, e desce no piso)": "O suporte já está soldado no chicote desde o preparo 1, sem as células. Ele entra por trás, passa por cima do carregador e desce no piso; prenda com fita dupla-face. Com a chave desligada, ponha agora as 2 células, conferindo o lado do positivo com o multímetro. Daqui em diante o chicote tem tensêo: nêo deixe ponta de fio solta encostar em metal.",
+  "bandeja do Uno": "Na bancada: Arduino Uno com o shield na bandeja, 4 × M3 × 8, atravessado (o USB fica de lado). Deslize a bandeja no trilho de cima e refaça no shield as ligações do preparo 2: fios do UBEC e capacitor no borne azul, os 2 jumpers da barra no + e no − do conector COM, os 5 servos (D9, D10, D11, D2 e D3). Ligue os 6 sinais do driver (D5, D4, D7, D8, D12 e D6, só no pino S) e a serial: verde no S do D0, preto no G do D0 e o jumper do divisor no S do D1. No D0 e no D1, o pino do meio (V) fica vazio: ele tem os 6 V dos servos. Faça essas ligações com a bandeja ainda para fora, apoiada na entrada do trilho, e só entêo empurre-a até o fim, acomodando os fios. Esta manobra nunca foi ensaiada com as peças impressas.",
+  "traseira (com a crista das costas)": "Encaixe a crista das costas no rasgo da traseira (pressêo ou cola). A traseira entra por trás e a borda dela encaixa no lábio do corpo. 2 parafusos auto-atarraxantes de 3 × 8 mm por baixo.",
+  "mesa dentro do crânio (na bancada)": "Micro servo da boca na mesa, com os 2 parafusos do kit, já em 90°. A mesa entra por baixo, para dentro do crânio: 3 × M3 × 12 nos insertos. Mandíbula, com a boca fechada: o braço do horn entra entre as 2 nervuras (lado direito) e o pino da mesa entra no soquete cego (lado esquerdo), por pressêo. Olhos e íris: pressêo ou cola. Pupilas: só pressêo. O alto-falante é da fase 2.",
+  "cabeça no pescoço": "Ligue a extensêo de 30 cm no cabo do servo da boca e desça-a pela face chata da coluna, junto com o cabo do servo de tilt. A cabeça desce até a mesa assentar na coluna do berço: 2 × M3 × 10 por cima, pelos 2 furos do alto do crânio. A crista da cabeça tampa os furos: encaixe por pressêo, sem cola.",
   "ABRIR: traseira sai": "Solte os 2 parafusos de baixo e puxe a traseira para trás. A cabeça fica no lugar.",
   "ABRIR: bateria sai": "Desligue a chave antes. O suporte sobe 15 mm, passa por cima do carregador e sai por trás."
  },
@@ -1100,13 +1100,13 @@
    "titulo": "Solde a energia e ajuste as duas tensões",
    "passos": [
     "Solde o 3º fio (amarelo) na lâmina de metal que une as duas células, com as células fora do suporte.",
-    "Solde 2 fios vermelhos de 15 cm nos 2 terminais da chave. Passe as pontas livres pelo recorte do piso do chassi, de baixo para cima, e encaixe a chave no recorte, por baixo. Faça isso ANTES de soldar a chave no resto: ligada ao chicote, ela não passa pelo recorte de 13,5 × 9 mm.",
+    "Solde 2 fios vermelhos de 15 cm nos 2 terminais da chave. Passe as pontas livres pelo recorte do piso do chassi, de baixo para cima, e encaixe a chave no recorte, por baixo. Faça isso ANTES de soldar a chave no resto: ligada ao chicote, ela nêo passa pelo recorte de 13,5 × 9 mm.",
     "Se os motores vieram sem fios, solde 2 fios de 20 cm (um vermelho e um preto, 22 AWG) nos 2 terminais de cada motor.",
-    "Com o chassi ao lado servindo de gabarito do comprimento dos fios, ligue o suporte, o fusível, a placa de proteção e o carregador, conforme a tabela de ligações. O carregador fica na mesinha de trás do chassi, com a boca USB-C para trás. Deixe uns 8 cm de folga nos fios do suporte, para ele sair por trás na hora de trocar as células.",
-    "Solde uma ponta da chave na saída positiva da placa de proteção. Na outra ponta junte 3 fios vermelhos: a entrada IN+ do LM2596, o fio vermelho de entrada do UBEC e um fio de 15 cm que vai ao borne de alimentação dos motores do driver. Na saída negativa da placa de proteção junte 3 fios pretos: a entrada IN− do LM2596, o fio preto de entrada do UBEC e um fio de 15 cm para o borne GND do driver. Isole cada emenda com termo-retrátil.",
-    "Na saída do LM2596, solde 2 fios curtos e aperte as outras pontas na barra de emenda: o vermelho no borne 1, o preto no borne 2. Não ligue mais nada nas saídas.",
+    "Com o chassi ao lado servindo de gabarito do comprimento dos fios, ligue o suporte, o fusível, a placa de proteçêo e o carregador, conforme a tabela de ligações. O carregador fica na mesinha de trás do chassi, com a boca USB-C para trás. Deixe uns 8 cm de folga nos fios do suporte, para ele sair por trás na hora de trocar as células.",
+    "Solde uma ponta da chave na saída positiva da placa de proteçêo. Na outra ponta junte 3 fios vermelhos: a entrada IN+ do LM2596, o fio vermelho de entrada do UBEC e um fio de 15 cm que vai ao borne de alimentaçêo dos motores do driver. Na saída negativa da placa de proteçêo junte 3 fios pretos: a entrada IN− do LM2596, o fio preto de entrada do UBEC e um fio de 15 cm para o borne GND do driver. Isole cada emenda com termo-retrátil.",
+    "Na saída do LM2596, solde 2 fios curtos e aperte as outras pontas na barra de emenda: o vermelho no borne 1, o preto no borne 2. Nêo ligue mais nada nas saídas.",
     "Ponha as células no suporte, conferindo o lado do positivo, e ligue a chave.",
-    "Com o multímetro na barra de emenda, gire o parafuso de ajuste do LM2596 com a chave de fenda até marcar 5,1 V. São várias voltas.",
+    "Com o multímetro na barra de emenda, gire o parafuso de ajuste do LM2596 com a chave de fenda até marcar 5,1 V. Sêo várias voltas.",
     "Meça a saída do UBEC: tem de marcar 6 V. Se marcar 5 V, mude o jumper dele para 6 V.",
     "Desligue a chave."
    ]
@@ -1118,13 +1118,13 @@
     "No menu Ferramentas, escolha a placa Arduino Uno e a porta em que ela apareceu. Clique em Carregar.",
     "Tire o cabo USB, encaixe o Sensor Shield no Uno e retire o jumper SEL do shield: é a capinha de plástico sobre 2 pinos, ao lado do borne azul.",
     "Ligue o cabo USB de novo, só para medir com o multímetro. O conector COM do shield tem 4 pinos em pé, marcados TX, RX, − e +. Entre o + e o − tem de dar cerca de 5 V. No conector D9, entre o pino V e o pino G, tem de dar 0 V.",
-    "Se o V do D9 marcar 5 V, o jumper SEL ainda está posto. Se o + do COM não marcar 5 V, o seu shield é diferente do da foto da loja: procure outro pino marcado + ou 5V que marque 5 V com o SEL retirado. Um pino errado aqui põe os 6 V dos servos no Raspberry Pi.",
+    "Se o V do D9 marcar 5 V, o jumper SEL ainda está posto. Se o + do COM nêo marcar 5 V, o seu shield é diferente do da foto da loja: procure outro pino marcado + ou 5V que marque 5 V com o SEL retirado. Um pino errado aqui põe os 6 V dos servos no Raspberry Pi.",
     "Tire o cabo USB.",
     "A saída do UBEC vem com um plugue de servo de 3 pinos: corte o plugue e descasque os fios. O vermelho é o positivo e o preto (ou marrom) é o negativo. Se houver um terceiro fio, branco ou laranja, isole a ponta dele com termo-retrátil. Aperte o vermelho no VCC e o preto no GND do borne azul. No mesmo borne vai o capacitor de 1000 µF, com a perna comprida no VCC.",
     "Pegue 2 jumpers, corte o conector de uma ponta de cada um e descasque. Aperte um no borne 1 da barra de emenda, do lado oposto ao do conversor, e encaixe o conector dele no pino + do conector COM. O outro vai do borne 2 ao pino − do mesmo conector. Os pinos TX e RX, ao lado, ficam vazios: 5 V num deles chegam ao Raspberry Pi pelo fio da serial.",
     "Ligue o servo de pan no D9, o de tilt no D10, o da boca no D11, o do braço direito no D2 e o do braço esquerdo no D3: fio marrom ou preto no G, vermelho no V, laranja ou amarelo no S.",
-    "Ligue a chave: os 5 servos vão para o centro (90°) e o LED do Uno pisca uma vez por segundo.",
-    "Desligue a chave. Daqui em diante não gire os eixos dos servos com a mão.",
+    "Ligue a chave: os 5 servos vêo para o centro (90°) e o LED do Uno pisca uma vez por segundo.",
+    "Desligue a chave. Daqui em diante nêo gire os eixos dos servos com a mêo.",
     "Desfaça as ligações de teste para a montagem: tire os servos do shield, solte do borne azul os fios do UBEC e o capacitor e tire os 2 jumpers do conector COM. Marque cada cabo de servo com fita e o nome do pino. Tire as 2 células do suporte: elas só voltam na montagem, no passo da bateria."
    ]
   },
@@ -1138,24 +1138,24 @@
     "Confira com o multímetro, em ohms: entre o conector fêmea do jumper do D1 e o borne 3, cerca de 1 kΩ; entre o borne 3 e o borne 2, cerca de 2 kΩ.",
     "Separe mais 4 jumpers para a energia do Raspberry Pi, 2 vermelhos e 2 pretos (ou marque com fita). Corte o conector de uma ponta de cada um e descasque 6 mm. Aperte os 2 vermelhos juntos no borne 1 da barra de emenda, do lado oposto ao do conversor, e os 2 pretos juntos no borne 2.",
     "Corte um fio vermelho de 15 cm (22 AWG) e aperte uma ponta dele no borne 1 da barra, junto com os 2 jumpers vermelhos: a outra ponta vai ao borne +5V do driver, na montagem.",
-    "Ache os pinos no Raspberry Pi: o pino 1 é o do canto, do lado do cartão microSD, na fileira de dentro; o pino 40 fica no canto oposto, na fileira da borda. Os ímpares ficam na fileira de dentro e os pares na fileira da borda. Os pinos 2, 4 e 6 são os 3 primeiros da fileira da borda; o pino 9 é o 5º da fileira de dentro; os pinos 32 e 34 são o 16º e o 17º da fileira da borda; o pino 33 é o 17º da fileira de dentro.",
+    "Ache os pinos no Raspberry Pi: o pino 1 é o do canto, do lado do cartêo microSD, na fileira de dentro; o pino 40 fica no canto oposto, na fileira da borda. Os ímpares ficam na fileira de dentro e os pares na fileira da borda. Os pinos 2, 4 e 6 sêo os 3 primeiros da fileira da borda; o pino 9 é o 5º da fileira de dentro; os pinos 32 e 34 sêo o 16º e o 17º da fileira da borda; o pino 33 é o 17º da fileira de dentro.",
     "Marque cada conector com fita e o número do pino: 2 e 4 nos vermelhos, 6 e 9 nos pretos da energia, 32 no verde, 33 no azul, 34 no preto da serial. Um vermelho no pino errado põe 5 V num pino de sinal e queima o Raspberry Pi.",
     "Separe 6 jumpers fêmea-fêmea inteiros para os sinais do driver e marque as pontas: ENA-D5, IN1-D4, IN2-D7, IN3-D8, IN4-D12 e ENB-D6.",
-    "Guarde os cabos: eles entram no Raspberry Pi, no shield e no driver na montagem, tudo por borne ou encaixe, sem solda. Atenção: nos conectores de 3 pinos do shield, os fios da serial e do driver usam só o pino S (e o pino G, no fio preto da serial). O pino do meio (V) fica sempre vazio: com o jumper SEL retirado ele tem os 6 V dos servos, e 6 V num desses fios queimam o Raspberry Pi ou o driver."
+    "Guarde os cabos: eles entram no Raspberry Pi, no shield e no driver na montagem, tudo por borne ou encaixe, sem solda. Atençêo: nos conectores de 3 pinos do shield, os fios da serial e do driver usam só o pino S (e o pino G, no fio preto da serial). O pino do meio (V) fica sempre vazio: com o jumper SEL retirado ele tem os 6 V dos servos, e 6 V num desses fios queimam o Raspberry Pi ou o driver."
    ]
   },
   {
-   "titulo": "Grave o cartão microSD e ligue a serial do Raspberry Pi",
+   "titulo": "Grave o cartêo microSD e ligue a serial do Raspberry Pi",
    "passos": [
-    "Instale no computador o Raspberry Pi Imager, o programa gratuito da Raspberry Pi, e ponha o cartão no leitor.",
-    "No Imager, escolha o modelo do seu Pi, o sistema Raspberry Pi OS (64-bit) e o cartão.",
+    "Instale no computador o Raspberry Pi Imager, o programa gratuito da Raspberry Pi, e ponha o cartêo no leitor.",
+    "No Imager, escolha o modelo do seu Pi, o sistema Raspberry Pi OS (64-bit) e o cartêo.",
     "Antes de gravar, abra as configurações do Imager: dê um nome ao Pi (por exemplo `robo`), crie um usuário e uma senha, ponha o nome e a senha do seu Wi-Fi e ative o SSH. Grave.",
-    "Ponha o cartão no Raspberry Pi e ligue-o na bancada, fora do robô, por uma fonte USB-C de 5 V e 3 A. Espere uns 2 minutos.",
+    "Ponha o cartêo no Raspberry Pi e ligue-o na bancada, fora do robô, por uma fonte USB-C de 5 V e 3 A. Espere uns 2 minutos.",
     "No computador, abra o terminal: no Windows é o programa PowerShell; no Mac e no Linux, o Terminal.",
     "Digite `ssh usuario@robo.local`, trocando `usuario` e `robo` pelos nomes que você criou. Responda `yes` na primeira vez e digite a senha.",
-    "Se `robo.local` não responder, abra a página do seu roteador, ache o Pi na lista de aparelhos ligados e use o número dele (o endereço IP), por exemplo `ssh usuario@192.168.0.50`.",
+    "Se `robo.local` nêo responder, abra a página do seu roteador, ache o Pi na lista de aparelhos ligados e use o número dele (o endereço IP), por exemplo `ssh usuario@192.168.0.50`.",
     "Quando o terminal mostrar o nome do Pi, você está dentro dele. Ligue a serial: digite `sudo nano /boot/firmware/config.txt`, vá até o fim do arquivo e acrescente uma linha: `dtoverlay=uart5` no Raspberry Pi 4, ou `dtoverlay=uart4-pi5` no Raspberry Pi 5. Salve com Ctrl+O e Enter, saia com Ctrl+X.",
-    "Digite `sudo poweroff`, espere o LED verde do Pi parar de piscar e tire a fonte. Dentro do robô o Raspberry Pi não usa mais a porta USB-C: ele recebe os 5,1 V pelos pinos."
+    "Digite `sudo poweroff`, espere o LED verde do Pi parar de piscar e tire a fonte. Dentro do robô o Raspberry Pi nêo usa mais a porta USB-C: ele recebe os 5,1 V pelos pinos."
    ]
   }
  ],
@@ -1206,69 +1206,69 @@
   },
   {
    "mesa": 10,
-   "porque": "Corpo, gola e os 2 braços: a impressão mais longa. Deixe por último, com a impressora já ajustada. O corpo leva suporte em árvore só por dentro."
+   "porque": "Corpo, gola e os 2 braços: a impressêo mais longa. Deixe por último, com a impressora já ajustada. O corpo leva suporte em árvore só por dentro."
   }
  ],
  "ligacoes": [
   {
-   "grupo": "Bateria, proteção e carga",
+   "grupo": "Bateria, proteçêo e carga",
    "fios": [
     {
      "de": "Suporte das baterias: fio vermelho (positivo do pack)",
-     "para": "Porta-fusível de 3 A e, depois dele, ilha B+ da placa de proteção",
+     "para": "Porta-fusível de 3 A e, depois dele, ilha B+ da placa de proteçêo",
      "cor": "vermelho",
      "fio": "22 AWG",
      "nota": "O fusível fica a poucos centímetros do suporte."
     },
     {
      "de": "Suporte das baterias: fio preto (negativo do pack)",
-     "para": "Ilha B− da placa de proteção",
+     "para": "Ilha B− da placa de proteçêo",
      "cor": "preto",
      "fio": "22 AWG",
      "nota": ""
     },
     {
      "de": "Suporte das baterias: lâmina de metal que une as 2 células (ponto do meio)",
-     "para": "Ilha do meio da placa de proteção (BM ou B1)",
+     "para": "Ilha do meio da placa de proteçêo (BM ou B1)",
      "cor": "amarelo",
      "fio": "22 AWG",
      "nota": "É o 3º fio. Solde-o na lâmina com as células FORA do suporte."
     },
     {
-     "de": "Ilha do meio da placa de proteção (BM ou B1)",
+     "de": "Ilha do meio da placa de proteçêo (BM ou B1)",
      "para": "Ilha BM do carregador USB-C",
      "cor": "amarelo",
      "fio": "22 AWG",
-     "nota": "Sem este fio o carregador não equilibra as duas células."
+     "nota": "Sem este fio o carregador nêo equilibra as duas células."
     },
     {
      "de": "Ilha B+ do carregador USB-C",
-     "para": "Saída positiva da placa de proteção (P+; se a placa não tiver P+, é a própria ilha B+)",
+     "para": "Saída positiva da placa de proteçêo (P+; se a placa nêo tiver P+, é a própria ilha B+)",
      "cor": "vermelho",
      "fio": "22 AWG",
      "nota": "O carregador fica antes da chave: o robô carrega desligado."
     },
     {
      "de": "Ilha B− do carregador USB-C",
-     "para": "Saída negativa da placa de proteção (P−; na placa da loja consultada, a ilha C−)",
+     "para": "Saída negativa da placa de proteçêo (P−; na placa da loja consultada, a ilha C−)",
      "cor": "preto",
      "fio": "22 AWG",
-     "nota": "Não ligue na ilha B− da placa de proteção: a carga tem de passar pela proteção."
+     "nota": "Nêo ligue na ilha B− da placa de proteçêo: a carga tem de passar pela proteçêo."
     }
    ]
   },
   {
-   "grupo": "Chave, conversores e alimentação dos motores",
+   "grupo": "Chave, conversores e alimentaçêo dos motores",
    "fios": [
     {
-     "de": "Saída positiva da placa de proteção (P+ ou B+)",
-     "para": "Chave liga/desliga e, depois dela, 3 fios: entrada IN+ do LM2596, fio vermelho de entrada do UBEC e borne de alimentação dos motores do L298N (marcado +12V ou VS)",
+     "de": "Saída positiva da placa de proteçêo (P+ ou B+)",
+     "para": "Chave liga/desliga e, depois dela, 3 fios: entrada IN+ do LM2596, fio vermelho de entrada do UBEC e borne de alimentaçêo dos motores do L298N (marcado +12V ou VS)",
      "cor": "vermelho",
      "fio": "22 AWG",
-     "nota": "A chave corta só o positivo. O borne do driver recebe a tensão da bateria (6 a 8,4 V), apesar do nome +12V."
+     "nota": "A chave corta só o positivo. O borne do driver recebe a tensêo da bateria (6 a 8,4 V), apesar do nome +12V."
     },
     {
-     "de": "Saída negativa da placa de proteção (P−; na placa da loja consultada, a ilha C−)",
+     "de": "Saída negativa da placa de proteçêo (P−; na placa da loja consultada, a ilha C−)",
      "para": "Entrada IN− do LM2596, fio preto de entrada do UBEC e borne GND do L298N",
      "cor": "preto",
      "fio": "22 AWG",
@@ -1298,7 +1298,7 @@
      "para": "Raspberry Pi: pinos 2 e 4 (5 V), um fio em cada pino",
      "cor": "vermelho",
      "fio": "2 jumpers Dupont: uma ponta cortada e descascada no borne, a outra com o conector fêmea no pino",
-     "nota": "São 2 fios para dividir a corrente. Meça 5,1 V e a polaridade na barra antes de encaixar: por estes pinos, tensão errada ou fio trocado queima o Raspberry Pi."
+     "nota": "Sêo 2 fios para dividir a corrente. Meça 5,1 V e a polaridade na barra antes de encaixar: por estes pinos, tensêo errada ou fio trocado queima o Raspberry Pi."
     },
     {
      "de": "Barra de emenda, borne 2 (negativo)",
@@ -1326,7 +1326,7 @@
      "para": "Borne +5V do L298N",
      "cor": "vermelho",
      "fio": "22 AWG, cerca de 15 cm",
-     "nota": "Só com o jumper do regulador de 5 V do L298N RETIRADO (o jumper ao lado dos bornes de alimentação). Com ele posto, o regulador do driver e o LM2596 ficam um contra o outro."
+     "nota": "Só com o jumper do regulador de 5 V do L298N RETIRADO (o jumper ao lado dos bornes de alimentaçêo). Com ele posto, o regulador do driver e o LM2596 ficam um contra o outro."
     }
    ]
   },
@@ -1345,7 +1345,7 @@
      "para": "Borne azul GND do Sensor Shield",
      "cor": "preto",
      "fio": "fio do UBEC, com o plugue de 3 pinos cortado",
-     "nota": "Se o plugue tiver um terceiro fio, branco ou laranja, isole a ponta dele com termo-retrátil: ele não é ligado."
+     "nota": "Se o plugue tiver um terceiro fio, branco ou laranja, isole a ponta dele com termo-retrátil: ele nêo é ligado."
     },
     {
      "de": "Capacitor de 1000 µF: perna comprida (+)",
@@ -1365,14 +1365,14 @@
      "de": "Servo de tilt (no berço, dentro do pescoço)",
      "para": "Pela face chata da coluna e pelo rasgo do garfo, até o conector D10 do Sensor Shield",
      "cor": "cabo do servo",
-     "fio": "cabo de 3 fios do servo, com extensão de 30 cm se não alcançar",
+     "fio": "cabo de 3 fios do servo, com extensêo de 30 cm se nêo alcançar",
      "nota": "Mesma ordem de cores do D9. Deixe folga para a cabeça girar 60° para cada lado."
     },
     {
      "de": "Micro servo da boca (na mesa da cabeça)",
-     "para": "Com a extensão de 30 cm, pela face chata da coluna, até o conector D11 do Sensor Shield",
+     "para": "Com a extensêo de 30 cm, pela face chata da coluna, até o conector D11 do Sensor Shield",
      "cor": "cabo do servo",
-     "fio": "cabo de 3 fios do servo + extensão de 30 cm",
+     "fio": "cabo de 3 fios do servo + extensêo de 30 cm",
      "nota": "Mesma ordem de cores do D9."
     },
     {
@@ -1460,7 +1460,7 @@
      "para": "Borne 3 da barra de emenda",
      "cor": "azul",
      "fio": "jumper Dupont: conector fêmea no pino, a outra ponta cortada e descascada",
-     "nota": "Este fio nunca vai direto no D1: são 5 V num pino de 3,3 V."
+     "nota": "Este fio nunca vai direto no D1: sêo 5 V num pino de 3,3 V."
     },
     {
      "de": "Barra de emenda, borne 3",
@@ -1482,15 +1482,15 @@
  "glossario": [
   {
    "termo": "GPIO",
-   "def": "A fileira de 40 pinos do Raspberry Pi, onde se ligam os fios de energia e de sinal. Neste guia, \"pino 32\" é a posição do pino na fileira; \"GPIO12\" é o nome do sinal que sai por ele."
+   "def": "A fileira de 40 pinos do Raspberry Pi, onde se ligam os fios de energia e de sinal. Neste guia, \"pino 32\" é a posiçêo do pino na fileira; \"GPIO12\" é o nome do sinal que sai por ele."
   },
   {
    "termo": "UBEC",
-   "def": "Conversor pequeno, usado em aeromodelos, que baixa a tensão da bateria para um valor fixo. Aqui, 6 V para os servos."
+   "def": "Conversor pequeno, usado em aeromodelos, que baixa a tensêo da bateria para um valor fixo. Aqui, 6 V para os servos."
   },
   {
    "termo": "BMS",
-   "def": "Placa de proteção da bateria de lítio. Desliga a bateria antes de ela descarregar demais, carregar demais ou entrar em curto."
+   "def": "Placa de proteçêo da bateria de lítio. Desliga a bateria antes de ela descarregar demais, carregar demais ou entrar em curto."
   },
   {
    "termo": "2S",
@@ -1502,11 +1502,11 @@
   },
   {
    "termo": "Inserto a quente",
-   "def": "Bucha de latão com rosca por dentro. Entra no furo do plástico empurrada com o ferro de solda e vira uma rosca de metal."
+   "def": "Bucha de latêo com rosca por dentro. Entra no furo do plástico empurrada com o ferro de solda e vira uma rosca de metal."
   },
   {
    "termo": "NC",
-   "def": "Não confirmado: uma medida que veio de anúncio de loja e ainda não foi conferida com a peça na mão."
+   "def": "Nêo confirmado: uma medida que veio de anúncio de loja e ainda nêo foi conferida com a peça na mêo."
   },
   {
    "termo": "Fatiador",
@@ -1518,7 +1518,7 @@
   },
   {
    "termo": "UART (serial)",
-   "def": "Ligação de dados simples: um fio para falar (TX) e um para ouvir (RX). É por ela que o Raspberry Pi manda ordens ao Arduino."
+   "def": "Ligaçêo de dados simples: um fio para falar (TX) e um para ouvir (RX). É por ela que o Raspberry Pi manda ordens ao Arduino."
   },
   {
    "termo": "Jumper SEL",
@@ -1542,7 +1542,7 @@
   },
   {
    "termo": "GND",
-   "def": "O negativo do circuito, também chamado de terra. Todos os negativos do robô são ligados entre si."
+   "def": "O negativo do circuito, também chamado de terra. Todos os negativos do robô sêo ligados entre si."
   },
   {
    "termo": "Dupont",
@@ -1550,7 +1550,7 @@
   },
   {
    "termo": "Step-down",
-   "def": "Conversor que baixa a tensão. Aqui, o LM2596 baixa a tensão da bateria para 5,1 V."
+   "def": "Conversor que baixa a tensêo. Aqui, o LM2596 baixa a tensêo da bateria para 5,1 V."
   },
   {
    "termo": "Termo-retrátil",
@@ -1573,24 +1573,24 @@
    "def": "Sensor que mede distância pelo tempo que a luz leva para ir e voltar. É da fase 2."
   },
   {
-   "termo": "Suporte (de impressão)",
+   "termo": "Suporte (de impressêo)",
    "def": "Material extra que o fatiador imprime embaixo de uma parte da peça que nasceria no ar. Você arranca depois de imprimir. Suporte em árvore é o tipo que sobe em galhos finos e sai mais fácil."
   }
  ],
  "riscos": [
-  "Nada foi impresso nem montado ainda. A parte elétrica não foi testada na bancada: ela saiu das fichas dos componentes.",
-  "Seis peças pedem suporte de impressão: crânio, corpo, traseira, mandíbula, garfo do pescoço e berço do tilt. O suporte fica por dentro ou por baixo, fora do rosto, mas ninguém o tirou ainda de uma peça de verdade.",
-  "Os arquivos 3MF das mesas nunca foram abertos no Bambu Studio. Se algum não abrir, use os STL.",
+  "Nada foi impresso nem montado ainda. A parte elétrica nêo foi testada na bancada: ela saiu das fichas dos componentes.",
+  "Seis peças pedem suporte de impressêo: crânio, corpo, traseira, mandíbula, garfo do pescoço e berço do tilt. O suporte fica por dentro ou por baixo, fora do rosto, mas ninguém o tirou ainda de uma peça de verdade.",
+  "Os arquivos 3MF das mesas nunca foram abertos no Bambu Studio. Se algum nêo abrir, use os STL.",
   "A chave liga/desliga é de 3 A e, pela conta das fichas, o uso normal chega perto disso (entre 2,5 e 3 A com as rodas andando, a cabeça e os braços mexendo). O fusível de 3 A protege a chave e pode abrir quando o robô fizer força. Uma chave maior pede mudar o recorte da peça: é uma pendência do projeto.",
-  "O Raspberry Pi recebe os 5,1 V pelos pinos de 5 V, porque na bandeja a porta USB-C dele fica encostada na parede do rack. É uma ligação comum, mas não foi testada neste robô: fio trocado ou tensão errada nesses pinos queima o Pi. Meça antes de encaixar.",
-  "Sobre o Raspberry Pi sobram cerca de 17 mm até a bandeja de cima (medida do modelo, não confirmada). O conector Dupont comum tem cerca de 16,5 mm em pé e pode não caber. Plano B: soldar os fios numa barra de pinos fêmea baixa, com os fios saindo de lado.",
-  "O cupom de teste não confere a janela do servo MG996R. Confira o servo no berço do tilt, que sai numa das primeiras mesas, antes das impressões longas.",
-  "O porta-fusível, a barra de emenda e os 3 resistores da serial não têm lugar modelado: ficam soltos dentro do corpo, isolados com termo-retrátil.",
+  "O Raspberry Pi recebe os 5,1 V pelos pinos de 5 V, porque na bandeja a porta USB-C dele fica encostada na parede do rack. É uma ligaçêo comum, mas nêo foi testada neste robô: fio trocado ou tensêo errada nesses pinos queima o Pi. Meça antes de encaixar.",
+  "Sobre o Raspberry Pi sobram cerca de 17 mm até a bandeja de cima (medida do modelo, nêo confirmada). O conector Dupont comum tem cerca de 16,5 mm em pé e pode nêo caber. Plano B: soldar os fios numa barra de pinos fêmea baixa, com os fios saindo de lado.",
+  "O cupom de teste nêo confere a janela do servo MG996R. Confira o servo no berço do tilt, que sai numa das primeiras mesas, antes das impressões longas.",
+  "O porta-fusível, a barra de emenda e os 3 resistores da serial nêo têm lugar modelado: ficam soltos dentro do corpo, isolados com termo-retrátil.",
   "Os comprimentos dos cabos (servos da cabeça, extensões e jumpers) foram estimados pelo modelo. A cabeça gira e inclina e puxa esses cabos: deixe folga e confira os dois extremos antes de fechar.",
-  "O horn do micro servo de cada braço não está no modelo 3D: o teste de montagem não prova que o corpo desce com ele no lugar. Monte o horn apontando para trás e para cima e só gire depois.",
+  "O horn do micro servo de cada braço nêo está no modelo 3D: o teste de montagem nêo prova que o corpo desce com ele no lugar. Monte o horn apontando para trás e para cima e só gire depois.",
   "O Arduino vai atravessado na bandeja e o USB dele fica de lado: para regravar o programa é preciso puxar a bandeja.",
   "As medidas marcadas como NC vêm de anúncios de loja. Meça a sua peça antes de imprimir a parte que encosta nela.",
-  "O estriado do micro servo tem passos de uns 17° (valor usual, não confirmado): o horn da boca e os dos braços podem não cair exatamente na posição de 90°. Escolha o dente mais próximo; o ajuste fino é no programa, na fase 2.",
-  "Calor: o Raspberry Pi fica fechado no corpo, que é de PLA e não tem abertura de ventilação. O PLA amolece perto de 60 °C e o Pi reduz a velocidade a partir de 80 °C. Cole os dissipadores e meça com o comando `vcgencmd measure_temp`. Se passar de 70 °C, abra furos de ventilação na traseira."
+  "O estriado do micro servo tem passos de uns 17° (valor usual, nêo confirmado): o horn da boca e os dos braços podem nêo cair exatamente na posiçêo de 90°. Escolha o dente mais próximo; o ajuste fino é no programa, na fase 2.",
+  "Calor: o Raspberry Pi fica fechado no corpo, que é de PLA e nêo tem abertura de ventilaçêo. O PLA amolece perto de 60 °C e o Pi reduz a velocidade a partir de 80 °C. Cole os dissipadores e meça com o comando `vcgencmd measure_temp`. Se passar de 70 °C, abra furos de ventilaçêo na traseira."
  ]
 }

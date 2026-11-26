@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Imprimibilidade (FDM) de uma peça, medida no STL JÁ na orientação de impressão (Z para cima, mesa em Z=0).
+"""Imprimibilidade (FDM) de uma peça, medida no STL JÁ na orientaçêo de impressêo (Z para cima, mesa em Z=0).
 
 Responde: esta peça imprime SEM suporte? Quanto de área fica sem apoio, e ONDE?
 
@@ -7,8 +7,8 @@ Uso:
   .venv/bin/python comum/cad/comum/imprimibilidade.py --autoteste           # sólidos de gabarito (resposta conhecida)
   .venv/bin/python comum/cad/comum/imprimibilidade.py dino                  # tabela de todas as peças do modelo
   .venv/bin/python comum/cad/comum/imprimibilidade.py dino cranio           # uma peça só, com a lista de regiões
-  .venv/bin/python comum/cad/comum/imprimibilidade.py caminho/peca.stl      # STL avulso (já na orientação de impressão)
-      --girar x,180        gira a peça antes (experimentar outra orientação); reassenta em Z=0
+  .venv/bin/python comum/cad/comum/imprimibilidade.py caminho/peca.stl      # STL avulso (já na orientaçêo de impressêo)
+      --girar x,180        gira a peça antes (experimentar outra orientaçêo); reassenta em Z=0
       --mapa [PASTA]       grava o mapa de balanços: <peça>.ply (cor por face) + <peça>.png (Blender, pela fila-vaga)
       --md ARQUIVO         grava o diagnóstico em markdown (tabela por peça + onde está o problema)
       --json               despeja os números em JSON
@@ -16,33 +16,33 @@ Uso:
 Como o cálculo funciona (tudo em mm, limites em comum/cad/parametros.py › IMPRESSAO_LIMITES):
 
 1. BALANÇO = face virada para baixo cujo ângulo com a VERTICAL passa de `angulo_max` (45°; parede vertical = 0°,
-   teto horizontal = 90°). Há 1° de tolerância (`tol_angulo`) para um chanfro de 45° exato não ser acusado por
+   teto horizontal = 90°). Há 1° de tolerância (`tol_angulo`) para um chanfro de 45° exato nêo ser acusado por
    arredondamento do STL (float32).
-2. MESA = face virada para baixo com os 3 vértices em |z| < `z_mesa` (0,3 mm): é a 1ª camada, não é balanço.
-3. As faces em balanço são agrupadas em REGIÕES (faces vizinhas por aresta). Região com menos de `fragmento_mm2`
-   (4 mm² ≈ um quadrado de 2 x 2 mm, 5 filetes de 0,42) é FRAGMENTO: o próprio filete atravessa, não conta.
-4. Em cada região, a borda é classificada aresta por aresta:
+2. MESA = face virada para baixo com os 3 vértices em |z| < `z_mesa` (0,3 mm): é a 1ª camada, nêo é balanço.
+3. As faces em balanço sêo agrupadas em REGIÕES (faces vizinhas por aresta). Regiêo com menos de `fragmento_mm2`
+   (4 mm² ≈ um quadrado de 2 x 2 mm, 5 filetes de 0,42) é FRAGMENTO: o próprio filete atravessa, nêo conta.
+4. Em cada regiêo, a borda é classificada aresta por aresta:
      APOIO  = do outro lado da aresta a superfície DESCE (parede, arco) ou é a mesa: a camada nasce em cima de
               material já impresso;
      LIVRE  = do outro lado a superfície sobe ou segue de lado (ponta do balanço).
-   A região é amostrada por área (subdivisão determinística dos triângulos, sem sorteio) e, de cada amostra, saem
-   raios horizontais em 12 direções + os 2 eixos principais da região. Para cada amostra:
-     vão    = menor corda que termina em APOIO nas DUAS pontas (se existir);
+   A regiêo é amostrada por área (subdivisêo determinística dos triângulos, sem sorteio) e, de cada amostra, saem
+   raios horizontais em 12 direções + os 2 eixos principais da regiêo. Para cada amostra:
+     vêo    = menor corda que termina em APOIO nas DUAS pontas (se existir);
      fundo  = distância até a aresta de apoio mais próxima.
 5. Classe de cada amostra (a área é somada pelo peso da amostra):
-     furo         vão ≤ `furo_max` (6 mm): teto de furo horizontal até ~Ø8 mm, rasgo estreito → imprime sem suporte;
+     furo         vêo ≤ `furo_max` (6 mm): teto de furo horizontal até ~Ø8 mm, rasgo estreito → imprime sem suporte;
      beira        fundo ≤ `balanco_curto` (1 mm ≈ 2 filetes): a borda do balanço ainda se apoia no vizinho;
-     ponte        região PLANA (horizontal), apoiada nas duas pontas, vão ≤ `ponte_max` (20 mm) → imprime;
-     ponte longa  idem com vão > `ponte_max`                                   → SEM APOIO
-     teto         região curva/inclinada apoiada dos dois lados, vão > 6 mm (cúpula, arco, furo grande) → SEM APOIO
-     balanço livre  sem apoio nas duas pontas em nenhuma direção (aba, prateleira, rampa > 45°)        → SEM APOIO
-   "Plana" é decidido pela MAIORIA da área da região (um filete na ponta de uma ponte não a transforma em teto).
-6. INÍCIO NO AR: o ângulo sozinho não vê uma ponta de paredes íngremes que nasce no ar (cone de bico para baixo).
-   Mínimos locais de Z acima da mesa, com normal para baixo e saliência ≥ `inicio_no_ar_mm`, são contados à parte.
+     ponte        regiêo PLANA (horizontal), apoiada nas duas pontas, vêo ≤ `ponte_max` (20 mm) → imprime;
+     ponte longa  idem com vêo > `ponte_max`                                   → SEM APOIO
+     teto         regiêo curva/inclinada apoiada dos dois lados, vêo > 6 mm (cúpula, arco, furo grande) → SEM APOIO
+     balanço livre  sem apoio nas duas pontas em nenhuma direçêo (aba, prateleira, rampa > 45°)        → SEM APOIO
+   "Plana" é decidido pela MAIORIA da área da regiêo (um filete na ponta de uma ponte nêo a transforma em teto).
+6. INÍCIO NO AR: o ângulo sozinho nêo vê uma ponta de paredes íngremes que nasce no ar (cone de bico para baixo).
+   Mínimos locais de Z acima da mesa, com normal para baixo e saliência ≥ `inicio_no_ar_mm`, sêo contados à parte.
 7. VEREDITO: precisa de suporte se  área sem apoio > max(`area_max_mm2`, `area_max_pct` % da área total)
-   ou se houver início no ar. Peça declarada "não" em `Peca.suporte` que precisa de suporte = REPROVADA.
+   ou se houver início no ar. Peça declarada "nêo" em `Peca.suporte` que precisa de suporte = REPROVADA.
 
-Limitações conhecidas: é geometria, não fatiador (não vê refrigeração, material, velocidade); regiões são
+Limitações conhecidas: é geometria, nêo fatiador (nêo vê refrigeraçêo, material, velocidade); regiões sêo
 projetadas no plano XY (teto muito dobrado sobre si mesmo é raro, mas mediria errado); a "saliência" do início no ar
 é medida ao longo da superfície.
 """
@@ -53,7 +53,7 @@ from pathlib import Path
 
 _CODIGO = Path(__file__).resolve().parents[2]     # comum/ = raiz de import do pacote `cad`
 if __name__ == "__main__" and sys.path and Path(sys.path[0] or ".").resolve() == Path(__file__).resolve().parent:
-    sys.path.pop(0)                       # rodando como script: comum/cad/comum não deve virar raiz de import
+    sys.path.pop(0)                       # rodando como script: comum/cad/comum nêo deve virar raiz de import
 if str(_CODIGO) not in sys.path:
     sys.path.insert(0, str(_CODIGO))
 
@@ -89,9 +89,9 @@ COR = {NORMAL: (176, 178, 186), MESA: (60, 110, 215), FRAG: (245, 205, 40), FURO
        PONTE: (245, 205, 40), BEIRA: (245, 205, 40), PONTE_LONGA: (225, 30, 30), BALANCO: (225, 30, 30),
        TETO: (225, 30, 30)}
 
-PASSO_AMOSTRA = 2.0     # mm: lado alvo da subdivisão dos triângulos grandes
-N_SUB_MAX = 24          # subdivisão máxima por aresta de um triângulo
-N_AMOSTRAS_MAX = 2500   # por região
+PASSO_AMOSTRA = 2.0     # mm: lado alvo da subdivisêo dos triângulos grandes
+N_SUB_MAX = 24          # subdivisêo máxima por aresta de um triângulo
+N_AMOSTRAS_MAX = 2500   # por regiêo
 N_DIRECOES = 12         # raios de 15 em 15 graus
 COS_PLANO = math.cos(math.radians(10.0))   # face "plana" = até 10° da horizontal
 
@@ -143,7 +143,7 @@ def _amostrar(tri: np.ndarray, area: np.ndarray, nz: np.ndarray):
 
 def _raios(p2, a2, b2, apoio, dirs):
     """De cada ponto p2 (S,2), raios nas direções dirs (K,2), nos dois sentidos, contra os segmentos a2-b2 (E,2).
-    Devolve vão (S,) = menor corda com APOIO nas duas pontas (inf se não há)."""
+    Devolve vêo (S,) = menor corda com APOIO nas duas pontas (inf se nêo há)."""
     S, E = len(p2), len(a2)
     vao = np.full(S, np.inf)
     if E == 0 or S == 0:
@@ -170,7 +170,7 @@ def _raios(p2, a2, b2, apoio, dirs):
 
 
 def _dist_segmentos(p2, a2, b2):
-    """Distância de cada ponto (S,2) ao segmento mais próximo (E,2); inf se não há segmentos."""
+    """Distância de cada ponto (S,2) ao segmento mais próximo (E,2); inf se nêo há segmentos."""
     if len(a2) == 0:
         return np.full(len(p2), np.inf)
     e = b2 - a2
@@ -251,7 +251,7 @@ def _calcular(tm: trimesh.Trimesh, lim: NS):
     soma = {c: 0.0 for c in NOME_CLASSE}
     soma[MESA] = float(A[mesa].sum())
     regioes, pontes_longas = [], []
-    am_p, am_c = [], []                                  # amostras (posição 3D, classe) para o mapa
+    am_p, am_c = [], []                                  # amostras (posiçêo 3D, classe) para o mapa
     maior_ponte = 0.0
     maior_balanco = 0.0
     classe_face = np.zeros(len(F), np.int8)
@@ -281,7 +281,7 @@ def _calcular(tm: trimesh.Trimesh, lim: NS):
         t = vc - (va + vb) / 2
         u = t - (t * ed).sum(axis=1, keepdims=True) * ed                    # para onde a face de fora se afasta da aresta
         desce = u[:, 2] < -0.2 * np.maximum(np.linalg.norm(u, axis=1), 1e-12)
-        cunha = convexa[bd] & (angulo[bd] > 0.35)                           # quina convexa viva: é ponta, não parede
+        cunha = convexa[bd] & (angulo[bd] > 0.35)                           # quina convexa viva: é ponta, nêo parede
         apoio_bd = mesa[f_out] | (desce & ~cunha)
         rot_bd = rot[f_in]
         ordem_bd = np.argsort(rot_bd, kind="stable")
@@ -309,7 +309,7 @@ def _calcular(tm: trimesh.Trimesh, lim: NS):
             a2, b2, ap = va[ib][:, :2], vb[ib][:, :2], apoio_bd[ib]
             pts, pesos, nzs = _amostrar(V[F[fi]], A[fi], N[fi, 2])
             p2 = pts[:, :2]
-            # direções: 12 fixas + eixos principais da região (ponte estreita em diagonal)
+            # direções: 12 fixas + eixos principais da regiêo (ponte estreita em diagonal)
             c = p2 - np.average(p2, axis=0, weights=pesos)
             cov = (c * pesos[:, None]).T @ c
             _, vec = np.linalg.eigh(cov)
@@ -357,7 +357,7 @@ def _calcular(tm: trimesh.Trimesh, lim: NS):
                 if mf.any():
                     reg["fundo_mm"] = round(float(fundo[mf].max()), 1)
                 if not ap.any():
-                    reg["sem_ancora"] = True         # nenhuma aresta de apoio: a região inteira nasce no ar
+                    reg["sem_ancora"] = True         # nenhuma aresta de apoio: a regiêo inteira nasce no ar
                 regioes.append(reg)
                 ml = cls == PONTE_LONGA
                 if ml.any() and float(pesos[ml].sum()) >= 1.0:
@@ -365,7 +365,7 @@ def _calcular(tm: trimesh.Trimesh, lim: NS):
                     pontes_longas.append({"vao_mm": round(float(vao[ml].max()), 1), "area_mm2": round(float(pesos[ml].sum()), 1),
                                           "caixa": [[round(float(x), 1) for x in pl], [round(float(x), 1) for x in ph]]})
 
-    # ---- inícios no ar que o ângulo não pegou (ponta de paredes íngremes)
+    # ---- inícios no ar que o ângulo nêo pegou (ponta de paredes íngremes)
     inicios = []
     for ini in _inicios_no_ar(tm, lim):
         v = ini.pop("_v")
@@ -410,7 +410,7 @@ def _calcular(tm: trimesh.Trimesh, lim: NS):
 
 
 def analisar(tm: trimesh.Trimesh, lim: NS | None = None) -> dict:
-    """Números de imprimibilidade de UMA peça (malha na orientação de impressão, mesa em Z=0)."""
+    """Números de imprimibilidade de UMA peça (malha na orientaçêo de impressêo, mesa em Z=0)."""
     return _calcular(tm, lim or limites())[0]
 
 
@@ -425,21 +425,21 @@ def girar(tm: trimesh.Trimesh, eixo: str, graus: float) -> trimesh.Trimesh:
 
 
 def declarada_sem_suporte(suporte: str) -> bool:
-    return str(suporte).strip().lower().startswith(("não", "nao"))
+    return str(suporte).strip().lower().startswith(("nêo", "nao"))
 
 
 def veredito(dados: dict, suporte: str) -> str:
     if declarada_sem_suporte(suporte):
         return "REPROVADA" if dados["precisa_suporte"] else "ok sem suporte"
-    return "precisa de suporte (declarado)" if dados["precisa_suporte"] else "ok (declarou suporte; o cálculo não vê necessidade)"
+    return "precisa de suporte (declarado)" if dados["precisa_suporte"] else "ok (declarou suporte; o cálculo nêo vê necessidade)"
 
 
 def onde(dados: dict, n: int = 3) -> str:
-    """Texto curto: onde está a área sem apoio (caixas na orientação de impressão)."""
+    """Texto curto: onde está a área sem apoio (caixas na orientaçêo de impressêo)."""
     partes = []
     for r in dados["regioes"][:n]:
         (x0, y0, z0), (x1, y1, z1) = r["caixa"]
-        extra = f", vão {r['vao_mm']:.0f}" if "vao_mm" in r else (f", fundo {r['fundo_mm']:.0f}" if "fundo_mm" in r else "")
+        extra = f", vêo {r['vao_mm']:.0f}" if "vao_mm" in r else (f", fundo {r['fundo_mm']:.0f}" if "fundo_mm" in r else "")
         if r.get("sem_ancora"):
             extra += ", nasce no ar"
         partes.append(f"{r['tipo']} {r['area_mm2']:.0f} mm² em x {x0:.0f}..{x1:.0f}, y {y0:.0f}..{y1:.0f}, z {z0:.0f}..{z1:.0f}{extra}")
@@ -451,7 +451,7 @@ def onde(dados: dict, n: int = 3) -> str:
 
 
 def caixa_na_montagem(caixa, matriz) -> list:
-    """Caixa (orientação de impressão) → caixa envolvente na posição de MONTAGEM (matriz = para_montagem[0])."""
+    """Caixa (orientaçêo de impressêo) → caixa envolvente na posiçêo de MONTAGEM (matriz = para_montagem[0])."""
     (x0, y0, z0), (x1, y1, z1) = caixa
     cantos = np.array([[x, y, z, 1.0] for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
     q = (np.asarray(matriz, float) @ cantos.T).T[:, :3]
@@ -462,7 +462,7 @@ def caixa_na_montagem(caixa, matriz) -> list:
 def exportar_mapa(tm: trimesh.Trimesh, caminho, lim: NS | None = None) -> dict:
     """Grava a malha com COR POR FACE (PLY; .glb também funciona): vermelho = sem apoio, amarelo = balanço
     tolerado (furo, ponte curta, beira, fragmento), azul = na mesa, cinza = resto. Devolve os números da peça.
-    Faces grandes em balanço são subdivididas (3 mm) para a cor acompanhar a classe de cada trecho."""
+    Faces grandes em balanço sêo subdivididas (3 mm) para a cor acompanhar a classe de cada trecho."""
     dados, it = _calcular(tm, lim or limites())
     tm = it.tm
     V, F = np.asarray(tm.vertices, float), np.asarray(tm.faces)
@@ -484,7 +484,7 @@ def exportar_mapa(tm: trimesh.Trimesh, caminho, lim: NS | None = None) -> dict:
     rgba = np.column_stack([cores, np.full(len(cores), 255, np.uint8)])
     caminho = Path(caminho)
     caminho.parent.mkdir(parents=True, exist_ok=True)
-    if caminho.suffix.lower() == ".ply":                 # cor por vértice com vértices não compartilhados = cor por face
+    if caminho.suffix.lower() == ".ply":                 # cor por vértice com vértices nêo compartilhados = cor por face
         m.visual.vertex_colors = np.repeat(rgba, 3, axis=0)
     else:
         m.visual.face_colors = rgba
@@ -493,7 +493,7 @@ def exportar_mapa(tm: trimesh.Trimesh, caminho, lim: NS | None = None) -> dict:
 
 
 def render_mapa(ply, png, titulo: str = "", linhas: list | None = None, res: int = 620, amostras: int = 24) -> bool:
-    """Renderiza o PLY do mapa em 3 vistas (2 por BAIXO, onde estão as faces sem apoio, + 1 por cima) e monta um PNG
+    """Renderiza o PLY do mapa em 3 vistas (2 por BAIXO, onde estêo as faces sem apoio, + 1 por cima) e monta um PNG
     com título e legenda. Usa o Blender pela fila de render (~/projetos/wifi/scripts/fila-vaga), se ela existir."""
     from PIL import Image, ImageDraw, ImageFont
 
@@ -559,12 +559,12 @@ def _carrega(caminho: Path) -> trimesh.Trimesh:
         except Exception as ex:                            # noqa: BLE001
             erro = ex
         time.sleep(1.0)
-    raise RuntimeError(f"não consegui ler {caminho}: {erro}")
+    raise RuntimeError(f"nêo consegui ler {caminho}: {erro}")
 
 
 def analisar_pecas(pecas_json: list, malhas: dict | None = None, base: Path | None = None, lim: NS | None = None) -> dict:
     """Roda a análise em todas as peças de um montagem.json. `malhas` = {nome: trimesh} já carregadas (opcional).
-    Devolve {nome: dados}, com `suporte`, `veredito`, `onde` e os campos de impressão declarados na peça."""
+    Devolve {nome: dados}, com `suporte`, `veredito`, `onde` e os campos de impressêo declarados na peça."""
     lim = lim or limites()
     res = {}
     for p in pecas_json:
@@ -575,14 +575,14 @@ def analisar_pecas(pecas_json: list, malhas: dict | None = None, base: Path | No
                 tm = _carrega(Path(base) / p["arquivo"])
             d = analisar(tm, lim)
         except Exception as ex:                            # noqa: BLE001
-            res[nome] = {"erro": f"{type(ex).__name__}: {ex}", "suporte": p.get("suporte", "não"), "veredito": "ERRO",
+            res[nome] = {"erro": f"{type(ex).__name__}: {ex}", "suporte": p.get("suporte", "nêo"), "veredito": "ERRO",
                          "precisa_suporte": True, "sem_apoio_mm2": 0.0, "sem_apoio_pct": 0.0, "maior_ponte_mm": 0.0}
             continue
         mats = p.get("para_montagem") or []
         if mats:
             for r in d["regioes"]:
                 r["caixa_montagem"] = caixa_na_montagem(r["caixa"], mats[0])
-        d["suporte"] = p.get("suporte", "não")
+        d["suporte"] = p.get("suporte", "nêo")
         d["veredito"] = veredito(d, d["suporte"])
         d["onde"] = onde(d)
         d["material"] = p.get("material", "")
@@ -596,7 +596,7 @@ def analisar_pecas(pecas_json: list, malhas: dict | None = None, base: Path | No
 
 def teste_imprimibilidade(pecas_json: list, malhas: dict | None = None, base: Path | None = None):
     """Teste 10 do verificador. Devolve (ok, texto, dados_por_peça).
-    FALHA se alguma peça declarada SEM suporte (`suporte` começa com "não") precisa de suporte pelo cálculo."""
+    FALHA se alguma peça declarada SEM suporte (`suporte` começa com "nêo") precisa de suporte pelo cálculo."""
     lim = limites()
     dados = analisar_pecas(pecas_json, malhas, base, lim)
     reprov = sorted((n for n, d in dados.items() if d["veredito"] in ("REPROVADA", "ERRO")), key=lambda n: -dados[n]["sem_apoio_mm2"])
@@ -645,8 +645,8 @@ def teste_negativo(pecas_json: list, malhas: dict | None, dados: dict, base: Pat
             break
     ok = tent[-1]["acusou"]
     u = tent[-1]
-    txt = (f"'{nome}' na orientação declarada: {antes['sem_apoio_mm2']:.0f} mm² sem apoio (limite {antes['limite_mm2']:.0f}); girada {u['giro']} → "
-           f"{u['sem_apoio_mm2']:.0f} mm² = {u['sem_apoio_pct']:.1f} % " + ("(acusou; tem que acusar)" if ok else "(NÃO acusou)")
+    txt = (f"'{nome}' na orientaçêo declarada: {antes['sem_apoio_mm2']:.0f} mm² sem apoio (limite {antes['limite_mm2']:.0f}); girada {u['giro']} → "
+           f"{u['sem_apoio_mm2']:.0f} mm² = {u['sem_apoio_pct']:.1f} % " + ("(acusou; tem que acusar)" if ok else "(NêO acusou)")
            + (f"; giros tentados antes sem acusar: {', '.join(t['giro'] for t in tent[:-1])}" if len(tent) > 1 else ""))
     return ok, txt, {"peca": nome, "antes_mm2": antes["sem_apoio_mm2"], "tentativas": tent}
 
@@ -672,7 +672,7 @@ def _gabaritos():
     def cil_y(d, comp, pos, n=48):       # cilindro com eixo em Y
         return Manifold.cylinder(comp, d / 2, d / 2, n).rotate([-90, 0, 0]).translate(list(pos))
 
-    def perfil_y(pts, comp, y0=0.0):     # extrusão ao longo de Y de um polígono (x, z)
+    def perfil_y(pts, comp, y0=0.0):     # extrusêo ao longo de Y de um polígono (x, z)
         sinal = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
         pts = pts if sinal > 0 else pts[::-1]            # CrossSection descarta polígono em sentido horário
         return CrossSection([[(x, z) for (x, z) in pts]]).extrude(comp).rotate([90, 0, 0]).translate([0, y0 + comp, 0])
@@ -691,7 +691,7 @@ def _gabaritos():
     # ponte de 16 mm com filete R3 nas duas pontas (canto entre pilar e tabuleiro)
     fil = (cx(3, 20, 3, (10, 0, 12)) - cil_y(6, 20, (13, 0, 12))) + (cx(3, 20, 3, (23, 0, 12)) - cil_y(6, 20, (23, 0, 12)))
     g.append(("ponte de 16 mm com filete R3 nas pontas", ponte(16, fil), False, None))
-    # ponte de 30 mm com mão-francesa de 45° exatos de 6 mm em cada ponta → teto plano de 18 mm
+    # ponte de 30 mm com mêo-francesa de 45° exatos de 6 mm em cada ponta → teto plano de 18 mm
     ch = perfil_y([(10, 15), (16, 15), (10, 9)], 20) + perfil_y([(40, 15), (40, 9), (34, 15)], 20)
     g.append(("ponte de 30 mm com chanfro de 45° (teto de 18 mm)", ponte(30, ch), False, lambda d: 17 < d["maior_ponte_mm"] < 19.5))
     bloco = cx(24, 10, 24)
@@ -759,15 +759,15 @@ def diagnostico_md(modelos: list, saida: Path, raiz_pecas: Path | None = None) -
         resumo[m] = dados
     L = ["# Imprimibilidade — estado ANTES das correções", "",
          f"Gerado em {time.strftime('%d/%m/%Y %H:%M')} por `comum/cad/comum/imprimibilidade.py --md` sobre os STL de `projetos/<robô>/stl/` "
-         "(orientação de impressão declarada em cada peça).", "",
+         "(orientaçêo de impressêo declarada em cada peça).", "",
          f"Limites (`comum/cad/parametros.py › IMPRESSAO_LIMITES`): balanço > {lim.angulo_max:.0f}° da vertical (+{lim.tol_angulo:.0f}° de tolerância); "
-         f"mesa = |z| < {lim.z_mesa} mm; ponte plana até {lim.ponte_max:.0f} mm; teto de furo/rasgo até {lim.furo_max:.0f} mm de vão; "
-         f"beira até {lim.balanco_curto:.0f} mm; região < {lim.fragmento_mm2:.0f} mm² ignorada; "
+         f"mesa = |z| < {lim.z_mesa} mm; ponte plana até {lim.ponte_max:.0f} mm; teto de furo/rasgo até {lim.furo_max:.0f} mm de vêo; "
+         f"beira até {lim.balanco_curto:.0f} mm; regiêo < {lim.fragmento_mm2:.0f} mm² ignorada; "
          f"**precisa de suporte se a área sem apoio > max({lim.area_max_mm2:.0f} mm², {lim.area_max_pct} % da área da peça) ou se algo nasce no ar**.", "",
          "Veredito: **REPROVADA** = declarada sem suporte, mas o cálculo diz que precisa (é a lista de trabalho); "
          "*precisa de suporte (declarado)* = coerente, mas a ordem 9 pede reduzir; *ok sem suporte* = passa.", "",
-         "Coluna \"onde\": caixas em mm na ORIENTAÇÃO DE IMPRESSÃO (X, Y da mesa; Z = altura na mesa). "
-         "A caixa na posição de montagem está em `projetos/<robô>/verificacao.json › imprimibilidade › <peça> › regioes › caixa_montagem`.", ""]
+         "Coluna \"onde\": caixas em mm na ORIENTAÇêO DE IMPRESSêO (X, Y da mesa; Z = altura na mesa). "
+         "A caixa na posiçêo de montagem está em `projetos/<robô>/verificacao.json › imprimibilidade › <peça> › regioes › caixa_montagem`.", ""]
     todas = []
     for (m, titulo, linhas, hora) in blocos:
         L += [f"## {m} — {titulo} (peças só deste modelo; STL lidos às {hora})", "",
@@ -833,7 +833,7 @@ def _principal(argv):
               f"{r['com_suporte']} com suporte declarado e necessário, {r['folga']} com suporte declarado sem necessidade")
         return 0
     if args[0].lower().endswith(".stl"):
-        itens = [(Path(args[0]).stem, _carrega(Path(args[0])), "não")]
+        itens = [(Path(args[0]).stem, _carrega(Path(args[0])), "nêo")]
     else:
         base, mj = carregar_modelo(args[0])
         quais = args[1:] or [p["nome"] for p in mj["pecas"]]
@@ -841,9 +841,9 @@ def _principal(argv):
         for n in quais:
             p = next((q for q in mj["pecas"] if q["nome"] == n), None)
             if p is None:
-                print(f"peça '{n}' não existe em {args[0]}; há: {', '.join(q['nome'] for q in mj['pecas'])}")
+                print(f"peça '{n}' nêo existe em {args[0]}; há: {', '.join(q['nome'] for q in mj['pecas'])}")
                 return 2
-            itens.append((f"{args[0]}-{n}", _carrega(base / p["arquivo"]), p.get("suporte", "não")))
+            itens.append((f"{args[0]}-{n}", _carrega(base / p["arquivo"]), p.get("suporte", "nêo")))
     saida_json = {}
     detalhe = len(itens) <= 3
     if not detalhe:
@@ -867,7 +867,7 @@ def _principal(argv):
             print(f"   SEM APOIO: {d['sem_apoio_mm2']:.0f} mm² = {d['sem_apoio_pct']:.2f} % (limite {d['limite_mm2']:.0f} mm²)  por tipo: {d['por_tipo_mm2']}")
             print(f"   maior ponte {d['maior_ponte_mm']:.1f} mm; maior balanço livre {d['maior_balanco_mm']:.1f} mm; pontos que nascem no ar: {d['n_inicios_no_ar']}")
             for r in d["regioes"]:
-                print(f"     região: {r}")
+                print(f"     regiêo: {r}")
             for r in d["pontes_longas"]:
                 print(f"     ponte longa: {r}")
             for r in d["inicios_no_ar"]:

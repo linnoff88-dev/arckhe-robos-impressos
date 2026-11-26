@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as peças de um modelo: STL (já na orientação de impressão), 3MF, montagem.json e mesas.json.
+"""Gera as peças de um modelo: STL (já na orientaçêo de impressêo), 3MF, montagem.json e mesas.json.
 
 Uso:  .venv/bin/python comum/cad/gerar.py dino|capivara|cubo|cubo_rodas|todos
 
@@ -8,10 +8,10 @@ Saída (por robô; <modelo> = id, ex.: cubo_rodas; <robô> = pasta, ex.: cubo-ro
   projetos/<robô>/stl/<modelo>-<peca>.stl    peças só deste robô
   comum/pecas/stl/comum-<peca>.stl           peças iguais em mais de um robô
   projetos/<robô>/3mf/…                      as mesmas peças em 3MF (as comuns em comum/pecas/3mf/)
-  projetos/<robô>/componentes/*.stl          envelopes dos componentes comprados (não imprimir)
+  projetos/<robô>/componentes/*.stl          envelopes dos componentes comprados (nêo imprimir)
   projetos/<robô>/montagem.json              onde cada peça vai (matrizes), juntas, poses, estimativas
   projetos/<robô>/montagem.glb               montagem completa num arquivo só
-  projetos/<robô>/mesas.json                 disposição das peças nas mesas da impressora
+  projetos/<robô>/mesas.json                 disposiçêo das peças nas mesas da impressora
   projetos/<robô>/mesas/*.3mf                uma mesa por arquivo
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ def malha(m) -> trimesh.Trimesh:
 
 
 def orientar(peca):
-    """Devolve (sólido na orientação de impressão, matriz impressão->montagem)."""
+    """Devolve (sólido na orientaçêo de impressêo, matriz impressêo->montagem)."""
     R = np.asarray(peca.imprimir, float)
     s = desbeliscar(limpar(peca.solido)).transform(R[:3, :])
     lo, hi = limites(s)

@@ -3,7 +3,7 @@ tilt, pescoço (tubo oco + engrenagens 2:1) e suporte do servo de pan.
 
 Ideias que valem para os dois (rodada 2, etapa E1):
 - A cabeça é um COPO (casca de 5 lados) impresso com o fundo (as costas) na mesa e a boca para cima: nenhuma ponte,
-  nenhum teto. Arestas compridas com raio grande (são verticais na impressão), aresta de trás com chanfro de 45°
+  nenhum teto. Arestas compridas com raio grande (sêo verticais na impressêo), aresta de trás com chanfro de 45°
   (é a que encosta na mesa), borda da frente arredondada (fica virada para cima).
 - O rosto é um PAINEL escuro de cantos arredondados, encaixado 1 mm para dentro da borda do copo (fresta de sombra).
   Nenhum parafuso na frente: o painel tem 4 pilares para trás e é preso por trás do quadro; o copo entra por trás e
@@ -11,9 +11,9 @@ Ideias que valem para os dois (rodada 2, etapa E1):
 - O tilt fica DENTRO da cabeça: um garfo pequeno no topo do tubo do pescoço abraça o eixo do servo de tilt; o tubo
   entra por um rasgo no fundo da cabeça (invisível de frente e de 3/4). De fora só se vê o pescoço estreito.
 - Pescoço: engrenagem de 22 dentes + tubo com flange cônica + garfo, apertados por 3 tirantes M3x45 que entram por
-  baixo (as camadas do tubo trabalham em compressão). A flange (por cima) e a engrenagem (por baixo) abraçam a tampa.
+  baixo (as camadas do tubo trabalham em compressêo). A flange (por cima) e a engrenagem (por baixo) abraçam a tampa.
 
-Tudo em mm, na posição de montagem. As funções recebem um namespace de parâmetros (comum/cad/parametros.py › CUBO, CUBO_RODAS).
+Tudo em mm, na posiçêo de montagem. As funções recebem um namespace de parâmetros (comum/cad/parametros.py › CUBO, CUBO_RODAS).
 """
 from __future__ import annotations
 
@@ -39,12 +39,12 @@ def furo(p, d, comp, diam, seg=24):
 
 
 def inserto(p, d, prof=None):
-    """Furo para inserto M3 a quente, entrando em p na direção d."""
+    """Furo para inserto M3 a quente, entrando em p na direçêo d."""
     return furo(np.asarray(p, float) - np.asarray(d, float) * 0.01, d, prof or F.inserto_prof, F.inserto_d)
 
 
 def gota(p, d, comp, diam, cima):
-    """Furo horizontal em GOTA: cilindro + telhado a 45° apontado para `cima` (o lado que fica para cima na impressão).
+    """Furo horizontal em GOTA: cilindro + telhado a 45° apontado para `cima` (o lado que fica para cima na impressêo).
     Imprime sem suporte em qualquer diâmetro."""
     p = np.asarray(p, float)
     d = np.asarray(d, float) / np.linalg.norm(d)
@@ -59,7 +59,7 @@ def gota(p, d, comp, diam, cima):
 
 
 def prato(perfil_de, z0, z1, chanfro_baixo=0.0, chanfro_cima=0.0):
-    """Sólido CONVEXO extrudado em Z a partir de `perfil_de(recuo)` (seção com as bordas recuadas `recuo` mm), com
+    """Sólido CONVEXO extrudado em Z a partir de `perfil_de(recuo)` (seçêo com as bordas recuadas `recuo` mm), com
     chanfro de 45° na aresta de baixo e/ou de cima."""
     fatias = []
     if chanfro_baixo > 0:
@@ -71,7 +71,7 @@ def prato(perfil_de, z0, z1, chanfro_baixo=0.0, chanfro_cima=0.0):
 
 
 def nervura(p, ao_longo, para, cateto, esp=2.4):
-    """Mão-francesa triangular (45°): nasce em p, corre `cateto` na direção `ao_longo` (parede) e `cateto` na direção
+    """Mêo-francesa triangular (45°): nasce em p, corre `cateto` na direçêo `ao_longo` (parede) e `cateto` na direçêo
     `para` (peça reforçada). Espessura centrada em p."""
     p = np.asarray(p, float)
     a = np.asarray(ao_longo, float) / np.linalg.norm(ao_longo)
@@ -115,7 +115,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     yg = yp0 - 0.2                            # vidro da tela
     zs = K.zs
     aw, ah = tela.ativa
-    gpio = hasattr(tela, "acima_do_pi")       # tela de 3,5" espetada no GPIO do Pi; senão, tela HDMI presa no painel
+    gpio = hasattr(tela, "acima_do_pi")       # tela de 3,5" espetada no GPIO do Pi; senêo, tela HDMI presa no painel
     if gpio:
         y_pi = yg - tela.acima_do_pi - P.PI.esp
     else:
@@ -144,7 +144,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     for (px, pz) in pil:
         face = face - inserto((px, yt1 + 0.01, pz), (0, 1, 0))
     pos_tela = []
-    if not gpio:                                          # tela HDMI: 4 pilares com furo piloto M2,5 no padrão da placa
+    if not gpio:                                          # tela HDMI: 4 pilares com furo piloto M2,5 no padrêo da placa
         fx_, fz_ = tela.furos
         y_pcb = yg - tela.esp_conjunto + tela.pcb_esp       # face da frente da placa da tela
         pos_tela = [(sx * fx_ / 2, zs + sz * fz_ / 2) for sx in (1, -1) for sz in (1, -1)]
@@ -177,7 +177,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     col_e = [(le0 - 1.5, K.lat_e_z[0] + 21.0), (le0 - 1.5, K.lat_e_z[1] - 6.0)]
     quadro = uniao(trav, trav_pes(), lat_d, lat_e, *[cil((cx_, yq, cz_), (cx_, yt0 + 0.01, cz_), 5.0, seg=32) for (cx_, cz_) in col_d + col_e])
     quadro = quadro ^ secao(sec(pc + 0.6), "y", yq - 1, yt1 + 1)                               # cabe nos cantos arredondados do copo
-    quadro = quadro - caixa(ld1 - 0.01, xq + 1, yq - 1, jw / 2, zcs - jl / 2, zcs + jl / 2)    # as colunas não invadem o corpo do servo
+    quadro = quadro - caixa(ld1 - 0.01, xq + 1, yq - 1, jw / 2, zcs - jl / 2, zcs + jl / 2)    # as colunas nêo invadem o corpo do servo
     for sy in (1, -1):
         for sz in (1, -1):                                                                 # 4 furos piloto das abas do servo
             quadro = quadro - furo((ld0 - 0.01, sy * S9.furos_aba[1] / 2, zcs + sz * S9.furos_aba[0] / 2), (1, 0, 0), K.lateral_esp + 5.0, F.m3_piloto)
@@ -197,7 +197,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     z_rec = (by_ + 1.5 - yt0 * np.cos(t_baixo_)) / np.sin(t_baixo_)
     if z_rec > zq0:
         quadro = quadro - caixa(-K.braco_x - 0.3, hx + 3.0 + 1.5, yt0 - 1, yt1 + 1, zq0 - 1, z_rec)
-    # mãos-francesas das laterais (45°, nascem na travessa)
+    # mêos-francesas das laterais (45°, nascem na travessa)
     quadro = quadro + nervura((le0 + 0.01, yt0, K.lat_e_z[1] - 16), (0, -1, 0), (-1, 0, 0), 9.0) + nervura((le0 + 0.01, yt0, K.lat_e_z[0] + 4), (0, -1, 0), (-1, 0, 0), 9.0)
     esp_pi = cil((0, 0, 0), (0, 0, K.espacador), 3.0, seg=24) - cil((0, 0, -1), (0, 0, K.espacador + 1), 1.5, seg=16)
     mats_esp = [C.M([(1, 0, 0), (0, 0, -1), (0, 1, 0)], (px + pos[0], yt1 + pos[1], pz + pos[2])) for (px, pz) in pos_pi]
@@ -207,7 +207,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     zg0, zg1 = K.garfo_z                          # fundo (assenta no tubo) e topo do bloco
     bx = K.braco_x
     bloco = caixa(-bx, hx + 3.0, -by_, by_, zg0, zg1)
-    zt_b, cb = gy * 0.95, gy * 0.62                # topo dos braços: chanfros de 45° (o de trás encosta na mesa na impressão)
+    zt_b, cb = gy * 0.95, gy * 0.62                # topo dos braços: chanfros de 45° (o de trás encosta na mesa na impressêo)
     perfil_b = [(-gy, zg1 - 0.01), (gy, zg1 - 0.01), (gy, zt_b - cb), (gy - cb, zt_b), (-gy + cb, zt_b), (-gy, zt_b - cb)]
     br_d = prisma(perfil_b, "x", hx - K.braco_esp, hx)
     br_e = prisma(perfil_b, "x", -bx, -bx + K.braco_esp_e)
@@ -218,7 +218,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
         garfo = garfo - casco(furo((hx - K.braco_esp - 1, 6.3 * c, 6.3 * s_), (1, 0, 0), K.braco_esp + 2, 2.2),
                               furo((hx - K.braco_esp - 1, 8.8 * c, 8.8 * s_), (1, 0, 0), K.braco_esp + 2, 2.2))
     # pino do tilt = M5 rosqueado direto no braço (piloto 4,4). Antes de pôr o pino, o furo é a passagem da chave até o
-    # parafuso central do horn; os 4 furos em volta dão acesso aos 4 parafusos do horn (aperte com o garfo ainda solto)
+    # parafuso central do horn; os 4 furos em volta dêo acesso aos 4 parafusos do horn (aperte com o garfo ainda solto)
     garfo = garfo - furo((-bx - 1, 0, 0), (1, 0, 0), K.braco_esp_e + 2, PINO_TILT[1])
     for a in (45, 135, 225, 315):
         garfo = garfo - furo((-bx - 1, 7.5 * np.cos(np.radians(a)), 7.5 * np.sin(np.radians(a))), (1, 0, 0), K.braco_esp_e + 2, 4.2)
@@ -227,10 +227,10 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     for (px, py) in pos_tir:
         garfo = garfo - inserto((px, py, zg0), (0, 0, 1)) - furo((px, py, zg0), (0, 0, 1), zg1 - zg0 - 2.0, F.m3_passante)
 
-    # ---------------- copo: rasgo do pescoço (em gota para a frente = para cima na impressão), microfones, fase 2
+    # ---------------- copo: rasgo do pescoço (em gota para a frente = para cima na impressêo), microfones, fase 2
     rt = K.tubo_d / 2 + 1.5
     t_cima, t_baixo = np.radians(K.tilt[1]), np.radians(-K.tilt[0])
-    # o tubo é um cilindro inclinado em relação à cabeça: na parede do fundo a seção é uma elipse (rt / cos)
+    # o tubo é um cilindro inclinado em relaçêo à cabeça: na parede do fundo a seçêo é uma elipse (rt / cos)
     ys0 = zb * np.tan(t_cima) - rt / np.cos(t_cima)     # cabeça para cima → o tubo vai para trás (zb é negativo)
     ys1 = -zb * np.tan(t_baixo) + rt / np.cos(t_baixo) * np.sqrt(2.0)
     pts = [(rt * np.cos(a), ys0 + rt + rt * np.sin(a)) for a in np.linspace(np.pi, 2 * np.pi, 17)] + [(rt, ys1 - rt), (0.0, ys1), (-rt, ys1 - rt)]
@@ -241,7 +241,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     if lidar is not None and "comp" in lidar:
         comps_extra.append(Comp(lidar["comp"], T_(lidar["solido"].translate([lidar["xy"][0], lidar["xy"][1], zt]), pos), "cabeca", lidar["massa"], "preto", fase2=True))
     if lidar is not None:
-        # trilho por dentro do teto (vertical na impressão) com furos CEGOS: por fora não aparece nada. Na fase 2,
+        # trilho por dentro do teto (vertical na impressêo) com furos CEGOS: por fora nêo aparece nada. Na fase 2,
         # fura-se a pele de 0,8 mm por dentro com o próprio parafuso.
         for (lx, ly) in lidar["furos"]:
             corpo = corpo + caixa(lx - 4.0, lx + 4.0, yb + pc - 0.01, ly + 5.0, zi1 - 3.2, zi1 + 0.01)
@@ -257,11 +257,11 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     pecas = [
         Peca("quadro-cabeca", T(quadro), material="PETG", cor="amarelo", grupo="cabeca", macica=True, imprimir=rot("x", -90), explode=(0, -20, 140),
              perimetros=4, infill=30, orientacao="frente da travessa na mesa, laterais para cima",
-             reforco="laterais inteiras até o fundo com colunas Ø10 nos 4 insertos e mãos-francesas a 45° na travessa; servo de tilt em rasgo em U (sem ponte), 4 parafusos",
+             reforco="laterais inteiras até o fundo com colunas Ø10 nos 4 insertos e mêos-francesas a 45° na travessa; servo de tilt em rasgo em U (sem ponte), 4 parafusos",
              obs="esqueleto da cabeça: Raspberry Pi (4 M2,5), servo de tilt, mancal do pino; recebe o painel (4 M3 por trás) e o copo (4 M3 pela parede de trás)"),
-        Peca("cabeca-corpo", T(corpo), cor="branco", grupo="cabeca", imprimir=rot("x", 90), suporte="não", explode=(0, -110, 140),
+        Peca("cabeca-corpo", T(corpo), cor="branco", grupo="cabeca", imprimir=rot("x", 90), suporte="nêo", explode=(0, -110, 140),
              perimetros=3, infill=15, orientacao="costas na mesa, boca (frente) para cima, como um copo",
-             reforco="arestas compridas com raio de %.0f mm (verticais na impressão) e chanfro de 45° na aresta de trás; rasgo do pescoço em gota; sem ponte nem teto" % r,
+             reforco="arestas compridas com raio de %.0f mm (verticais na impressêo) e chanfro de 45° na aresta de trás; rasgo do pescoço em gota; sem ponte nem teto" % r,
              obs="casca da cabeça (5 lados); entra por trás, 4 M3 na parede de trás; rasgo do pescoço e furos de microfone por baixo"),
         Peca("cabeca-face", T(face), cor="preto", grupo="cabeca", imprimir=rot("x", -90), explode=(0, 90, 140),
              perimetros=3, infill=20, orientacao="face da frente (a que aparece) na mesa, pilares para cima",
@@ -272,7 +272,7 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
     ]
     garfo_p = Peca("garfo", T(garfo), material="PETG", cor="grafite", grupo="pan", macica=True, imprimir=rot("x", 90), explode=(0, 0, 70),
                    perimetros=5, infill=40, orientacao="deitado, costas na mesa: as camadas correm do bloco para os braços",
-                   reforco="camadas ao longo dos braços (flexão); bloco maciço com 3 insertos dos tirantes; furos em gota",
+                   reforco="camadas ao longo dos braços (flexêo); bloco maciço com 3 insertos dos tirantes; furos em gota",
                    obs="garfo interno do tilt: fica dentro da cabeça, no topo do tubo; horn do servo num braço, pino M5 (rosca no plástico) no outro; furos de passagem da chave no braço esquerdo")
 
     # ---------------- componentes
@@ -294,12 +294,12 @@ def cabeca(K, tela, pos, nome_tela="tela 3,5 pol.", lidar=None):
         Comp("servo-tilt MG996R", T(C.servo_padrao().transform(M_tilt[:3, :])), "cabeca", S9.massa, "preto"),
         Comp("Raspberry Pi 4/5", T(C.placa_eletronica(P.PI).transform(M_pi[:3, :])), "cabeca", P.PI.massa, "verde"),
         Comp(nome_tela, T(tela_s), "cabeca", tela.massa, "preto"),
-        Comp("rosto-na-tela (imagem, não é peça)", T(rosto), "cabeca", 0.0, "ciano"),
+        Comp("rosto-na-tela (imagem, nêo é peça)", T(rosto), "cabeca", 0.0, "ciano"),
         Comp("camera (fase 2)", T(C.camera().translate([0, y_cam, zcam])), "cabeca", 4.0, "preto", fase2=True),
     ] + comps_extra
     n_tela = nome_tela
-    miolo = ["quadro-cabeca", "Raspberry Pi 4/5", "espacador-pi", n_tela, "rosto-na-tela (imagem, não é peça)", "servo-tilt MG996R"]
-    n_face = [n_tela, "rosto-na-tela (imagem, não é peça)", "cabeca-face", "camera (fase 2)"]
+    miolo = ["quadro-cabeca", "Raspberry Pi 4/5", "espacador-pi", n_tela, "rosto-na-tela (imagem, nêo é peça)", "servo-tilt MG996R"]
+    n_face = [n_tela, "rosto-na-tela (imagem, nêo é peça)", "cabeca-face", "camera (fase 2)"]
     bancada = [
         dict(passo="Raspberry Pi e espaçadores no quadro (bancada)", move=["Raspberry Pi 4/5", "espacador-pi"], dir=(0, 1, 0), curso=60, contra=["quadro-cabeca"]),
         dict(passo="tela, painel do rosto e câmera pela frente; 4 M3 por trás do quadro, ANTES do servo (bancada)", move=n_face, dir=(0, 1, 0), curso=80,
@@ -339,7 +339,7 @@ def pescoco(Q, K, pan_xy, z_tampa, z_garfo, pos_tir, ang_servo):
     comp = z_garfo - ez0 + F.inserto_prof - 1.0
     p_tubo = Peca("tubo-pescoco", tubo, material="PETG", cor="prata", grupo="pan", macica=True, imprimir=rot("x", 180), explode=(0, 0, 45),
                   perimetros=5, infill=40, orientacao="de cabeça para baixo: o topo (lado do garfo) na mesa, a flange cônica abre a 45°",
-                  reforco="3 tirantes M3 de aço atravessam o tubo inteiro: as camadas trabalham só em compressão; flange cônica a 45°",
+                  reforco="3 tirantes M3 de aço atravessam o tubo inteiro: as camadas trabalham só em compressêo; flange cônica a 45°",
                   obs="pescoço oco (cabos por dentro); 3 M3x%d entram por baixo, pela engrenagem, e rosqueiam nos insertos do garfo" % (5 * round(comp / 5)))
     p_eng = Peca("engrenagem-pescoco", eng, material="PETG", cor="prata", grupo="pan", macica=True, explode=(0, 0, 20),
                  perimetros=5, infill=60, orientacao="deitada", reforco="dentes módulo %.1f com 5 perímetros (dente quase maciço); presa pelos 3 tirantes" % Q.modulo,
@@ -348,8 +348,8 @@ def pescoco(Q, K, pan_xy, z_tampa, z_garfo, pos_tir, ang_servo):
 
 
 def servo_pan(Q, pan_xy, ang_servo, ang_corpo, z_piso):
-    """Suporte do servo de pan sobre um piso em z=z_piso: 2 postes com mãos-francesas + engrenagem de 44 dentes no horn.
-    ang_servo = direção (graus, a partir de +X) do eixo do pan para o eixo do servo; ang_corpo = para onde aponta o
+    """Suporte do servo de pan sobre um piso em z=z_piso: 2 postes com mêos-francesas + engrenagem de 44 dentes no horn.
+    ang_servo = direçêo (graus, a partir de +X) do eixo do pan para o eixo do servo; ang_corpo = para onde aponta o
     corpo do servo. Devolve NS(soma, corte, eng (Peca), comp (Comp), xy)."""
     z1, z2 = Q.dentes
     m = Q.modulo
@@ -367,12 +367,12 @@ def servo_pan(Q, pan_xy, ang_servo, ang_corpo, z_piso):
         c = o + u * (cc + s * S9.furos_aba[0] / 2)
         pts = [c + u * dx + v * dy for dx in (-3.6, 3.6) for dy in (-10.0, 10.0)]
         soma.append(casco(*[cil((q[0], q[1], z_piso - 0.01), (q[0], q[1], za), 0.02, seg=8) for q in pts]))
-        for sv in (1, -1):                                 # mão-francesa de cada lado do poste, para fora do corpo
+        for sv in (1, -1):                                 # mêo-francesa de cada lado do poste, para fora do corpo
             soma.append(nervura((c + u * s * 3.5 + v * sv * 6.0)[:2].tolist() + [z_piso], (0, 0, 1), u * s, min(12.0, S9.base_ate_aba - 4)))
             q = c + v * sv * S9.furos_aba[1] / 2
             corte.append(furo((q[0], q[1], za + 0.01), (0, 0, -1), 14, F.m3_piloto))
     ez0, ez1 = Q.eng_z
-    assert abs(ez0 - (za + S9.aba_ate_topo_horn - S9.horn_esp)) < 0.6, "eng_z não bate com a altura do horn do servo de pan"
+    assert abs(ez0 - (za + S9.aba_ate_topo_horn - S9.horn_esp)) < 0.6, "eng_z nêo bate com a altura do horn do servo de pan"
     eng = engrenagem(z2, m, ez0, ez1, folga=Q.eng_folga, fase=a + np.pi + np.pi / z2).translate([sx, sy, 0])
     z_horn = za + S9.aba_ate_topo_horn
     eng = eng - cil((sx, sy, ez0 - 1), (sx, sy, z_horn + 0.2), S9.horn_d / 2 + 0.3) - furo((sx, sy, 0), (0, 0, 1), 400, 6.0)
@@ -399,7 +399,7 @@ def _centroide(m):
 
 
 def _alcance(apoios, p, d):
-    """Distância de p até a borda do polígono convexo de apoio andando na direção d (0 se p está fora)."""
+    """Distância de p até a borda do polígono convexo de apoio andando na direçêo d (0 se p está fora)."""
     from scipy.spatial import ConvexHull
 
     h = ConvexHull(np.asarray(apoios, float))
@@ -416,11 +416,11 @@ def _alcance(apoios, p, d):
 
 
 def estabilidade(mod, g=9.81):
-    """CG (mesma estimativa de massa do gerar.py), margem de tombamento e aceleração máxima sem tombar em cada pose:
+    """CG (mesma estimativa de massa do gerar.py), margem de tombamento e aceleraçêo máxima sem tombar em cada pose:
     a = g * alcance / altura do CG, onde alcance = distância horizontal do CG até a borda do polígono de apoio NA
-    DIREÇÃO da força de inércia. Frear andando para a frente joga o robô para a FRENTE (alcance até a linha das rodas);
+    DIREÇêO da força de inércia. Frear andando para a frente joga o robô para a FRENTE (alcance até a linha das rodas);
     arrancar para a frente (ou frear de ré) joga para TRÁS (alcance até a bola); curva joga para o LADO.
-    Devolve {pose: {...}} e o resumo do pior caso. Estimativa de corpo rígido: não conta folga, pneu nem piso inclinado."""
+    Devolve {pose: {...}} e o resumo do pior caso. Estimativa de corpo rígido: nêo conta folga, pneu nem piso inclinado."""
     from cad.gerar import estimar   # import tardio (gerar.py importa os modelos)
 
     itens = []

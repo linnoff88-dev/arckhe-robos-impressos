@@ -135,7 +135,7 @@ if not SEM_COMP:
             continue
         poe(it, True)
 
-# no modo --mesa o enquadramento é pelas PLACAS (256 x 256), não só pelo que está em cima delas: com a última
+# no modo --mesa o enquadramento é pelas PLACAS (256 x 256), nêo só pelo que está em cima delas: com a última
 # fileira incompleta (7 mesas = 4 + 3) o quadro pelas peças cortava a placa da ponta
 if MESA:
     for pl in cena.get("mesas", []):
@@ -146,7 +146,7 @@ if MESA:
 centro = (lo + hi) / 2
 tam = hi - lo
 
-# chão
+# chêo
 bpy.ops.mesh.primitive_plane_add(size=20, location=(centro.x, centro.y, lo.z - 0.0002))
 chao = bpy.context.object
 fr, fg, fb = (float(v) for v in FUNDO.split(","))
@@ -223,7 +223,7 @@ else:
     cd.sensor_width = 36
     fov_x = 2 * math.atan(18 / 70)
     fov_y = 2 * math.atan(18 / asp / 70)
-    # enquadramento JUSTO pelos vértices (não pela caixa: de 3/4 os cantos vazios da caixa encolhiam o robô no quadro):
+    # enquadramento JUSTO pelos vértices (nêo pela caixa: de 3/4 os cantos vazios da caixa encolhiam o robô no quadro):
     # cada ponto tem de caber no quadro na profundidade em que está; a câmera também desliza de lado e na altura até
     # a silhueta ficar centrada
     tx, ty = math.tan(fov_x / 2), math.tan(fov_y / 2)

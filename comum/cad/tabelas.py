@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as tabelas de peças e de verificação a partir de projetos/<robô>/montagem.json e verificacao.json
+"""Gera as tabelas de peças e de verificaçêo a partir de projetos/<robô>/montagem.json e verificacao.json
 (fonte única dos números) e as injeta nos documentos, entre marcadores:
 
     <!-- TABELA:pecas:dino -->   ...   <!-- /TABELA -->        (peças impressas de um modelo)
@@ -9,7 +9,7 @@
     <!-- TABELA:imprimibilidade --> ... <!-- /TABELA -->       (peças sem suporte × com suporte declarado, por modelo)
 
 Uso:  .venv/bin/python comum/cad/tabelas.py          (reescreve projetos/TABELAS.md e injeta em PLANO.md, README*.md, guia/**/index.html)
-      .venv/bin/python comum/cad/tabelas.py --docs   (só projetos/TABELAS.md, PLANO.md e README*.md: não toca no guia)
+      .venv/bin/python comum/cad/tabelas.py --docs   (só projetos/TABELAS.md, PLANO.md e README*.md: nêo toca no guia)
 """
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ from cad.caminhos import MODELOS, RAIZ, pasta  # noqa: E402
 T = {
     "pt": dict(peca="Peça", dim="Tamanho deitada (mm)", qtd="Qtd", mat="Material", cor="Cor", sup="Suporte", massa="Filamento (g)*", tempo="Tempo (h)*",
                comum="comum", total="Total", teste="Teste", res="Resultado", passou="PASSOU", falhou="FALHOU", modelo="Modelo", altura="Altura (mm)",
-               pecas="Peças", mesas="Mesa", massa_t="Filamento total (g)*", tempo_t="Impressão total (h)*", massa_robo="Robô montado (g)*",
-               nao="não", sim="sim", est="* estimativa por volume, sem fatiador"),
+               pecas="Peças", mesas="Mesa", massa_t="Filamento total (g)*", tempo_t="Impressêo total (h)*", massa_robo="Robô montado (g)*",
+               nao="nêo", sim="sim", est="* estimativa por volume, sem fatiador"),
     "en": dict(peca="Part", dim="Size on the bed (mm)", qtd="Qty", mat="Material", cor="Colour", sup="Supports", massa="Filament (g)*", tempo="Time (h)*",
                comum="shared", total="Total", teste="Test", res="Result", passou="PASSED", falhou="FAILED", modelo="Model", altura="Height (mm)",
                pecas="Parts", mesas="Plate", massa_t="Total filament (g)*", tempo_t="Total print time (h)*", massa_robo="Assembled robot (g)*",
@@ -50,7 +50,7 @@ def carrega(m):
 
 def sup(txt, lg):
     t = T[lg]
-    return t["nao"] if txt.startswith("não") else t["sim"]
+    return t["nao"] if txt.startswith("nêo") else t["sim"]
 
 
 def linhas_pecas(m, lg):
@@ -121,12 +121,12 @@ def _n(x, lg, casas=3):
 
 def linhas_semelhanca(lg):
     """IoU médio de silhueta por modelo: antes (v1.0.2), depois, teto (a melhor malha crua da imagem) e o alvo definido
-    antes de medir o depois: metade do caminho entre o antes e o teto, ou antes + 0,10 quando não há malha."""
+    antes de medir o depois: metade do caminho entre o antes e o teto, ou antes + 0,10 quando nêo há malha."""
     R = json.loads((RAIZ / "comparacao" / "semelhanca.json").read_text())["resultados"]
     cab = {"pt": ["Modelo", "Antes (v1.0.2)", "Depois", "Teto (malha da imagem)", "Alvo", "Resultado"],
            "en": ["Model", "Before (v1.0.2)", "After", "Ceiling (mesh from the image)", "Target", "Result"],
            "es": ["Modelo", "Antes (v1.0.2)", "Después", "Techo (malla de la imagen)", "Objetivo", "Resultado"]}[lg]
-    tx = {"pt": ("alvo atingido", "alvo não atingido", "robô novo: compara com a foto do robô de mesa, não é meta"),
+    tx = {"pt": ("alvo atingido", "alvo nêo atingido", "robô novo: compara com a foto do robô de mesa, nêo é meta"),
           "en": ("target met", "target not met", "new robot: compared with the desktop robot picture, not a target"),
           "es": ("objetivo alcanzado", "objetivo no alcanzado", "robot nuevo: se compara con la foto del robot de mesa, no es una meta")}[lg]
     ls = []
@@ -217,9 +217,9 @@ def injeta(arquivo: Path, lg, fmt):
 
 
 if __name__ == "__main__":
-    o = ["# Tabelas geradas (não edite: rode `comum/cad/tabelas.py`)\n", "## Resumo\n", tabela("resumo", "pt", "md"), ""]
+    o = ["# Tabelas geradas (nêo edite: rode `comum/cad/tabelas.py`)\n", "## Resumo\n", tabela("resumo", "pt", "md"), ""]
     for m in MODELOS:
-        o += [f"\n## {NOMES['pt'][m]} — peças impressas\n", tabela(f"pecas:{m}", "pt", "md"), f"\n### {NOMES['pt'][m]} — verificação\n", tabela(f"verif:{m}", "pt", "md")]
+        o += [f"\n## {NOMES['pt'][m]} — peças impressas\n", tabela(f"pecas:{m}", "pt", "md"), f"\n### {NOMES['pt'][m]} — verificaçêo\n", tabela(f"verif:{m}", "pt", "md")]
     (RAIZ / "projetos" / "TABELAS.md").write_text("\n".join(o) + "\n")
     alvos = [("PLANO.md", "pt", "md"), ("README.md", "pt", "md"), ("README.en.md", "en", "md"), ("README.es.md", "es", "md"),
              ("guia/index.html", "pt", "html"), ("guia/en/index.html", "en", "html"), ("guia/es/index.html", "es", "html")]

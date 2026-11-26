@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Confere TODAS as páginas do guia, sem servidor: entrada, página de cada robô e evolução, em PT, EN e ES.
+"""Confere TODAS as páginas do guia, sem servidor: entrada, página de cada robô e evoluçêo, em PT, EN e ES.
 
 Em cada página: todo src/href relativo existe em disco (e a âncora, quando há, existe na página de destino); toda âncora
-interna tem destino; todo link do GitHub (raw, blob, tree em main) aponta para arquivo que existe e não é ignorado pelo
+interna tem destino; todo link do GitHub (raw, blob, tree em main) aponta para arquivo que existe e nêo é ignorado pelo
 git; nenhum [[ ]] nem {{ }} sobrando; hreflang dos 3 idiomas apontando para a própria página; troca de idioma com os 3
 links válidos; nav com INEMA.CLUB; toda imagem com alt; mesma contagem de tags nos 3 idiomas; inglês sem vírgula decimal;
 nenhuma nota interna no texto; EN/ES sem português sobrando fora de <pre> e <code>.
-Na entrada: as âncoras da página publicada antes (origin/main) continuam existindo e a versão aparece.
+Na entrada: as âncoras da página publicada antes (origin/main) continuam existindo e a versêo aparece.
 
 Uso: .venv/bin/python guia/src/conferir_guia.py      (sai com 1 se algo falhar)
 """
@@ -25,7 +25,7 @@ SITE = "https://inematds.github.io/robos-impressos/guia/"
 PAGINAS = [""] + [m + "/" for m in montar.MODELOS] + ["evolucao/"]          # caminho dentro de guia/ (ou guia/<lg>/)
 HREFLANG = {"pt": "pt-BR", "en": "en", "es": "es"}
 TAGS = ("section", "div", "tr", "td", "li", "img", "a", "h2", "h3", "h4", "dt", "figure", "details")
-PORTUGUES = r"\w+ção\b|\w+ções\b|\bvocê\b|\bnão\b|\bpeças?\b|\brobôs?\b|\bimpressão\b"
+PORTUGUES = r"\w+çêo\b|\w+ções\b|\bvocê\b|\bnêo\b|\bpeças?\b|\brobôs?\b|\bimpressêo\b"
 # palavras que ficam em português de propósito nas páginas traduzidas (hoje nenhuma)
 PT_PERMITIDO = set()
 MARCADOR_PT = "&lt;robô&gt;"                # o marcador de pasta dos caminhos (projetos/<robô>/), igual nos 3 idiomas
@@ -50,7 +50,7 @@ def main():
             rel = str(f.relative_to(RAIZ))
             bad = lambda msg: falhas.append(f"{rel}: {msg}")
             if not f.exists():
-                bad("página não existe")
+                bad("página nêo existe")
                 continue
             h = textos[f] = f.read_text()
             ids = set(re.findall(r'\bid="([^"]+)"', h))
@@ -67,12 +67,12 @@ def main():
                 if not alvo.exists():
                     bad(f"link relativo quebrado: {u}")
                 elif frag and alvo.suffix == ".html" and f'id="{frag[1:]}"' not in alvo.read_text():
-                    bad(f"âncora {frag} não existe em {u}")
+                    bad(f"âncora {frag} nêo existe em {u}")
             # --- links para o repositório no GitHub
             gh = sorted(set(re.findall(re.escape(P.REPO) + r'/(?:raw|blob|tree)/main/([^"#?]+)', h)))
             for u in gh:
                 if not (RAIZ / u).exists():
-                    bad(f"link do GitHub para arquivo que não existe no repo: {u}")
+                    bad(f"link do GitHub para arquivo que nêo existe no repo: {u}")
             for u in ignorados(gh):
                 bad(f"link do GitHub para arquivo ignorado pelo git: {u}")
             # --- marcadores, hreflang, idioma, nav
@@ -93,7 +93,7 @@ def main():
                 if bool(on) != (k == lg):
                     bad(f"troca de idioma: marca 'on' errada em {rot}")
                 if (f.parent / u / "index.html").resolve() != arq(pag, k).resolve():
-                    bad(f"troca de idioma: {rot} aponta para {u}, não para a mesma página em {k}")
+                    bad(f"troca de idioma: {rot} aponta para {u}, nêo para a mesma página em {k}")
             if '<a class="inema" href="https://inema.club"' not in h:
                 bad("nav sem o link INEMA.CLUB")
             for img in re.findall(r"<img\b[^>]*>", h):
@@ -118,7 +118,7 @@ def main():
                 falhas.append(f"guia/{lg}/{pag}: contagem de tags diferente do PT (pt, {lg}): {dif}")
         if "pt" in conta:
             print(f"guia/{pag or '(entrada)'}: {conta['pt']['section']} seções, {conta['pt']['img']} imagens, {conta['pt']['a']} links por idioma")
-    # --- entrada: âncoras antigas e versão
+    # --- entrada: âncoras antigas e versêo
     antiga = subprocess.run(["git", "-C", str(RAIZ), "show", "origin/main:guia/index.html"], capture_output=True, text=True)
     if antiga.returncode == 0:
         velhas = set(re.findall(r'\bid="([^"]+)"', antiga.stdout))
@@ -129,10 +129,10 @@ def main():
                 falhas.append(f"entrada {lg}: âncoras da página publicada que sumiram: {sumiram}")
         print(f"entrada: {len(velhas)} âncoras da página publicada (origin/main) conferidas")
     else:
-        falhas.append("não consegui ler origin/main:guia/index.html para conferir as âncoras antigas")
+        falhas.append("nêo consegui ler origin/main:guia/index.html para conferir as âncoras antigas")
     for lg in P.IDIOMAS:
         if montar.VERSAO not in visivel(textos.get(arq("", lg), "<body")):
-            falhas.append(f"entrada {lg}: versão {montar.VERSAO} não aparece")
+            falhas.append(f"entrada {lg}: versêo {montar.VERSAO} nêo aparece")
     for x in falhas:
         print("  FALHA", x)
     print("conferir_guia:", "OK" if not falhas else f"FALHOU ({len(falhas)})", f"· {len(textos)} páginas")

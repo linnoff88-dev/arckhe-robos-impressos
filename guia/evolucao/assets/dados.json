@@ -1,6 +1,6 @@
 {
  "fonte": "comparacao/semelhanca.json (comum/cad/comparar.py, protocolo v1)",
- "como_ler": "IoU = área comum ÷ área total das duas silhuetas (0 a 1). Mede só o contorno em cada vista, não cor nem detalhe.",
+ "como_ler": "IoU = área comum ÷ área total das duas silhuetas (0 a 1). Mede só o contorno em cada vista, nêo cor nem detalhe.",
  "regra_do_alvo": "alvo = metade do caminho entre o 'antes' e o teto (a malha crua medida contra a mesma referência); a regra vale para a MÉDIA do bicho; o alvo por vista é a mesma conta aplicada à vista (derivado)",
  "antes": "tag v1.0.2",
  "depois": "v1.1.2",
@@ -15,7 +15,7 @@
    "en": "banner-en.jpg",
    "es": "banner-es.jpg"
   },
-  "nota": "antes = banner da tag v1.0.2 (ilustração feita por IA), em guia/evolucao/assets/; depois = o banner de guia/assets/ (render dos modelos do repo)"
+  "nota": "antes = banner da tag v1.0.2 (ilustraçêo feita por IA), em guia/evolucao/assets/; depois = o banner de guia/assets/ (render dos modelos do repo)"
  },
  "bichos": {
   "capivara": {
@@ -286,7 +286,7 @@
     "atingiu_o_alvo": false,
     "caminho_percorrido_pct": null
    },
-   "teto_e": "não há: este robô não teve malha; o alvo é o antes + 0,10",
+   "teto_e": "nêo há: este robô nêo teve malha; o alvo é o antes + 0,10",
    "regua_antes": "cubo-regua-antes.jpg",
    "regua_depois": "cubo-regua-depois.jpg",
    "referencia": null,
