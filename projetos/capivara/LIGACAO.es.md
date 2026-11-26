@@ -10,7 +10,7 @@ que aparece aquí, usa el nombre de la placa.
 
 ![Esquema de conexión del carpincho: batería, fusible, placa de protección, cargador, interruptor, convertidores, driver de motores, Arduino con Sensor Shield, servos y Raspberry Pi](ligacao.es.svg)
 
-Página con el mismo esquema: https://inematds.github.io/robos-impressos/guia/es/capivara/#energia
+Página con el mismo esquema: https://linnoff88-dev.github.io/arckhe-/guia/es/capivara/#energia
 
 Toda la soldadura del robot se hace en la mesa de trabajo, en los preparativos 1, 2 y 3. Durante el montaje solo hay bornes y encajes. Los pasos
 numerados de los 4 preparativos son los mismos que aparecen en la página.

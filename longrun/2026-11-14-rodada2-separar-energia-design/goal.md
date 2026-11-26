@@ -11,7 +11,7 @@
    diferencial com encoder, CG provado (parado, cabeça nos extremos, frenagem/aceleraçêo estimadas), fase 2 preparada,
    LiDAR avaliado, lista de compras própria.
 5. Renderizar tudo de novo (inclusive banner do guia), versêo **v1.1.2**, commit + push, guia trilíngue, revisor independente.
-   Portal só se título/descriçêo mudar. NêO postar no INEMA.ROBOT.
+   Portal só se título/descriçêo mudar. NêO postar no ARCKHÉ.ROBOT.
 
 ## Critério de pronto (comando → saída esperada) — revisto em 14/11 depois das ordens 6–10
 - `.venv/bin/python cad/verificar.py todos` (ou o caminho novo depois da reorganizaçêo) → 4 linhas `=> <modelo>: TUDO PASSOU`
@@ -47,7 +47,7 @@
    image_gen para acabamento, passar os renders como referência e CONFERIR a contagem de membros de cada robô (dino: 2
    pernas com pés de 3 dedos creme, 2 bracinhos, cauda; capivara: pera compacta, patas de trás grossas na frente,
    mêozinhas na barriga, cabeça larga encostada, bandana verde; cubo sem pernas; cubo-rodas com a base de rodas).
-   Vale também para a capa do INEMA.ROBOT e as imagens do portal, se forem trocadas.
+   Vale também para a capa do ARCKHÉ.ROBOT e as imagens do portal, se forem trocadas.
 9. **Imprimibilidade e reforços (ordem do Nei para TODAS as peças dos 4 robôs).** "Pensar como vai ser construída por
    causa do suporte, ou seja, das áreas sem apoio, e deve ter reforços. Planeja bem isso."
    - Sem suporte sempre que der: balanços ≤ 45° (≤ 50° com justificativa), pontes ≤ 15–20 mm, furo horizontal em gota

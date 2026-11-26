@@ -18,13 +18,13 @@ no computador (resultado no fim).
 
 | Para | Onde |
 |---|---|
-| Ver o robô e seguir o guia | https://inematds.github.io/robos-impressos/guia/cubo-rodas/ (também em `/guia/en/cubo-rodas/` e `/guia/es/cubo-rodas/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/cubo-rodas/ (também em `/guia/en/cubo-rodas/` e `/guia/es/cubo-rodas/`) |
 | Entender as decisões | [PLANO.md](PLANO.md) |
 | Comprar | [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) · [English](LISTA-DE-COMPRAS.en.md) · [Español](LISTA-DE-COMPRAS.es.md) |
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |
 | Pôr os servos no centro | [firmware/centrar_servos/centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino) |
-| Baixar tudo | [cubo-rodas-stl.zip](https://github.com/inematds/robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
+| Baixar tudo | [cubo-rodas-stl.zip](https://github.com/linnoff88-dev/robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
 | STL, 3MF, mesas | `projetos/cubo-rodas/stl/`, `projetos/cubo-rodas/3mf/`, `projetos/cubo-rodas/mesas/` (+ `comum/pecas/stl/comum-teste-encaixe.stl`) |
 | Modelo | `projetos/cubo-rodas/modelo.py`, `comum/cad/comum/quadrado.py`, seçêo `CUBO_RODAS` de `comum/cad/parametros.py` |
 
@@ -149,7 +149,7 @@ Saída real de `.venv/bin/python comum/cad/verificar.py cubo_rodas` (cópia comp
 .venv/bin/python comum/cad/gerar.py cubo_rodas                      # STL, 3MF, mesas, montagem.json
 .venv/bin/python comum/cad/verificar.py cubo_rodas                  # 11 testes
 .venv/bin/python guia/src/pagina_robo.py docs cubo-rodas pt     # blocos GERADO destes arquivos
-.venv/bin/python guia/src/pagina_robo.py traduzir cubo-rodas    # EN e ES pelo inema-traduz (só o que mudou)
+.venv/bin/python guia/src/pagina_robo.py traduzir cubo-rodas    # EN e ES pelo ARCKHÉ-traduz (só o que mudou)
 .venv/bin/python guia/src/pagina_robo.py docs cubo-rodas        # versões .en.md e .es.md
 .venv/bin/python guia/src/pagina_robo.py esquema cubo-rodas     # ligacao.<idioma>.svg
 .venv/bin/python guia/src/pagina_robo.py zip cubo-rodas         # cubo-rodas-stl.zip

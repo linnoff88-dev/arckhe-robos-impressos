@@ -4,7 +4,7 @@
 Em cada página: todo src/href relativo existe em disco (e a âncora, quando há, existe na página de destino); toda âncora
 interna tem destino; todo link do GitHub (raw, blob, tree em main) aponta para arquivo que existe e nêo é ignorado pelo
 git; nenhum [[ ]] nem {{ }} sobrando; hreflang dos 3 idiomas apontando para a própria página; troca de idioma com os 3
-links válidos; nav com INEMA.CLUB; toda imagem com alt; mesma contagem de tags nos 3 idiomas; inglês sem vírgula decimal;
+links válidos; nav com ARCKHÉ AI; toda imagem com alt; mesma contagem de tags nos 3 idiomas; inglês sem vírgula decimal;
 nenhuma nota interna no texto; EN/ES sem português sobrando fora de <pre> e <code>.
 Na entrada: as âncoras da página publicada antes (origin/main) continuam existindo e a versêo aparece.
 
@@ -21,7 +21,7 @@ import montar            # noqa: E402
 import pagina_robo as P  # noqa: E402
 
 GUIA, RAIZ = P.GUIA, P.RAIZ
-SITE = "https://inematds.github.io/robos-impressos/guia/"
+SITE = "https://linnoff88-dev.github.io/arckhe-/guia/"
 PAGINAS = [""] + [m + "/" for m in montar.MODELOS] + ["evolucao/"]          # caminho dentro de guia/ (ou guia/<lg>/)
 HREFLANG = {"pt": "pt-BR", "en": "en", "es": "es"}
 TAGS = ("section", "div", "tr", "td", "li", "img", "a", "h2", "h3", "h4", "dt", "figure", "details")
@@ -94,8 +94,8 @@ def main():
                     bad(f"troca de idioma: marca 'on' errada em {rot}")
                 if (f.parent / u / "index.html").resolve() != arq(pag, k).resolve():
                     bad(f"troca de idioma: {rot} aponta para {u}, nêo para a mesma página em {k}")
-            if '<a class="inema" href="https://inema.club"' not in h:
-                bad("nav sem o link INEMA.CLUB")
+            if '<a class="ARCKHÉ" href="https://ARCKHÉ AI"' not in h:
+                bad("nav sem o link ARCKHÉ AI")
             for img in re.findall(r"<img\b[^>]*>", h):
                 if not re.search(r'\balt="[^"]+"', img):
                     bad(f"imagem sem alt: {img[:80]}")

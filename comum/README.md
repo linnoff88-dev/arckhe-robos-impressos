@@ -66,7 +66,7 @@ Pastas: `dino`, `capivara`, `cubo`, `cubo-rodas`. O id do cubo que roda no códi
 .venv/bin/python comum/cad/comparar.py <id> --sem-gravar          # semelhança com a referência (IoU)
 .venv/bin/python comum/cad/tabelas.py --docs          # tabelas de projetos/TABELAS.md, do PLANO.md e dos README da raiz (sem --docs, também as do guia)
 .venv/bin/python guia/src/pagina_robo.py docs <robô> pt        # blocos gerados dos documentos de um robô (robô = pasta: dino, capivara, cubo, cubo-rodas)
-.venv/bin/python guia/src/pagina_robo.py traduzir <robô>       # inglês e espanhol pelo inema-traduz (só o que mudou)
+.venv/bin/python guia/src/pagina_robo.py traduzir <robô>       # inglês e espanhol pelo ARCKHÉ-traduz (só o que mudou)
 .venv/bin/python guia/src/pagina_robo.py docs <robô>           # documentos .en.md e .es.md
 .venv/bin/python guia/src/pagina_robo.py esquema <robô>        # esquema de ligaçêo (SVG) nos 3 idiomas
 .venv/bin/python guia/src/pagina_robo.py zip <robô>            # <robô>-stl.zip

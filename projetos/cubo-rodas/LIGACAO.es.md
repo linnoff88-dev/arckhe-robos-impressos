@@ -10,7 +10,7 @@ que aparece aquí, usa el nombre de la placa.
 
 ![Esquema de conexión del robot cuadrado con ruedas, en dos dibujos. Energía: baterías, fusible, placa de protección, cargador, interruptor, barra de conexión, convertidores y driver. Señales: Arduino con Sensor Shield, driver, motores con encoder, servos y Raspberry Pi](ligacao.es.svg)
 
-Página del robot: https://inematds.github.io/robos-impressos/guia/es/cubo-rodas/
+Página del robot: https://linnoff88-dev.github.io/arckhe-/guia/es/cubo-rodas/
 
 Toda la soldadura del robot se hace en la mesa de trabajo, durante los preparativos 1, 2 y 3. En el montaje solo hay bornes y conectores.
 

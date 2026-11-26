@@ -10,7 +10,7 @@ que está aqui, vale o nome da placa.
 
 ![Esquema de ligaçêo do robô quadrado que roda, em dois desenhos. Energia: baterias, fusível, placa de proteçêo, carregador, chave, barra de emenda, conversores e driver. Sinais: Arduino com Sensor Shield, driver, motores com encoder, servos e Raspberry Pi](ligacao.pt.svg)
 
-Página do robô: https://inematds.github.io/robos-impressos/guia/cubo-rodas/
+Página do robô: https://linnoff88-dev.github.io/arckhe-/guia/cubo-rodas/
 
 Toda a solda do robô é feita na bancada, nos preparos 1, 2 e 3. Na montagem só há bornes e encaixes.
 

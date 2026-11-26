@@ -20,11 +20,11 @@ no computador (resultado no fim).
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |
 | Pôr os servos no centro | [firmware/centrar_servos/centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino) |
-| Baixar tudo | [capivara-stl.zip](https://github.com/inematds/robos-impressos/raw/main/projetos/capivara/capivara-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
+| Baixar tudo | [capivara-stl.zip](https://github.com/linnoff88-dev/robos-impressos/raw/main/projetos/capivara/capivara-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
 | STL, 3MF, mesas | `projetos/capivara/stl/`, `projetos/capivara/3mf/`, `projetos/capivara/mesas/` (+ as peças comuns de `comum/pecas/stl/`) |
 | Imagens | `projetos/capivara/imagens/` (renders do modelo: montado, explodido, esqueleto, mesas e 4 vistas) |
 | Modelo | `projetos/capivara/modelo.py`, `comum/cad/comum/` (casca, cabeça, esqueleto), seçêo `CAPIVARA` de `comum/cad/parametros.py` |
-| Ver o robô e seguir o guia | https://inematds.github.io/robos-impressos/guia/capivara/ (também em `/guia/en/capivara/` e `/guia/es/capivara/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/capivara/ (também em `/guia/en/capivara/` e `/guia/es/capivara/`) |
 
 ![Capivara montado](imagens/capivara-montado.jpg)
 
@@ -146,7 +146,7 @@ Saída real de `.venv/bin/python comum/cad/verificar.py capivara` (cópia comple
 .venv/bin/python comum/cad/gerar.py capivara                      # STL, 3MF, mesas, montagem.json
 .venv/bin/python comum/cad/verificar.py capivara                  # 11 testes
 .venv/bin/python guia/src/pagina_robo.py docs capivara pt     # blocos GERADO destes arquivos
-.venv/bin/python guia/src/pagina_robo.py traduzir capivara    # EN e ES pelo inema-traduz (só o que mudou)
+.venv/bin/python guia/src/pagina_robo.py traduzir capivara    # EN e ES pelo ARCKHÉ-traduz (só o que mudou)
 .venv/bin/python guia/src/pagina_robo.py docs capivara        # versões .en.md e .es.md
 .venv/bin/python guia/src/pagina_robo.py esquema capivara     # ligacao.<idioma>.svg
 .venv/bin/python guia/src/pagina_robo.py zip capivara         # capivara-stl.zip

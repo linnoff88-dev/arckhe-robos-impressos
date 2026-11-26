@@ -16,12 +16,12 @@ no computador (resultado no fim).
 
 | Para | Onde |
 |---|---|
-| Ver o robô e seguir o guia | https://inematds.github.io/robos-impressos/guia/cubo/ (também em `/guia/en/cubo/` e `/guia/es/cubo/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/cubo/ (também em `/guia/en/cubo/` e `/guia/es/cubo/`) |
 | Comprar | [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) · [English](LISTA-DE-COMPRAS.en.md) · [Español](LISTA-DE-COMPRAS.es.md) |
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |
 | Pôr os servos no centro | [firmware/centrar_servos/centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino) |
-| Baixar tudo | [cubo-stl.zip](https://github.com/inematds/robos-impressos/raw/main/projetos/cubo/cubo-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
+| Baixar tudo | [cubo-stl.zip](https://github.com/linnoff88-dev/robos-impressos/raw/main/projetos/cubo/cubo-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
 | STL, 3MF, mesas | `projetos/cubo/stl/`, `projetos/cubo/3mf/`, `projetos/cubo/mesas/` (+ `comum/pecas/stl/comum-teste-encaixe.stl`) |
 | Modelo | `projetos/cubo/modelo.py`, `comum/cad/comum/quadrado.py`, seçêo `CUBO` de `comum/cad/parametros.py` |
 
@@ -130,7 +130,7 @@ Saída real de `.venv/bin/python comum/cad/verificar.py cubo` (cópia completa e
 .venv/bin/python comum/cad/gerar.py cubo                      # STL, 3MF, mesas, montagem.json
 .venv/bin/python comum/cad/verificar.py cubo                  # 11 testes
 .venv/bin/python guia/src/pagina_robo.py docs cubo pt   # blocos GERADO destes arquivos
-.venv/bin/python guia/src/pagina_robo.py traduzir cubo  # EN e ES pelo inema-traduz (só o que mudou)
+.venv/bin/python guia/src/pagina_robo.py traduzir cubo  # EN e ES pelo ARCKHÉ-traduz (só o que mudou)
 .venv/bin/python guia/src/pagina_robo.py docs cubo      # versões .en.md e .es.md
 .venv/bin/python guia/src/pagina_robo.py pagina cubo    # guia/cubo/ + en + es + esquema ligacao.<idioma>.svg
 .venv/bin/python guia/src/pagina_robo.py zip cubo       # cubo-stl.zip

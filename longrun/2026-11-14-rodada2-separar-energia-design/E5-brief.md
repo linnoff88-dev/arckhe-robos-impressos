@@ -60,7 +60,7 @@ guia/                     guia (E5d)
   foi conferida. Nunca invente preço "exato".
 - Tabelas geradas por `tabelas.py` (marcadores `<!-- TABELA:... -->`), nêo digitadas. README raiz PT/EN/ES com o índice
   dos 4, a seçêo "O processo, do início ao fim" (passos numerados, comando e quem faz) e a versêo **v1.1.2**.
-  Traduçêo EN/ES só por `inema-traduz` (veja `guia/src/traduzir_readme.py`).
+  Traduçêo EN/ES só por `ARCKHÉ-traduz` (veja `guia/src/traduzir_readme.py`).
 - `comum/README.md`; `FALHAS.md`; `PLANO.md` raiz com a tabela de semelhança antes × depois e o resumo da imprimibilidade.
 
 ## E5d — guia (entrada + página de cada robô, PT/EN/ES) e revisor
@@ -71,7 +71,7 @@ guia/                     guia (E5d)
   comparaçêo com a referência NêO entra (a referência é privada) mas os números de semelhança sim, peças e mesas,
   mapa de balanços, lista de compras com os links, montagem, fase 2 (olhos com sensor), downloads, verificaçêo.
 - Mesma mecânica de hoje: estrutura única + textos por idioma (`guia/src/`), tabelas injetadas, traduçêo por
-  `inema-traduz` com cache. Leia `~/.claude/skills/projetos-landing-guia/SKILL.md` e `~/projetos/inema-design/DESIGN.md`.
+  `ARCKHÉ-traduz` com cache. Leia `~/.claude/skills/projetos-landing-guia/SKILL.md` e `~/projetos/ARCKHÉ-design/DESIGN.md`.
 - Banners novos da E5b. hreflang e links de idioma em todas as páginas.
 - Revisor independente conforme `~/.claude/runbooks/revisor-independente.md` é chamado pelo ORQUESTRADOR, nêo por você.
 

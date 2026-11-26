@@ -6,7 +6,7 @@ Leia antes, em `longrun/2026-11-14-rodada2-separar-energia-design/`: `CONTEXTO.m
 `canal.md` (blocos da E1 e da E6), `decisions.md`, `E5-brief.md` (estrutura final de pastas e regras de lista/guia),
 `pesquisa-energia.md`. Depois `cad/modelos/cubo.py`, `cad/comum/quadrado.py`, seções CUBO e componentes de `cad/parametros.py`,
 `pecas/cubo/montagem.json`, `PLANO.md`, `guia/src/` (como o guia é montado hoje), `~/.claude/skills/projetos-landing-guia/SKILL.md`
-e `~/projetos/inema-design/DESIGN.md` (+ `regras/chamada.md`).
+e `~/projetos/ARCKHÉ-design/DESIGN.md` (+ `regras/chamada.md`).
 
 Em paralelo: a etapa E3a/E3b trabalha na capivara e no dino (`cad/comum/{base,bicho,base_baixa,casca}.py`, `cad/modelos/{capivara,dino}.py`,
 `pecas/{capivara,dino}/`, `comparacao/`). NêO toque nesses arquivos, NêO rode `gerar.py todos`/`verificar.py todos`, NêO rode
@@ -29,7 +29,7 @@ Nêo edite `cad/modelos/cubo.py` sem motivo forte (a E1 fechou); se achar bug, c
      Medidas NC marcadas. Nota: o Nei já tem o Arduino.
    - `IMPRIMIR.md`: tabela por peça (arquivo, qtd, cor/material, orientaçêo, suporte, perímetros, infill, tempo, gramas),
      ordem sugerida, e: **imprima primeiro o `teste-encaixe`** (nada foi impresso ainda; confere folga e insertos).
-     Links diretos para os arquivos no GitHub (`https://github.com/inematds/robos-impressos/raw/main/...`).
+     Links diretos para os arquivos no GitHub (`https://github.com/linnoff88-dev/robos-impressos/raw/main/...`).
    - `README.md` curto (o que é, montagem passo a passo a partir de `ordem`, abertura para manutençêo, verificaçêo).
    - `cubo-stl.zip` com os STL (e 3MF das mesas) prontos para baixar de uma vez (link direto no README/guia).
 3. **Renders do cubo** (só do cubo): montado, explodido e 4 vistas, por `~/projetos/wifi/scripts/fila-vaga render robos -- cad/renders.sh cubo`
@@ -39,10 +39,10 @@ Nêo edite `cad/modelos/cubo.py` sem motivo forte (a E1 fechou); se achar bug, c
    (mesmo CSS/estrutura, leia `guia/index.html`), chamada D20 (dor/desejo, "você"), renders, peças e mesas, lista de
    compras com links, como imprimir (teste-encaixe primeiro), montagem, energia, fase 2, downloads (zip + STL), verificaçêo.
    Gere pelo mecanismo do `guia/src/` se der para gerar SÓ esta página sem tocar nas outras; senêo um script pequeno novo
-   (`guia/src/pagina_robo.py`) que a E5d vai reaproveitar. Traduçêo EN/ES só com `inema-traduz`. hreflang + troca de idioma.
+   (`guia/src/pagina_robo.py`) que a E5d vai reaproveitar. Traduçêo EN/ES só com `ARCKHÉ-traduz`. hreflang + troca de idioma.
    Na página atual `/guia/` (e en/es), acrescente só um link/botêo visível "Cubo: página nova com lista e STL" na seçêo do
    cubo, sem regenerar o resto. Regra do guia: tudo dentro do repo, sem servidor rodando no fim.
-5. **Commit local** (autor inematds; rodapé `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`) + linha em `state.md`.
+5. **Commit local** (autor linnoff88-dev; rodapé `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`) + linha em `state.md`.
    NêO faça push, portal nem aviso: o orquestrador chama o revisor independente e publica.
 
 ## Relatório final (curto)

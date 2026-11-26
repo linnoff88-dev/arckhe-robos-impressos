@@ -6,7 +6,7 @@
 
 Todo lo que necesitas comprar para armar el carpincho en la fase 1: el cuerpo armado y conectado. El programa viene después, en la fase 2.
 
-Página con la misma lista: https://inematds.github.io/robos-impressos/guia/es/capivara/#comprar
+Página con la misma lista: https://linnoff88-dev.github.io/arckhe-/guia/es/capivara/#comprar
 
 ## Cómo leer la lista
 

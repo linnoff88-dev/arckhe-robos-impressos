@@ -1,6 +1,6 @@
 # robos-impressos — el cuerpo de tu robot mascota, para imprimir en casa
 
-[![robos-impressos — cuatro robots para imprimir en 3D](guia/assets/banner-es.jpg)](https://inematds.github.io/robos-impressos/guia/es/)
+[![robos-impressos — cuatro robots para imprimir en 3D](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ Quieres armar un robot simpático en casa y no sabes por dónde empezar: qué pi
 
 ## 📖 Guía de uso
 
-Guía completa (qué es cada robot, cómo se mueve, paso a paso): **https://inematds.github.io/robos-impressos/guia/es/**
+Guía completa (qué es cada robot, cómo se mueve, paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ## Los cuatro robots
 
@@ -73,7 +73,7 @@ Leyenda: 🧠 tú · ⚙️ comando/script · 🤖 `claude -p`
 | # | Paso | Comando o archivo | Quién |
 |---|---|---|---|
 | 1 | Elegir el robot y leer el resumen | `projetos/<robô>/README.md` | 🧠 |
-| 2 | Descargar los archivos | `projetos/<robô>/<robô>-stl.zip` (o `git clone https://github.com/inematds/robos-impressos.git`) | 🧠 |
+| 2 | Descargar los archivos | `projetos/<robô>/<robô>-stl.zip` (o `git clone https://github.com/linnoff88-dev/robos-impressos.git`) | 🧠 |
 | 3 | Leer los riesgos y comprar las piezas | `projetos/<robô>/LISTA-DE-COMPRAS.md` | 🧠 |
 | 4 | Imprimir el cupón de prueba y revisar los insertos roscados, los tornillos y el servo | `comum/pecas/stl/comum-teste-encaixe.stl` en el laminador | 🧠 |
 | 5 | Medir los componentes marcados **NC** | calibrador; si la medida no coincide, ir al paso 9 | 🧠 |
@@ -100,7 +100,7 @@ Leyenda: 🧠 tú · ⚙️ comando/script · 🤖 `claude -p`
 | 21 | Publicar | `git add`, `git commit` y `git push` (GitHub Pages) | 🧠 |
 
 En los pasos 15 a 19, `<robô>` es el nombre de la carpeta: `dino`, `capivara`, `cubo` o `cubo-rodas`. La traducción usa el comando
-`inema-traduz`, que pertenece a la máquina de quien mantiene el proyecto. Actualmente, ningún paso usa `claude -p`.
+`ARCKHÉ-traduz`, que pertenece a la máquina de quien mantiene el proyecto. Actualmente, ningún paso usa `claude -p`.
 
 ## Estado
 
@@ -108,4 +108,4 @@ Versión **v1.1.2**. Los cuatro robots pasan las 11 pruebas del verificador: mal
 
 ---
 
-Hecho por [INEMA.CLUB](https://inema.club).
+Hecho por [ARCKHÉ AI](https://ARCKHÉ AI).

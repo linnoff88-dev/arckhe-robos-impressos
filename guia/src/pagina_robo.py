@@ -10,14 +10,14 @@ Fontes:
   guia/src/robos/<robo>.pt.json        textos da página deste robô (e os rótulos do esquema, chaves sv_*)
   guia/src/robo.html                   estrutura única da página (os textos entram por [[chave]])
   projetos/<robo>/*.md                 docs em português; os blocos <!-- GERADO:x --> sêo preenchidos aqui. Os arquivos
-                                       <nome>.en.md e <nome>.es.md sêo GERADOS (prosa pelo inema-traduz, tabelas daqui)
+                                       <nome>.en.md e <nome>.es.md sêo GERADOS (prosa pelo ARCKHÉ-traduz, tabelas daqui)
 
 Robôs: cubo, dino, capivara, cubo-rodas (dicionário ROBOS). O esquema dos bichos é guia/src/esquema_bicho.py e o do cubo
 que roda, guia/src/esquema_cubo_rodas.py (os dois desenham com guia/src/esquema_base.py).
 
 Uso (sempre com o venv do repo; troque `cubo` pelo robô):
   .venv/bin/python guia/src/pagina_robo.py docs cubo [pt en es]   blocos GERADO dos .md + versões .en.md/.es.md
-  .venv/bin/python guia/src/pagina_robo.py traduzir cubo [en es]  EN e ES pelo inema-traduz (só o que falta ou mudou)
+  .venv/bin/python guia/src/pagina_robo.py traduzir cubo [en es]  EN e ES pelo ARCKHÉ-traduz (só o que falta ou mudou)
   .venv/bin/python guia/src/pagina_robo.py esquema cubo [pt en es] ligacao.<lg>.svg (docs e guia/<robô>/assets/)
   .venv/bin/python guia/src/pagina_robo.py pagina cubo [pt en es] guia/cubo/, guia/en/cubo/, guia/es/cubo/
   .venv/bin/python guia/src/pagina_robo.py zip cubo               projetos/cubo/cubo-stl.zip
@@ -45,10 +45,10 @@ sys.path.insert(0, str(RAIZ / "comum"))     # pacote `cad`: só o registro id �
 from cad.caminhos import MODELOS  # noqa: E402
 import montar            # noqa: E402  (cabeça/CSS/rodapé do template do guia)
 import semelhanca as SEM  # noqa: E402  (IoU de comparacao/semelhanca.json, mesma conta do alvo das tabelas)
-import traduzir as TR    # noqa: E402  (pedido ao inema-traduz e conferência de tags)
+import traduzir as TR    # noqa: E402  (pedido ao ARCKHÉ-traduz e conferência de tags)
 
-REPO = "https://github.com/inematds/robos-impressos"
-SITE = "https://inematds.github.io/robos-impressos/guia/"
+REPO = "https://github.com/linnoff88-dev/robos-impressos"
+SITE = "https://linnoff88-dev.github.io/arckhe-/guia/"
 RAW = REPO + "/raw/main/"
 BLOB = REPO + "/blob/main/"
 TREE = REPO + "/tree/main/"
@@ -313,7 +313,7 @@ def _traduz(pt, dest, cache, lg, lote=36, extra=""):
         regras = GLOSSARIO + extra + ("\n" + MD_REGRA if any(k.startswith("d_") for k in bloco) else "")
         out = None
         for tentativa in range(3):
-            r = subprocess.run(["inema-traduz"], input=TR.pedido(lg, bloco).replace("- Números, unidades", regras + "\n- Números, unidades", 1), capture_output=True, text=True, timeout=1500)
+            r = subprocess.run(["ARCKHÉ-traduz"], input=TR.pedido(lg, bloco).replace("- Números, unidades", regras + "\n- Números, unidades", 1), capture_output=True, text=True, timeout=1500)
             mo = re.search(r"\{.*\}", r.stdout.strip(), re.S)
             try:
                 out = json.loads(mo.group(0))

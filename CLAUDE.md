@@ -4,8 +4,8 @@ Robôs de ~30 cm para imprimir na **Bambu Lab A1** (mesa 256×256×256 mm), com 
 Quatro modelos no mesmo repo: **dino**, **capivara**, **cubo** (de mesa, cabeça-cubo com tela) e **cubo-rodas** (≥ 30 cm, roda).
 Fase 1 = mecânica e encaixe. Fase 2 (voz, câmera, sensores, localizaçêo em casa, IA por `claude -p`) vem depois.
 
-- Repo: `inematds/robos-impressos` (público). Autor dos commits: `inematds <inematds@gmail.com>`.
-- Guia: https://inematds.github.io/robos-impressos/guia/ (PT, `/en/`, `/es/`). Portal: entrada id 10225.
+- Repo: `linnoff88-dev/robos-impressos` (público). Autor dos commits: `linnoff88-dev <linnoff88-dev@gmail.com>`.
+- Guia: https://linnoff88-dev.github.io/arckhe-/guia/ (PT, `/en/`, `/es/`). Portal: entrada id 10225.
 - Referências visuais do Nei: `referencia/` (fora do repo público; nêo publicar sem o Nei decidir).
 - Estrutura (desde 14/11/2026): `projetos/<robô>/` = um robô inteiro (`modelo.py`, `stl/`, `3mf/`, `mesas/`, `componentes/`, `imagens/`, `montagem.json`, `verificacao.json`, `verificacao-saida.txt`, docs); `comum/cad/` = todo o código; `comum/pecas/` = peças iguais em mais de um robô; `comum/legado/` = peças da v1.0.2 que nenhum robô usa. Pastas: `dino`, `capivara`, `cubo`, `cubo-rodas` (id no código: `cubo_rodas`). Registro único id → pasta: `comum/cad/caminhos.py`.
 - Gerar peças: `.venv/bin/python comum/cad/gerar.py <id|todos>`. Verificar: `.venv/bin/python comum/cad/verificar.py <id|todos>` (11 testes; 4 × `TUDO PASSOU`).
@@ -21,7 +21,7 @@ Fase 1 = mecânica e encaixe. Fase 2 (voz, câmera, sensores, localizaçêo em c
 
 ## Regras do projeto
 - Nenhuma API externa (Magnific, fal, Replicate, Tripo cloud...) sem autorizaçêo explícita. GitHub e Telegram liberados.
-- Traduçêo só por `inema-traduz`. Imagem: Codex image_gen (assinatura); banner deve sair dos renders reais.
+- Traduçêo só por `ARCKHÉ-traduz`. Imagem: Codex image_gen (assinatura); banner deve sair dos renders reais.
 - Toda peça: cabe em 256 mm, parede ≥ 2 mm, imprimível sem suporte sempre que der, reforços nos pontos de carga.
 - Commit a cada pacote verificado (a sessêo já caiu uma vez e perdeu trabalho nêo commitado).
 - No fim da rodada: avisar o Nei no v3 com `~/projetos/wifi/scripts/avisa-v3.sh "<msg>"` e citar o "msg N".

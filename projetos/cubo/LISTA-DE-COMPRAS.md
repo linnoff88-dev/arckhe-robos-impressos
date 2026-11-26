@@ -7,7 +7,7 @@
 Tudo o que você precisa comprar para montar o robô quadrado de mesa na fase 1: o corpo montado e ligado. O programa
 vem depois, na fase 2.
 
-Página com a mesma lista: https://inematds.github.io/robos-impressos/guia/cubo/#comprar
+Página com a mesma lista: https://linnoff88-dev.github.io/arckhe-/guia/cubo/#comprar
 
 ## Como ler a lista
 

@@ -7,7 +7,7 @@ Fontes:
                                     junto com as imagens; as de referência têm autorizaçêo registrada em decisions.md)
   comparacao/semelhanca.json        os números (guia/src/semelhanca.py: mesma conta do alvo das tabelas, sem arredondar)
   projetos/<robô>/montagem.json     altura da junta do pescoço e abertura da boca citadas no texto
-  guia/src/evolucao.html            estrutura única; guia/src/evolucao.pt.json = textos (EN/ES pelo inema-traduz, com cache)
+  guia/src/evolucao.html            estrutura única; guia/src/evolucao.pt.json = textos (EN/ES pelo ARCKHÉ-traduz, com cache)
 Nenhum número de medida é digitado no texto: entra por [[MARCADOR]].
 
 Uso:

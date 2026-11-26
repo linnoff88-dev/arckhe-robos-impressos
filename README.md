@@ -6,7 +6,7 @@
 </div>
 
 
-[![robos-impressos ê¢â¬â quatro robêÂ´s para imprimir em 3D](guia/assets/banner.jpg)](https://inematds.github.io/robos-impressos/guia/)
+[![robos-impressos ê¢â¬â quatro robêÂ´s para imprimir em 3D](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -16,7 +16,7 @@ VocêÂª quer montar um robêÂ´ simpêÂ¡tico em casa e nêÂ£o sab
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (o que êÂ© cada robêÂ´, como se move, passo a passo): **https://inematds.github.io/robos-impressos/guia/**
+Guia completo (o que êÂ© cada robêÂ´, como se move, passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## Os quatro robêÂ´s
 
@@ -79,7 +79,7 @@ Legenda: ê°Å¸Â§Â  vocêÂª êÂ· ê¢Å¡â¢ê¯Â¸Â comand
 | # | Passo | Comando ou arquivo | Quem |
 |---|---|---|---|
 | 1 | Escolher o robêÂ´ e ler o resumo | `projetos/<robêÂ´>/README.md` | ê°Å¸Â§Â  |
-| 2 | Baixar os arquivos | `projetos/<robêÂ´>/<robêÂ´>-stl.zip` (ou `git clone https://github.com/inematds/robos-impressos.git`) | ê°Å¸Â§Â  |
+| 2 | Baixar os arquivos | `projetos/<robêÂ´>/<robêÂ´>-stl.zip` (ou `git clone https://github.com/linnoff88-dev/robos-impressos.git`) | ê°Å¸Â§Â  |
 | 3 | Ler os riscos e comprar as peêÂ§as | `projetos/<robêÂ´>/LISTA-DE-COMPRAS.md` | ê°Å¸Â§Â  |
 | 4 | Imprimir o cupom de teste e conferir insertos, parafusos e servo | `comum/pecas/stl/comum-teste-encaixe.stl` no fatiador | ê°Å¸Â§Â  |
 | 5 | Medir os componentes marcados **NC** | paquêÂ­metro; se a medida nêÂ£o bater, passo 9 | ê°Å¸Â§Â  |
@@ -106,7 +106,7 @@ Legenda: ê°Å¸Â§Â  vocêÂª êÂ· ê¢Å¡â¢ê¯Â¸Â comand
 | 21 | Publicar | `git add`, `git commit` e `git push` (GitHub Pages) | ê°Å¸Â§Â  |
 
 Nos passos 15 a 19, `<robêÂ´>` êÂ© o nome da pasta: `dino`, `capivara`, `cubo` ou `cubo-rodas`. A traduêÂ§êÂ£o usa o comando
-`inema-traduz`, que êÂ© da mêÂ¡quina de quem mantêÂ©m o projeto. Nenhum passo usa `claude -p` hoje.
+`ARCKHÉ-traduz`, que êÂ© da mêÂ¡quina de quem mantêÂ©m o projeto. Nenhum passo usa `claude -p` hoje.
 
 ## Estado
 
@@ -114,7 +114,7 @@ VersêÂ£o **v1.1.2**. Os quatro robêÂ´s passam nos 11 testes do verific
 
 ---
 
-Feito por [INEMA.CLUB](https://inema.club).
+Feito por [ARCKHÉ AI](https://ARCKHÉ AI).
 
 ---
 

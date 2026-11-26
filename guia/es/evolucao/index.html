@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antes y después: el carpincho, el dinosaurio y el robot cuadrado junto al dibujo de referencia — robos-impressos</title>
 <meta name="description" content="El carpincho, el dinosaurio y el robot cuadrado de mesa de robos-impressos antes (v1.0.2) y después (v1.1.2), junto al dibujo de referencia: imágenes desde las mismas vistas, medida de semejanza por vista (IoU), techo, objetivo, qué cambió por dentro y el banner antiguo junto al nuevo.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robos-impressos/guia/evolucao/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/robos-impressos/guia/en/evolucao/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/robos-impressos/guia/es/evolucao/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/evolucao/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/evolucao/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/evolucao/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -219,9 +219,9 @@ nav .brand,nav .links a.sec{white-space:nowrap}
   <a class="brand" href="../"><span class="emoji">🦖</span> robos-impressos</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#ler">El número</a>
@@ -231,7 +231,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
     <a class="sec" href="#metodo">Método</a>
     <span class="lang"><a href="../../evolucao/">PT</a><a href="../../en/evolucao/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema claro/oscuro" title="Alternar tema claro/oscuro">🌙</button>
-    <a class="btn" href="https://github.com/inematds/robos-impressos" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/robos-impressos" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -448,7 +448,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
   <p class="sub">El protocolo es el mismo para el antes, el después y la malla. Si la regla cambiara a mitad del proceso, los números no serían comparables.</p>
   <ol class="lista"><li>Cada vista del dibujo se convierte en una silueta: el personaje recortado del fondo.</li><li>El modelo se dibuja sin perspectiva, solo con las piezas impresas, las ruedas y la esfera de apoyo, en pose neutra y sin los componentes de la fase 2.</li><li>Las dos siluetas tienen la misma altura (400 píxeles), la base en la misma línea y el centro alineado.</li><li>La regla parte del ángulo acordado para la vista, prueba los ángulos cercanos (25° hacia cada lado, de 5 en 5, y cinco alturas de cámara) y guarda el IoU más alto.</li><li>El número de cada robot es el promedio simple de las vistas medidas.</li></ol>
   <p class="nota">Dinosaurio: el objetivo es 0,855. El cálculo usa los valores sin redondear (0,8137 y 0,8972). Si se hiciera con los números ya redondeados de las tablas (0,814 y 0,897), daría 0,856: la diferencia se debe solo al redondeo.</p>
-  <p class="nota">Los números se obtienen de <code>comparacao/semelhanca.json</code>, generado por el programa <code>comum/cad/comparar.py</code>. La tabla completa, con el ángulo elegido para cada vista, está en <a href="https://github.com/inematds/robos-impressos/blob/main/comparacao/semelhanca.md" target="_blank" rel="noopener">comparacao/semelhanca.md</a> (en portugués).</p>
+  <p class="nota">Los números se obtienen de <code>comparacao/semelhanca.json</code>, generado por el programa <code>comum/cad/comparar.py</code>. La tabla completa, con el ángulo elegido para cada vista, está en <a href="https://github.com/linnoff88-dev/robos-impressos/blob/main/comparacao/semelhanca.md" target="_blank" rel="noopener">comparacao/semelhanca.md</a> (en portugués).</p>
   <p class="nota">Para repetir la medición se necesitan las imágenes de referencia. No forman parte del repositorio: solo se publicaron las que se muestran en esta página.</p>
 </div></section>
 
@@ -467,8 +467,8 @@ nav .brand,nav .links a.sec{white-space:nowrap}
     <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
     <p style="margin-top:18px">robos-impressos · v1.1.2 · contenido abierto y gratuito ·
       <a href="../">guía general de los robots</a> ·
-      <a href="https://github.com/inematds/robos-impressos">inematds/robos-impressos</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/robos-impressos">linnoff88-dev/robos-impressos</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 <a class="topo" href="#top" aria-label="Volver arriba" title="Volver arriba">↑</a>

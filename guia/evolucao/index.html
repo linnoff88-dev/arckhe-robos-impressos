@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antes e depois: a capivara, o dinossauro e o robô quadrado ao lado do desenho de referência — robos-impressos</title>
 <meta name="description" content="A capivara, o dinossauro e o robô quadrado de mesa do robos-impressos antes (v1.0.2) e depois (v1.1.2), ao lado do desenho de referência: imagens nas mesmas vistas, medida de semelhança por vista (IoU), teto, alvo, o que mudou por dentro e o banner antigo ao lado do novo.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robos-impressos/guia/evolucao/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/robos-impressos/guia/en/evolucao/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/robos-impressos/guia/es/evolucao/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/evolucao/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/evolucao/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/evolucao/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -219,9 +219,9 @@ nav .brand,nav .links a.sec{white-space:nowrap}
   <a class="brand" href="../"><span class="emoji">🦖</span> robos-impressos</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#ler">O número</a>
@@ -231,7 +231,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
     <a class="sec" href="#metodo">Método</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="../en/evolucao/">EN</a><a href="../es/evolucao/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">🌙</button>
-    <a class="btn" href="https://github.com/inematds/robos-impressos" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/robos-impressos" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -448,7 +448,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
   <p class="sub">O protocolo é o mesmo para o antes, o depois e a malha. Se a régua mudasse no meio, os números nêo se comparariam.</p>
   <ol class="lista"><li>Cada vista do desenho vira uma silhueta: o personagem recortado do fundo.</li><li>O modelo é desenhado sem perspectiva, só com as peças impressas, as rodas e a esfera de apoio, na pose neutra e sem os componentes da fase 2.</li><li>As duas silhuetas ficam com a mesma altura (400 pixels), a base na mesma linha e o centro alinhado.</li><li>A régua parte do ângulo combinado para a vista, testa os vizinhos (25° para cada lado, de 5 em 5, e cinco alturas de câmera) e guarda o maior IoU.</li><li>O número de cada robô é a média simples das vistas medidas.</li></ol>
   <p class="nota">Dinossauro: o alvo é 0,855. A conta usa os valores sem arredondar (0,8137 e 0,8972). Feita com os números já arredondados das tabelas (0,814 e 0,897), ela daria 0,856: a diferença é só de arredondamento.</p>
-  <p class="nota">Os números saem de <code>comparacao/semelhanca.json</code>, gravado pelo programa <code>comum/cad/comparar.py</code>. A tabela completa, com o ângulo escolhido em cada vista, está em <a href="https://github.com/inematds/robos-impressos/blob/main/comparacao/semelhanca.md" target="_blank" rel="noopener">comparacao/semelhanca.md</a> (em português).</p>
+  <p class="nota">Os números saem de <code>comparacao/semelhanca.json</code>, gravado pelo programa <code>comum/cad/comparar.py</code>. A tabela completa, com o ângulo escolhido em cada vista, está em <a href="https://github.com/linnoff88-dev/robos-impressos/blob/main/comparacao/semelhanca.md" target="_blank" rel="noopener">comparacao/semelhanca.md</a> (em português).</p>
   <p class="nota">Para repetir a medida sêo necessárias as imagens de referência. Elas nêo fazem parte do repositório: só as mostradas nesta página foram publicadas.</p>
 </div></section>
 
@@ -467,8 +467,8 @@ nav .brand,nav .links a.sec{white-space:nowrap}
     <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
     <p style="margin-top:18px">robos-impressos · v1.1.2 · conteúdo aberto e gratuito ·
       <a href="../">guia geral dos robôs</a> ·
-      <a href="https://github.com/inematds/robos-impressos">inematds/robos-impressos</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/robos-impressos">linnoff88-dev/robos-impressos</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 <a class="topo" href="#top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</a>

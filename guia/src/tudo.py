@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenera o GUIA INTEIRO com um comando: entrada + página de cada robô + evoluçêo, em PT, EN e ES, e confere tudo.
 
-  .venv/bin/python guia/src/tudo.py                  tudo (traduz só o texto que falta ou mudou, pelo inema-traduz)
+  .venv/bin/python guia/src/tudo.py                  tudo (traduz só o texto que falta ou mudou, pelo ARCKHÉ-traduz)
   .venv/bin/python guia/src/tudo.py --sem-traduzir   nêo chama o tradutor (para se houver texto sem traduçêo)
   .venv/bin/python guia/src/tudo.py --so-conferir    só as conferências
 

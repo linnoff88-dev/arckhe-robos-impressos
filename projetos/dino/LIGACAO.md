@@ -10,7 +10,7 @@ que está aqui, vale o nome da placa.
 
 ![Esquema de ligaçêo do dinossauro: bateria, fusível, placa de proteçêo, carregador, chave, conversores, driver dos motores, Arduino com Sensor Shield, servos e Raspberry Pi](ligacao.pt.svg)
 
-Página com o mesmo esquema: https://inematds.github.io/robos-impressos/guia/dino/#energia
+Página com o mesmo esquema: https://linnoff88-dev.github.io/arckhe-/guia/dino/#energia
 
 Toda a solda do robô é feita na bancada, nos preparos 1, 2 e 3. Na montagem só há bornes e encaixes. Os passos
 numerados dos 4 preparos sêo os mesmos da página.

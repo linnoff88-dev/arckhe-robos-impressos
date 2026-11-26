@@ -1,7 +1,7 @@
 # CONTEXTO da rodada 2 (leia inteiro antes de mexer) — robos-impressos
 
-Repo: `~/projetos/robos-impressos` (remoto `inematds/robos-impressos`, branch main, publicado; guia em
-https://inematds.github.io/robos-impressos/guia/ + /en/ + /es/). Estado de partida: tag `v1.0.2` + commit `ab51a39`.
+Repo: `~/projetos/robos-impressos` (remoto `linnoff88-dev/robos-impressos`, branch main, publicado; guia em
+https://linnoff88-dev.github.io/arckhe-/guia/ + /en/ + /es/). Estado de partida: tag `v1.0.2` + commit `ab51a39`.
 Fase 1 = SÓ mecânica e encaixe. Nada foi impresso. Tudo em português do Brasil.
 
 ## Comandos (sempre com o venv do repo)
@@ -58,9 +58,9 @@ Sobreposiçêo proposital (eixo no cubo da roda, horn no rebaixo) entra em `Mode
 
 ## Regras do Nei que valem aqui
 - NENHUMA API externa/paga (Magnific, fal, Replicate, Tripo, OpenRouter…). Codex e Claude só pela assinatura. Baixar
-  pesos abertos (Hugging Face) para rodar LOCAL é permitido. Traduçêo EN/ES só por `inema-traduz`.
+  pesos abertos (Hugging Face) para rodar LOCAL é permitido. Traduçêo EN/ES só por `ARCKHÉ-traduz`.
 - NêO postar no Telegram, NêO mexer no portal, NêO consultar o Vercel. Push e tag: só a etapa final (E5) faz.
-- Commits locais ao fim de cada pacote: autor `inematds <inematds@gmail.com>` (já configurado no repo), mensagem
+- Commits locais ao fim de cada pacote: autor `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado no repo), mensagem
   terminando com `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Sem `git push`.
 - Nêo inventar número: medida de componente com fonte (URL) ou marcada NC; tempo/filamento/preço = estimativa.
 - Falha real corrigida → linha no topo da tabela de `FALHAS.md` do repo. Barreira de ambiente → linha em

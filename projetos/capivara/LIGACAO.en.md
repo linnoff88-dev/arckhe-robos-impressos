@@ -10,7 +10,7 @@ the one shown here, use the name printed on the board.
 
 ![Capybara wiring diagram: battery, fuse, protection board, charger, switch, converters, motor driver, Arduino with Sensor Shield, servos, and Raspberry Pi](ligacao.en.svg)
 
-Page with the same diagram: https://inematds.github.io/robos-impressos/guia/en/capivara/#energia
+Page with the same diagram: https://linnoff88-dev.github.io/arckhe-/guia/en/capivara/#energia
 
 All soldering for the robot is done on the workbench, in prep steps 1, 2, and 3. During assembly, you only use screw terminals and plug-in connections. The numbered steps in the 4 prep steps are the same as on the page.
 

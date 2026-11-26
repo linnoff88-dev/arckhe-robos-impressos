@@ -6,7 +6,7 @@
 
 Everything you need to buy to build the capybara in phase 1: the assembled and wired body. The program comes later, in phase 2.
 
-Page with the same list: https://inematds.github.io/robos-impressos/guia/en/capivara/#comprar
+Page with the same list: https://linnoff88-dev.github.io/arckhe-/guia/en/capivara/#comprar
 
 ## How to read the list
 

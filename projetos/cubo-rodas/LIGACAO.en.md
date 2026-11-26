@@ -10,7 +10,7 @@ the one shown here, use the name printed on the board.
 
 ![Wiring diagram for the square robot on wheels, in two drawings. Power: batteries, fuse, protection board, charger, switch, terminal block, converters, and motor driver. Signals: Arduino with Sensor Shield, motor driver, motors with encoders, servos, and Raspberry Pi](ligacao.en.svg)
 
-Robot page: https://inematds.github.io/robos-impressos/guia/en/cubo-rodas/
+Robot page: https://linnoff88-dev.github.io/arckhe-/guia/en/cubo-rodas/
 
 All soldering for the robot is done at the workbench, in prep steps 1, 2, and 3. Assembly only involves screw terminals and plug-in connections.
 

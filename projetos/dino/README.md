@@ -20,11 +20,11 @@ no computador (resultado no fim).
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |
 | Pôr os servos no centro | [firmware/centrar_servos/centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino) |
-| Baixar tudo | [dino-stl.zip](https://github.com/inematds/robos-impressos/raw/main/projetos/dino/dino-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
+| Baixar tudo | [dino-stl.zip](https://github.com/linnoff88-dev/robos-impressos/raw/main/projetos/dino/dino-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
 | STL, 3MF, mesas | `projetos/dino/stl/`, `projetos/dino/3mf/`, `projetos/dino/mesas/` (+ as peças comuns de `comum/pecas/stl/`) |
 | Imagens | `projetos/dino/imagens/` (renders do modelo: montado, explodido, esqueleto, mesas e 4 vistas) |
 | Modelo | `projetos/dino/modelo.py`, `comum/cad/comum/` (casca, cabeça, esqueleto), seçêo `DINO` de `comum/cad/parametros.py` |
-| Ver o robô e seguir o guia | https://inematds.github.io/robos-impressos/guia/dino/ (também em `/guia/en/dino/` e `/guia/es/dino/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/dino/ (também em `/guia/en/dino/` e `/guia/es/dino/`) |
 
 ![Dinossauro montado](imagens/dino-montado.jpg)
 
@@ -150,7 +150,7 @@ Saída real de `.venv/bin/python comum/cad/verificar.py dino` (cópia completa e
 .venv/bin/python comum/cad/gerar.py dino                      # STL, 3MF, mesas, montagem.json
 .venv/bin/python comum/cad/verificar.py dino                  # 11 testes
 .venv/bin/python guia/src/pagina_robo.py docs dino pt     # blocos GERADO destes arquivos
-.venv/bin/python guia/src/pagina_robo.py traduzir dino    # EN e ES pelo inema-traduz (só o que mudou)
+.venv/bin/python guia/src/pagina_robo.py traduzir dino    # EN e ES pelo ARCKHÉ-traduz (só o que mudou)
 .venv/bin/python guia/src/pagina_robo.py docs dino        # versões .en.md e .es.md
 .venv/bin/python guia/src/pagina_robo.py esquema dino     # ligacao.<idioma>.svg
 .venv/bin/python guia/src/pagina_robo.py zip dino         # dino-stl.zip

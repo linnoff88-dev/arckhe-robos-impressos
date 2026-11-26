@@ -9,9 +9,9 @@ por composiçêo (PIL), nunca por IA.
   .venv/bin/python comum/cad/banners.py tudo
   opções: --rascunho (cenas em 1/2 da resoluçêo e poucas amostras, para conferir o enquadramento)
 
-Textos: comum/cad/banners.textos.json (PT original; EN/ES pelo inema-traduz). Fontes: Sora (variável) e Montserrat
+Textos: comum/cad/banners.textos.json (PT original; EN/ES pelo ARCKHÉ-traduz). Fontes: Sora (variável) e Montserrat
 Black, procuradas em ~/.claude/skills/projetos-landing-guia/assets/fontes e ~/.local/share/fonts (se faltarem, cai
-na DejaVu e avisa). Padrêo INEMA (~/projetos/inema-design/DESIGN.md, linha Banner): fundo escuro com luz âmbar, letras
+na DejaVu e avisa). Padrêo ARCKHÉ (~/projetos/ARCKHÉ-design/DESIGN.md, linha Banner): fundo escuro com luz âmbar, letras
 brancas + UMA palavra grande em dourado, 1400 px, um banner por idioma.
 """
 import json

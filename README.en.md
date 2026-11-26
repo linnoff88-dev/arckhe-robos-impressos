@@ -1,6 +1,6 @@
 # robos-impressos — your pet robot’s body, ready to print at home
 
-[![robos-impressos — four robots to 3D print](guia/assets/banner-en.jpg)](https://inematds.github.io/robos-impressos/guia/en/)
+[![robos-impressos — four robots to 3D print](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ You want to build a friendly robot at home, but don’t know where to start: whi
 
 ## 📖 User guide
 
-Complete guide (what each robot is, how it moves, step by step): **https://inematds.github.io/robos-impressos/guia/en/**
+Complete guide (what each robot is, how it moves, step by step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ## The four robots
 
@@ -73,7 +73,7 @@ Legend: 🧠 you · ⚙️ command/script · 🤖 `claude -p`
 | # | Step | Command or file | Who |
 |---|---|---|---|
 | 1 | Choose a robot and read the summary | `projetos/<robô>/README.md` | 🧠 |
-| 2 | Download the files | `projetos/<robô>/<robô>-stl.zip` (or `git clone https://github.com/inematds/robos-impressos.git`) | 🧠 |
+| 2 | Download the files | `projetos/<robô>/<robô>-stl.zip` (or `git clone https://github.com/linnoff88-dev/robos-impressos.git`) | 🧠 |
 | 3 | Read the risks and buy the parts | `projetos/<robô>/LISTA-DE-COMPRAS.md` | 🧠 |
 | 4 | Print the test coupon and check threaded inserts, screws, and servo | `comum/pecas/stl/comum-teste-encaixe.stl` in the slicer | 🧠 |
 | 5 | Measure the components marked **NC** | caliper; if the measurement doesn’t match, go to step 9 | 🧠 |
@@ -99,7 +99,7 @@ Legend: 🧠 you · ⚙️ command/script · 🤖 `claude -p`
 | 20 | Translate this README | `.venv/bin/python guia/src/traduzir_readme.py && .venv/bin/python comum/cad/tabelas.py --docs` | ⚙️ |
 | 21 | Publish | `git add`, `git commit`, and `git push` (GitHub Pages) | 🧠 |
 
-In steps 15 to 19, `<robô>` is the folder name: `dino`, `capivara`, `cubo`, or `cubo-rodas`. Translation uses the `inema-traduz` command, which is on the project maintainer’s machine. No step uses `claude -p` today.
+In steps 15 to 19, `<robô>` is the folder name: `dino`, `capivara`, `cubo`, or `cubo-rodas`. Translation uses the `ARCKHÉ-traduz` command, which is on the project maintainer’s machine. No step uses `claude -p` today.
 
 ## Status
 
@@ -107,4 +107,4 @@ Version **v1.1.2**. All four robots pass the verifier’s 11 tests: closed mesh,
 
 ---
 
-Made by [INEMA.CLUB](https://inema.club).
+Made by [ARCKHÉ AI](https://ARCKHÉ AI).

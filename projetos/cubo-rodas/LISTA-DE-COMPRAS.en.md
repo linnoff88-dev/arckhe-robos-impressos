@@ -7,7 +7,7 @@
 Everything you need to buy to assemble the square robot on wheels in phase 1: the body assembled and wired. The program
 comes later, in phase 2.
 
-Robot page: https://inematds.github.io/robos-impressos/guia/en/cubo-rodas/
+Robot page: https://linnoff88-dev.github.io/arckhe-/guia/en/cubo-rodas/
 
 ## How to read the list
 
