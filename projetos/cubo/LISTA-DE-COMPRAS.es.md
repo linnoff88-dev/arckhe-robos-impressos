@@ -7,7 +7,7 @@
 Todo lo que necesitas comprar para armar el robot cuadrado de mesa en la fase 1: el cuerpo ensamblado y conectado. El programa
 viene después, en la fase 2.
 
-Página con la misma lista: https://linnoff88-dev.github.io/arckhe-/guia/es/cubo/#comprar
+Página con la misma lista: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/cubo/#comprar
 
 ## Cómo leer la lista
 

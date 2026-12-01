@@ -1,124 +1,111 @@
-ï»¿# robos-impressos ê¢â¬â o corpo do seu robêÂ´ de estimaêÂ§êÂ£o, para imprimir em casa
+# robos-impressos — o corpo do seu robô de estimação, para imprimir em casa
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+[![robos-impressos — quatro robôs para imprimir em 3D](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/)
 
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![robos-impressos ê¢â¬â quatro robêÂ´s para imprimir em 3D](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
+## O que é
 
-**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
+Você quer montar um robô simpático em casa e não sabe por onde começar: que peça imprimir, o que comprar, onde vai cada fio. O **robos-impressos** é um conjunto de quatro robôs para imprimir em 3D: um dinossauro e uma capivara de 30 cm, que rodam pelo chão; um robô quadrado de mesa, com tela no rosto; e um robô quadrado de 30 cm, que roda. Cada um tem a sua pasta, com os arquivos já na posição de impressão, a lista de compras com preço estimado e link, o guia de impressão e o esquema de ligação fio a fio. Serve para quem tem acesso a uma impressora 3D com mesa de 256 mm e quer montar, aprender ou ensinar robótica. Esta é a fase 1: o corpo impresso, montado e ligado. O programa (andar, voz, câmera, inteligência) é a fase 2 e ainda não foi feito. E um aviso honesto: é um projeto digital conferido por script. Ninguém imprimiu estas peças ainda, e a parte elétrica não foi testada na bancada.
 
-## O que êÂ©
+## 📖 Guia de uso
 
-VocêÂª quer montar um robêÂ´ simpêÂ¡tico em casa e nêÂ£o sabe por onde comeêÂ§ar: que peêÂ§a imprimir, o que comprar, onde vai cada fio. O **robos-impressos** êÂ© um conjunto de quatro robêÂ´s para imprimir em 3D: um dinossauro e uma capivara de 30 cm, que rodam pelo chêÂ£o; um robêÂ´ quadrado de mesa, com tela no rosto; e um robêÂ´ quadrado de 30 cm, que roda. Cada um tem a sua pasta, com os arquivos jêÂ¡ na posiêÂ§êÂ£o de impressêÂ£o, a lista de compras com preêÂ§o estimado e link, o guia de impressêÂ£o e o esquema de ligaêÂ§êÂ£o fio a fio. Serve para quem tem acesso a uma impressora 3D com mesa de 256 mm e quer montar, aprender ou ensinar robêÂ³tica. Esta êÂ© a fase 1: o corpo impresso, montado e ligado. O programa (andar, voz, cêÂ¢mera, inteligêÂªncia) êÂ© a fase 2 e ainda nêÂ£o foi feito. E um aviso honesto: êÂ© um projeto digital conferido por script. NinguêÂ©m imprimiu estas peêÂ§as ainda, e a parte elêÂ©trica nêÂ£o foi testada na bancada.
+Guia completo (o que é cada robô, como se move, passo a passo): **https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/**
 
-## ê°Å¸ââ Guia de uso
+## Os quatro robôs
 
-Guia completo (o que êÂ© cada robêÂ´, como se move, passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
-
-## Os quatro robêÂ´s
-
-| Dinossauro | Capivara | RobêÂ´ quadrado de mesa | RobêÂ´ quadrado que roda |
+| Dinossauro | Capivara | Robô quadrado de mesa | Robô quadrado que roda |
 |---|---|---|---|
-| ![dinossauro](projetos/dino/imagens/dino-montado.jpg) | ![capivara](projetos/capivara/imagens/capivara-montado.jpg) | ![robêÂ´ quadrado de mesa](projetos/cubo/imagens/cubo-montado.jpg) | ![robêÂ´ quadrado que roda](projetos/cubo-rodas/imagens/cubo_rodas-montado.jpg) |
-| Roda, vira e inclina a cabeêÂ§a, abre a boca e mexe os 2 braêÂ§os | Roda, vira e inclina a cabeêÂ§a e abre a boca | De mesa: cabeêÂ§a com tela de 3,5", gira êÂ±170êÂ° e inclina | Roda com 2 motores com encoder; cabeêÂ§a com tela de 5", gira êÂ±170êÂ° e inclina |
+| ![dinossauro](projetos/dino/imagens/dino-montado.jpg) | ![capivara](projetos/capivara/imagens/capivara-montado.jpg) | ![robô quadrado de mesa](projetos/cubo/imagens/cubo-montado.jpg) | ![robô quadrado que roda](projetos/cubo-rodas/imagens/cubo_rodas-montado.jpg) |
+| Roda, vira e inclina a cabeça, abre a boca e mexe os 2 braços | Roda, vira e inclina a cabeça e abre a boca | De mesa: cabeça com tela de 3,5", gira ±170° e inclina | Roda com 2 motores com encoder; cabeça com tela de 5", gira ±170° e inclina |
 | [projetos/dino/](projetos/dino/README.md) | [projetos/capivara/](projetos/capivara/README.md) | [projetos/cubo/](projetos/cubo/README.md) | [projetos/cubo-rodas/](projetos/cubo-rodas/README.md) |
-| [comprar](projetos/dino/LISTA-DE-COMPRAS.md) êÂ· [imprimir](projetos/dino/IMPRIMIR.md) êÂ· [ligar](projetos/dino/LIGACAO.md) êÂ· [plano](projetos/dino/PLANO.md) | [comprar](projetos/capivara/LISTA-DE-COMPRAS.md) êÂ· [imprimir](projetos/capivara/IMPRIMIR.md) êÂ· [ligar](projetos/capivara/LIGACAO.md) êÂ· [plano](projetos/capivara/PLANO.md) | [comprar](projetos/cubo/LISTA-DE-COMPRAS.md) êÂ· [imprimir](projetos/cubo/IMPRIMIR.md) êÂ· [ligar](projetos/cubo/LIGACAO.md) êÂ· [plano](projetos/cubo/PLANO.md) | [comprar](projetos/cubo-rodas/LISTA-DE-COMPRAS.md) êÂ· [imprimir](projetos/cubo-rodas/IMPRIMIR.md) êÂ· [ligar](projetos/cubo-rodas/LIGACAO.md) êÂ· [plano](projetos/cubo-rodas/PLANO.md) |
+| [comprar](projetos/dino/LISTA-DE-COMPRAS.md) · [imprimir](projetos/dino/IMPRIMIR.md) · [ligar](projetos/dino/LIGACAO.md) · [plano](projetos/dino/PLANO.md) | [comprar](projetos/capivara/LISTA-DE-COMPRAS.md) · [imprimir](projetos/capivara/IMPRIMIR.md) · [ligar](projetos/capivara/LIGACAO.md) · [plano](projetos/capivara/PLANO.md) | [comprar](projetos/cubo/LISTA-DE-COMPRAS.md) · [imprimir](projetos/cubo/IMPRIMIR.md) · [ligar](projetos/cubo/LIGACAO.md) · [plano](projetos/cubo/PLANO.md) | [comprar](projetos/cubo-rodas/LISTA-DE-COMPRAS.md) · [imprimir](projetos/cubo-rodas/IMPRIMIR.md) · [ligar](projetos/cubo-rodas/LIGACAO.md) · [plano](projetos/cubo-rodas/PLANO.md) |
 
-As imagens e o banner sêÂ£o **renders** das peêÂ§as do projeto.
+As imagens e o banner são **renders** das peças do projeto.
 
 <!-- TABELA:resumo -->
-| Modelo | Altura (mm) | PeêÂ§as | Mesas (impressêÂµes) | Filamento total (g)* | ImpressêÂ£o total (h)* | RobêÂ´ montado (g)* |
+| Modelo | Altura (mm) | Peças | Mesas (impressões) | Filamento total (g)* | Impressão total (h)* | Robô montado (g)* |
 |---|---|---|---|---|---|---|
 | Dinossauro | 300 | 34 | 12 | 1002 | 40 | 1597 |
 | Capivara | 300 | 32 | 11 | 1129 | 44 | 1714 |
-| RobêÂ´ quadrado | 200 | 15 | 7 | 735 | 28 | 1147 |
-| RobêÂ´ quadrado que roda | 306 | 19 | 8 | 1143 | 43 | 2214 |
+| Robô quadrado | 200 | 15 | 7 | 735 | 28 | 1147 |
+| Robô quadrado que roda | 306 | 19 | 8 | 1143 | 43 | 2214 |
 
 * estimativa por volume, sem fatiador
 <!-- /TABELA -->
 
-## O que tem em cada robêÂ´
+## O que tem em cada robô
 
-Cada pasta `projetos/<robêÂ´>/` (`dino`, `capivara`, `cubo`, `cubo-rodas`) êÂ© um projeto completo:
+Cada pasta `projetos/<robô>/` (`dino`, `capivara`, `cubo`, `cubo-rodas`) é um projeto completo:
 
-| Arquivo | Para quêÂª |
+| Arquivo | Para quê |
 |---|---|
-| `README.md` | O que êÂ© o robêÂ´, a montagem passo a passo, como abrir, a energia e a verificaêÂ§êÂ£o |
-| `LISTA-DE-COMPRAS.md` | O que comprar: quantidade, para que serve, faixa de preêÂ§o e link de busca. A fase 2 vem separada |
-| `IMPRIMIR.md` | Como imprimir: ordem das mesas, orientaêÂ§êÂ£o, suporte, paredes e preenchimento de cada peêÂ§a |
-| `LIGACAO.md` + `ligacao.pt.svg` | Esquema de ligaêÂ§êÂ£o e tabela fio a fio, com os preparos da bancada |
-| `PLANO.md` | As decisêÂµes do projeto do robêÂ´ e os porquêÂªs, a fase 2 e as pendêÂªncias |
-| `<robêÂ´>-stl.zip` | Tudo para imprimir num arquivo sêÂ³: STL, 3MF das mesas, programa do Arduino e guias |
-| `stl/`, `3mf/`, `mesas/` | Uma peêÂ§a por arquivo, jêÂ¡ na posiêÂ§êÂ£o de impressêÂ£o, e um 3MF por mesa (peêÂ§as juntas por cor) |
-| `firmware/` | Programa do Arduino que pêÂµe os servos no centro antes da montagem |
+| `README.md` | O que é o robô, a montagem passo a passo, como abrir, a energia e a verificação |
+| `LISTA-DE-COMPRAS.md` | O que comprar: quantidade, para que serve, faixa de preço e link de busca. A fase 2 vem separada |
+| `IMPRIMIR.md` | Como imprimir: ordem das mesas, orientação, suporte, paredes e preenchimento de cada peça |
+| `LIGACAO.md` + `ligacao.pt.svg` | Esquema de ligação e tabela fio a fio, com os preparos da bancada |
+| `PLANO.md` | As decisões do projeto do robô e os porquês, a fase 2 e as pendências |
+| `<robô>-stl.zip` | Tudo para imprimir num arquivo só: STL, 3MF das mesas, programa do Arduino e guias |
+| `stl/`, `3mf/`, `mesas/` | Uma peça por arquivo, já na posição de impressão, e um 3MF por mesa (peças juntas por cor) |
+| `firmware/` | Programa do Arduino que põe os servos no centro antes da montagem |
 | `imagens/` | Renders do modelo: montado, 4 vistas, explodido, esqueleto e mesas |
-| `modelo.py`, `montagem.json`, `verificacao.json` | O desenho do robêÂ´ em cêÂ³digo, o resultado gerado e o resultado dos testes |
+| `modelo.py`, `montagem.json`, `verificacao.json` | O desenho do robô em código, o resultado gerado e o resultado dos testes |
 
-Os guias de compra, impressêÂ£o e ligaêÂ§êÂ£o tambêÂ©m existem em inglêÂªs (`.en.md`) e em espanhol (`.es.md`). O README e o plano de cada robêÂ´ estêÂ£o sêÂ³ em portuguêÂªs.
+Os guias de compra, impressão e ligação também existem em inglês (`.en.md`) e em espanhol (`.es.md`). O README e o plano de cada robô estão só em português.
 
-## O que êÂ© comum aos quatro
+## O que é comum aos quatro
 
-A pasta [`comum/`](comum/README.md) guarda o que os robêÂ´s dividem:
+A pasta [`comum/`](comum/README.md) guarda o que os robôs dividem:
 
-- **O cêÂ³digo** (`comum/cad/`): todas as medidas num arquivo sêÂ³ (`parametros.py`), a biblioteca de formas, o gerador das peêÂ§as e o verificador.
-- **As peêÂ§as iguais** (`comum/pecas/`): o cupom de teste (dos 4 robêÂ´s) e, nos dois bichos, o garfo do pescoêÂ§o, o berêÂ§o do tilt e a capa da esfera.
-- **As mesmas regras**: cabe na mesa de 256 mm, parede de 2 mm ou mais, sem suporte sempre que dêÂ¡, parafusos sêÂ³ por baixo, por trêÂ¡s ou por dentro.
-- **A mesma eletrêÂ´nica de base**: Raspberry Pi, Arduino Uno com Sensor Shield, servos MG996R, baterias 18650 com placa de proteêÂ§êÂ£o e carga por USB-C.
+- **O código** (`comum/cad/`): todas as medidas num arquivo só (`parametros.py`), a biblioteca de formas, o gerador das peças e o verificador.
+- **As peças iguais** (`comum/pecas/`): o cupom de teste (dos 4 robôs) e, nos dois bichos, o garfo do pescoço, o berço do tilt e a capa da esfera.
+- **As mesmas regras**: cabe na mesa de 256 mm, parede de 2 mm ou mais, sem suporte sempre que dá, parafusos só por baixo, por trás ou por dentro.
+- **A mesma eletrônica de base**: Raspberry Pi, Arduino Uno com Sensor Shield, servos MG996R, baterias 18650 com placa de proteção e carga por USB-C.
 
-As decisêÂµes que valem para todos, a tabela de semelhanêÂ§a com as referêÂªncias e o resumo da imprimibilidade estêÂ£o em [PLANO.md](PLANO.md).
+As decisões que valem para todos, a tabela de semelhança com as referências e o resumo da imprimibilidade estão em [PLANO.md](PLANO.md).
 
-## O processo, do inêÂ­cio ao fim
+## O processo, do início ao fim
 
-Legenda: ê°Å¸Â§Â  vocêÂª êÂ· ê¢Å¡â¢ê¯Â¸Â comando/script êÂ· ê°Å¸Â¤â `claude -p`
+Legenda: 🧠 você · ⚙️ comando/script · 🤖 `claude -p`
 
-**Para fazer um robêÂ´** (nêÂ£o precisa instalar nada):
+**Para fazer um robô** (não precisa instalar nada):
 
 | # | Passo | Comando ou arquivo | Quem |
 |---|---|---|---|
-| 1 | Escolher o robêÂ´ e ler o resumo | `projetos/<robêÂ´>/README.md` | ê°Å¸Â§Â  |
-| 2 | Baixar os arquivos | `projetos/<robêÂ´>/<robêÂ´>-stl.zip` (ou `git clone https://github.com/linnoff88-dev/robos-impressos.git`) | ê°Å¸Â§Â  |
-| 3 | Ler os riscos e comprar as peêÂ§as | `projetos/<robêÂ´>/LISTA-DE-COMPRAS.md` | ê°Å¸Â§Â  |
-| 4 | Imprimir o cupom de teste e conferir insertos, parafusos e servo | `comum/pecas/stl/comum-teste-encaixe.stl` no fatiador | ê°Å¸Â§Â  |
-| 5 | Medir os componentes marcados **NC** | paquêÂ­metro; se a medida nêÂ£o bater, passo 9 | ê°Å¸Â§Â  |
-| 6 | Imprimir as mesas na ordem sugerida | `projetos/<robêÂ´>/IMPRIMIR.md` e `projetos/<robêÂ´>/mesas/*.3mf` | ê°Å¸Â§Â  |
-| 7 | Fazer os preparos da bancada: energia, servos no centro, cabos, cartêÂ£o do Raspberry Pi | `projetos/<robêÂ´>/LIGACAO.md` e `projetos/<robêÂ´>/firmware/` | ê°Å¸Â§Â  |
-| 8 | Assentar os insertos e montar | `projetos/<robêÂ´>/README.md ê¢â¬Âº Montagem` | ê°Å¸Â§Â  |
+| 1 | Escolher o robô e ler o resumo | `projetos/<robô>/README.md` | 🧠 |
+| 2 | Baixar os arquivos | `projetos/<robô>/<robô>-stl.zip` (ou `git clone https://github.com/linnoff88-dev/arckhe-robos-impressos.git`) | 🧠 |
+| 3 | Ler os riscos e comprar as peças | `projetos/<robô>/LISTA-DE-COMPRAS.md` | 🧠 |
+| 4 | Imprimir o cupom de teste e conferir insertos, parafusos e servo | `comum/pecas/stl/comum-teste-encaixe.stl` no fatiador | 🧠 |
+| 5 | Medir os componentes marcados **NC** | paquímetro; se a medida não bater, passo 9 | 🧠 |
+| 6 | Imprimir as mesas na ordem sugerida | `projetos/<robô>/IMPRIMIR.md` e `projetos/<robô>/mesas/*.3mf` | 🧠 |
+| 7 | Fazer os preparos da bancada: energia, servos no centro, cabos, cartão do Raspberry Pi | `projetos/<robô>/LIGACAO.md` e `projetos/<robô>/firmware/` | 🧠 |
+| 8 | Assentar os insertos e montar | `projetos/<robô>/README.md › Montagem` | 🧠 |
 
-**Para mudar o projeto** (medida, peêÂ§a ou texto):
+**Para mudar o projeto** (medida, peça ou texto):
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
-| 9 | Criar o ambiente Python 3.12+ | `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` | ê¢Å¡â¢ê¯Â¸Â |
-| 10 | Mudar a medida ou o desenho | editar `comum/cad/parametros.py` ou `projetos/<robêÂ´>/modelo.py` | ê°Å¸Â§Â  |
-| 11 | Gerar as peêÂ§as | `.venv/bin/python comum/cad/gerar.py <id\|todos>` (id: `dino`, `capivara`, `cubo`, `cubo_rodas`) | ê¢Å¡â¢ê¯Â¸Â |
-| 12 | Verificar: tem de terminar em "TUDO PASSOU" | `.venv/bin/python comum/cad/verificar.py <id\|todos>` | ê¢Å¡â¢ê¯Â¸Â |
-| 13 | Refazer as imagens (precisa do Blender) | `comum/cad/renders.sh <id>` | ê¢Å¡â¢ê¯Â¸Â |
-| 14 | Refazer as tabelas dos documentos da raiz | `.venv/bin/python comum/cad/tabelas.py --docs` | ê¢Å¡â¢ê¯Â¸Â |
-| 15 | Refazer os documentos do robêÂ´ em portuguêÂªs | `.venv/bin/python guia/src/pagina_robo.py docs <robêÂ´> pt` | ê¢Å¡â¢ê¯Â¸Â |
-| 16 | Traduzir para inglêÂªs e espanhol (sêÂ³ o que mudou) | `.venv/bin/python guia/src/pagina_robo.py traduzir <robêÂ´>` | ê¢Å¡â¢ê¯Â¸Â |
-| 17 | Refazer os documentos traduzidos, o esquema e o zip | `.venv/bin/python guia/src/pagina_robo.py docs <robêÂ´>`, depois `esquema <robêÂ´>` e `zip <robêÂ´>` | ê¢Å¡â¢ê¯Â¸Â |
-| 18 | Refazer o guia inteiro (pêÂ¡gina de entrada, pêÂ¡gina de cada robêÂ´ e pêÂ¡gina de evoluêÂ§êÂ£o do desenho) e conferir todas as pêÂ¡ginas | `.venv/bin/python guia/src/tudo.py` | ê¢Å¡â¢ê¯Â¸Â |
-| 19 | Ou refazer sêÂ³ a pêÂ¡gina de um robêÂ´ e conferir links, idiomas e zip | `.venv/bin/python guia/src/pagina_robo.py pagina <robêÂ´>` ê¢â â `conferir <robêÂ´>` | ê¢Å¡â¢ê¯Â¸Â |
-| 20 | Traduzir este README | `.venv/bin/python guia/src/traduzir_readme.py && .venv/bin/python comum/cad/tabelas.py --docs` | ê¢Å¡â¢ê¯Â¸Â |
-| 21 | Publicar | `git add`, `git commit` e `git push` (GitHub Pages) | ê°Å¸Â§Â  |
+| 9 | Criar o ambiente Python 3.12+ | `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` | ⚙️ |
+| 10 | Mudar a medida ou o desenho | editar `comum/cad/parametros.py` ou `projetos/<robô>/modelo.py` | 🧠 |
+| 11 | Gerar as peças | `.venv/bin/python comum/cad/gerar.py <id\|todos>` (id: `dino`, `capivara`, `cubo`, `cubo_rodas`) | ⚙️ |
+| 12 | Verificar: tem de terminar em "TUDO PASSOU" | `.venv/bin/python comum/cad/verificar.py <id\|todos>` | ⚙️ |
+| 13 | Refazer as imagens (precisa do Blender) | `comum/cad/renders.sh <id>` | ⚙️ |
+| 14 | Refazer as tabelas dos documentos da raiz | `.venv/bin/python comum/cad/tabelas.py --docs` | ⚙️ |
+| 15 | Refazer os documentos do robô em português | `.venv/bin/python guia/src/pagina_robo.py docs <robô> pt` | ⚙️ |
+| 16 | Traduzir para inglês e espanhol (só o que mudou) | `.venv/bin/python guia/src/pagina_robo.py traduzir <robô>` | ⚙️ |
+| 17 | Refazer os documentos traduzidos, o esquema e o zip | `.venv/bin/python guia/src/pagina_robo.py docs <robô>`, depois `esquema <robô>` e `zip <robô>` | ⚙️ |
+| 18 | Refazer o guia inteiro (página de entrada, página de cada robô e página de evolução do desenho) e conferir todas as páginas | `.venv/bin/python guia/src/tudo.py` | ⚙️ |
+| 19 | Ou refazer só a página de um robô e conferir links, idiomas e zip | `.venv/bin/python guia/src/pagina_robo.py pagina <robô>` → `conferir <robô>` | ⚙️ |
+| 20 | Traduzir este README | `.venv/bin/python guia/src/traduzir_readme.py && .venv/bin/python comum/cad/tabelas.py --docs` | ⚙️ |
+| 21 | Publicar | `git add`, `git commit` e `git push` (GitHub Pages) | 🧠 |
 
-Nos passos 15 a 19, `<robêÂ´>` êÂ© o nome da pasta: `dino`, `capivara`, `cubo` ou `cubo-rodas`. A traduêÂ§êÂ£o usa o comando
-`ARCKHÉ-traduz`, que êÂ© da mêÂ¡quina de quem mantêÂ©m o projeto. Nenhum passo usa `claude -p` hoje.
+Nos passos 15 a 19, `<robô>` é o nome da pasta: `dino`, `capivara`, `cubo` ou `cubo-rodas`. A tradução usa o comando
+`arckhe-traduz`, que é da máquina de quem mantém o projeto. Nenhum passo usa `claude -p` hoje.
 
 ## Estado
 
-VersêÂ£o **v1.1.2**. Os quatro robêÂ´s passam nos 11 testes do verificador: malha fechada, cabe na mesa, parede, interferêÂªncia, peêÂ§a solta, equilêÂ­brio, caminho de montagem e imprimibilidade. **Nada foi impresso nem montado, e a parte elêÂ©trica nêÂ£o foi testada na bancada**: folgas, medidas sem fonte (marcadas NC), preêÂ§os e tempos de impressêÂ£o sêÂ£o pontos de partida. A fase 2 (programa, voz, visêÂ£o, navegaêÂ§êÂ£o, IA) nêÂ£o foi comeêÂ§ada; as peêÂ§as jêÂ¡ têÂªm o lugar da cêÂ¢mera e dos sensores.
+Versão **v1.1.2**. Os quatro robôs passam nos 11 testes do verificador: malha fechada, cabe na mesa, parede, interferência, peça solta, equilíbrio, caminho de montagem e imprimibilidade. **Nada foi impresso nem montado, e a parte elétrica não foi testada na bancada**: folgas, medidas sem fonte (marcadas NC), preços e tempos de impressão são pontos de partida. A fase 2 (programa, voz, visão, navegação, IA) não foi começada; as peças já têm o lugar da câmera e dos sensores.
 
 ---
 
-Feito por [ARCKHÉ AI](https://ARCKHÉ AI).
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Feito por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-robos-impressos).

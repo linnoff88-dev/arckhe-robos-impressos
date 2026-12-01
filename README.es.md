@@ -1,6 +1,6 @@
 # robos-impressos — el cuerpo de tu robot mascota, para imprimir en casa
 
-[![robos-impressos — cuatro robots para imprimir en 3D](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![robos-impressos — cuatro robots para imprimir en 3D](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ Quieres armar un robot simpático en casa y no sabes por dónde empezar: qué pi
 
 ## 📖 Guía de uso
 
-Guía completa (qué es cada robot, cómo se mueve, paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (qué es cada robot, cómo se mueve, paso a paso): **https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/**
 
 ## Los cuatro robots
 
@@ -73,7 +73,7 @@ Leyenda: 🧠 tú · ⚙️ comando/script · 🤖 `claude -p`
 | # | Paso | Comando o archivo | Quién |
 |---|---|---|---|
 | 1 | Elegir el robot y leer el resumen | `projetos/<robô>/README.md` | 🧠 |
-| 2 | Descargar los archivos | `projetos/<robô>/<robô>-stl.zip` (o `git clone https://github.com/linnoff88-dev/robos-impressos.git`) | 🧠 |
+| 2 | Descargar los archivos | `projetos/<robô>/<robô>-stl.zip` (o `git clone https://github.com/linnoff88-dev/arckhe-robos-impressos.git`) | 🧠 |
 | 3 | Leer los riesgos y comprar las piezas | `projetos/<robô>/LISTA-DE-COMPRAS.md` | 🧠 |
 | 4 | Imprimir el cupón de prueba y revisar los insertos roscados, los tornillos y el servo | `comum/pecas/stl/comum-teste-encaixe.stl` en el laminador | 🧠 |
 | 5 | Medir los componentes marcados **NC** | calibrador; si la medida no coincide, ir al paso 9 | 🧠 |

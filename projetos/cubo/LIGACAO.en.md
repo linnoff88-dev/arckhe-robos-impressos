@@ -10,7 +10,7 @@ the one shown here, use the name printed on the board.
 
 ![Wiring diagram for the square desktop robot: battery, fuse, protection board, charger, switch, converters, Arduino with Sensor Shield, servos, Raspberry Pi, and display](ligacao.en.svg)
 
-Page with the same diagram: https://linnoff88-dev.github.io/arckhe-/guia/en/cubo/#energia
+Page with the same diagram: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/cubo/#energia
 
 All soldering for the robot is done on the workbench, in prep steps 1, 2, and 3. During assembly, you only use screw terminals and plug-in connections. The numbered steps in the 4 prep steps are the same as on the page.
 

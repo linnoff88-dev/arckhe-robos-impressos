@@ -31,7 +31,7 @@ CSS_EXTRA = """
   .techzone{background:var(--bg2)}
   .nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}
   .mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}
-  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e9e9ee}
+  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e8e6e0}
   .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
   .numero{text-align:center} .numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15} .numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}
   .arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}
@@ -86,7 +86,7 @@ CSS_TRIO = """
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .trio figure,.bn figure{margin:0;min-width:0}
-.trio img,.bn img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e9e9ee}
+.trio img,.bn img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e8e6e0}
 .trio figcaption,.bn figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}
 .trio figcaption b,.bn figcaption b{font-family:Sora;color:var(--txt)}
 .bn figcaption{text-align:left;font-size:.9rem;line-height:1.5}

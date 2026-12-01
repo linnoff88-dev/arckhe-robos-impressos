@@ -18,7 +18,7 @@ no computador (resultado no fim).
 
 | Para | Onde |
 |---|---|
-| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/cubo-rodas/ (também em `/guia/en/cubo-rodas/` e `/guia/es/cubo-rodas/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo-rodas/ (também em `/guia/en/cubo-rodas/` e `/guia/es/cubo-rodas/`) |
 | Entender as decisões | [PLANO.md](PLANO.md) |
 | Comprar | [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) · [English](LISTA-DE-COMPRAS.en.md) · [Español](LISTA-DE-COMPRAS.es.md) |
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |

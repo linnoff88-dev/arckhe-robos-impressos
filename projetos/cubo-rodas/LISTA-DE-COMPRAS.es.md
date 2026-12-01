@@ -7,7 +7,7 @@
 Todo lo que necesitas comprar para montar el robot cuadrado con ruedas en la fase 1: el cuerpo montado y conectado. El programa
 viene después, en la fase 2.
 
-Página del robot: https://linnoff88-dev.github.io/arckhe-/guia/es/cubo-rodas/
+Página del robot: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/cubo-rodas/
 
 ## Cómo leer la lista
 

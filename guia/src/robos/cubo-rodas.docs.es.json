@@ -1,7 +1,7 @@
 {
  "d_2e660da392": "# Lista de compras del robot cuadrado con ruedas",
  "d_26f15e8045": "Todo lo que necesitas comprar para montar el robot cuadrado con ruedas en la fase 1: el cuerpo montado y conectado. El programa\nviene después, en la fase 2.",
- "d_8b27a0dc49": "Página del robot: https://linnoff88-dev.github.io/arckhe-/guia/cubo-rodas/",
+ "d_8b27a0dc49": "Página del robot: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo-rodas/",
  "d_872ec5e28c": "## Cómo leer la lista",
  "d_1ebe2ccffe": "- **Usa / comprar:** el primer número es lo que usa el robot; el segundo es lo que compras, porque los tornillos y los insertos\n  vienen en kits.\n- **Los precios están en reales (R$)** y los enlaces abren la búsqueda de Mercado Livre de Brasil. El nombre de cada artículo es el enlace.\n- **Precio estimado** es un rango, no un presupuesto. Te sirve para saber el orden de magnitud.\n- **Visto en tienda** es el precio consultado el 14/11/2026 en las páginas públicas de usinainfo.com.br. Donde dice\n  \"no verificado\", el rango es solo una referencia. No se consultaron los precios de Mercado Livre.\n- **NC** = medida no confirmada. El modelo usa el valor más común de ese componente. Mide tu pieza con el\n  calibrador antes de imprimir la parte que hará contacto con ella.",
  "d_f5d1addfc6": "## Riesgos antes de comprar",

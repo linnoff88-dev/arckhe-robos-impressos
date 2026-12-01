@@ -12,7 +12,7 @@ for lg in (sys.argv[1:] or ["en", "es"]):
     pedido = f"""Traduza este README (Markdown) do português do Brasil para {nome}. Devolva SOMENTE o Markdown traduzido, sem cercas de código em volta.
 Regras:
 - Mantenha idênticos: a estrutura Markdown, as tabelas, os comandos e caminhos dentro de crases, os nomes de arquivo, os emojis, os marcadores <!-- TABELA:... --> e <!-- /TABELA -->, e a linha do seletor de idioma (a que começa com **🇧🇷).
-- Troque a URL do guia `https://linnoff88-dev.github.io/arckhe-/guia/` por `https://linnoff88-dev.github.io/arckhe-/guia/{lg}/` e `guia/assets/banner.jpg` por `guia/assets/banner-{lg}.jpg`.
+- Troque a URL do guia `https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/` por `https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/{lg}/` e `guia/assets/banner.jpg` por `guia/assets/banner-{lg}.jpg`.
 - O título da seçêo "## O que é" vira "## {oque}".
 - Mantenha idêntico o destino de cada link (o que fica entre parênteses depois de `]`); as únicas trocas sêo as pedidas acima.
 - Os links para o PLANO.md da raiz (`](PLANO.md)`) e para `comum/README.md` ganham a nota "{nota}" depois do link. Os links da tabela dos robôs ficam como estêo, sem nota.

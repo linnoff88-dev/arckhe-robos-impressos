@@ -12,7 +12,7 @@ Sugerencia de ajuste, todavía no probada con estas piezas:
 - En Bambu Studio, perfil Generic PLA para el PLA y Generic PETG para el PETG, con las temperaturas del perfil.
 - Valores habituales para que los compruebes: PLA con la boquilla a 220 °C y la cama a 55–65 °C; PETG con la boquilla a 250–255 °C y la cama a 70–80 °C. La [guía de filamentos de Bambu](https://wiki.bambulab.com/en/general/filament-guide-material-table) indica de 240 a 270 °C para la boquilla con PETG.
 
-Página con las mismas tablas: https://linnoff88-dev.github.io/arckhe-/guia/es/dino/#imprimir
+Página con las mismas tablas: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/dino/#imprimir
 
 ## Los archivos ya están en la posición de impresión
 

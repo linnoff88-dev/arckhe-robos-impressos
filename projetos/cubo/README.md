@@ -16,7 +16,7 @@ no computador (resultado no fim).
 
 | Para | Onde |
 |---|---|
-| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/cubo/ (também em `/guia/en/cubo/` e `/guia/es/cubo/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo/ (também em `/guia/en/cubo/` e `/guia/es/cubo/`) |
 | Comprar | [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) · [English](LISTA-DE-COMPRAS.en.md) · [Español](LISTA-DE-COMPRAS.es.md) |
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |

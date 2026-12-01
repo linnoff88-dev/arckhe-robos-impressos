@@ -47,8 +47,8 @@ import montar            # noqa: E402  (cabeça/CSS/rodapé do template do guia)
 import semelhanca as SEM  # noqa: E402  (IoU de comparacao/semelhanca.json, mesma conta do alvo das tabelas)
 import traduzir as TR    # noqa: E402  (pedido ao ARCKHÉ-traduz e conferência de tags)
 
-REPO = "https://github.com/linnoff88-dev/robos-impressos"
-SITE = "https://linnoff88-dev.github.io/arckhe-/guia/"
+REPO = "https://github.com/linnoff88-dev/arckhe-robos-impressos"
+SITE = "https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/"
 RAW = REPO + "/raw/main/"
 BLOB = REPO + "/blob/main/"
 TREE = REPO + "/tree/main/"

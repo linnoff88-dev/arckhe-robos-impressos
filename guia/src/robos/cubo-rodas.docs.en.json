@@ -1,7 +1,7 @@
 {
  "d_2e660da392": "# Shopping list for the square robot on wheels",
  "d_26f15e8045": "Everything you need to buy to assemble the square robot on wheels in phase 1: the body assembled and wired. The program\ncomes later, in phase 2.",
- "d_8b27a0dc49": "Robot page: https://linnoff88-dev.github.io/arckhe-/guia/cubo-rodas/",
+ "d_8b27a0dc49": "Robot page: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo-rodas/",
  "d_872ec5e28c": "## How to read the list",
  "d_1ebe2ccffe": "- **Uses / buy:** the first number is what the robot uses; the second is what you buy, because screws and threaded inserts\n  come in kits.\n- **Prices are in reais (R$)** and the links open Mercado Livre Brazil search results. The name of each item is the link.\n- **Estimated price** is a range, not a quote. It gives you a rough idea of the cost.\n- **Seen at store** is the price listed on 14/11/2026 on the public pages of usinainfo.com.br. Where it says\n  \"not checked,\" the range is only a reference. Mercado Livre prices were not checked.\n- **NC** = unconfirmed measurement. The model uses the most common value for that component. Measure your part with calipers\n  before printing the part that touches it.",
  "d_f5d1addfc6": "## Risks before buying",

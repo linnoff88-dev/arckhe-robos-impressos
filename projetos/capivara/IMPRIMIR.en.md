@@ -12,7 +12,7 @@ Suggested settings, not yet tested with these parts:
 - In Bambu Studio, use the Generic PLA profile for PLA and Generic PETG for PETG, with the temperatures included in each profile.
 - Typical values to check: PLA with the nozzle at 220 °C and the build plate at 55–65 °C; PETG with the nozzle at 250–255 °C and the build plate at 70–80 °C. The [Bambu filament guide](https://wiki.bambulab.com/en/general/filament-guide-material-table) gives a nozzle range of 240 to 270 °C for PETG.
 
-Page with the same tables: https://linnoff88-dev.github.io/arckhe-/guia/en/capivara/#imprimir
+Page with the same tables: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/capivara/#imprimir
 
 ## The files are already in print orientation
 

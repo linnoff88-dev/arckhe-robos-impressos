@@ -21,7 +21,7 @@ import montar            # noqa: E402
 import pagina_robo as P  # noqa: E402
 
 GUIA, RAIZ = P.GUIA, P.RAIZ
-SITE = "https://linnoff88-dev.github.io/arckhe-/guia/"
+SITE = "https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/"
 PAGINAS = [""] + [m + "/" for m in montar.MODELOS] + ["evolucao/"]          # caminho dentro de guia/ (ou guia/<lg>/)
 HREFLANG = {"pt": "pt-BR", "en": "en", "es": "es"}
 TAGS = ("section", "div", "tr", "td", "li", "img", "a", "h2", "h3", "h4", "dt", "figure", "details")

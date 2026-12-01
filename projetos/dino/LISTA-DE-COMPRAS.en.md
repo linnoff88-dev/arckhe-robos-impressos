@@ -6,7 +6,7 @@
 
 Everything you need to buy to assemble the dinosaur in phase 1: the body assembled and wired. The program comes later, in phase 2.
 
-Page with the same list: https://linnoff88-dev.github.io/arckhe-/guia/en/dino/#comprar
+Page with the same list: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/dino/#comprar
 
 ## How to read the list
 

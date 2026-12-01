@@ -31,7 +31,7 @@ PASTA = {"capivara": "capivara", "dino": "dino", "cubo": "cubo"}   # id do model
 CSS = """
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .par figure,.ref,.regua figure{margin:0}
-.par img,.ref img,.regua img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e9e9ee}
+.par img,.ref img,.regua img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e8e6e0}
 .par figcaption,.regua figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}
 .par figcaption b,.regua figcaption b{font-family:Sora;color:var(--txt)}
 .par.capa{gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}.par.capa div{position:relative}.par.capa img{border:0;border-radius:0}

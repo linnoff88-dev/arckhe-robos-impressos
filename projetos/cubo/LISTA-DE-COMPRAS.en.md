@@ -7,7 +7,7 @@
 Everything you need to buy to build the square desktop robot in phase 1: the body assembled and wired. The program
 comes later, in phase 2.
 
-Page with the same list: https://linnoff88-dev.github.io/arckhe-/guia/en/cubo/#comprar
+Page with the same list: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/cubo/#comprar
 
 ## How to read the list
 

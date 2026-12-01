@@ -6,7 +6,7 @@
 
 Todo lo que necesitas comprar para montar el dinosaurio en la fase 1: el cuerpo montado y conectado. El programa viene después, en la fase 2.
 
-Página con la misma lista: https://linnoff88-dev.github.io/arckhe-/guia/es/dino/#comprar
+Página con la misma lista: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/dino/#comprar
 
 ## Cómo leer la lista
 

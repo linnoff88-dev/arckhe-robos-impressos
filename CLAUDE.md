@@ -5,7 +5,7 @@ Quatro modelos no mesmo repo: **dino**, **capivara**, **cubo** (de mesa, cabeça
 Fase 1 = mecânica e encaixe. Fase 2 (voz, câmera, sensores, localizaçêo em casa, IA por `claude -p`) vem depois.
 
 - Repo: `linnoff88-dev/robos-impressos` (público). Autor dos commits: `linnoff88-dev <linnoff88-dev@gmail.com>`.
-- Guia: https://linnoff88-dev.github.io/arckhe-/guia/ (PT, `/en/`, `/es/`). Portal: entrada id 10225.
+- Guia: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/ (PT, `/en/`, `/es/`). Portal: entrada id 10225.
 - Referências visuais do Nei: `referencia/` (fora do repo público; nêo publicar sem o Nei decidir).
 - Estrutura (desde 14/11/2026): `projetos/<robô>/` = um robô inteiro (`modelo.py`, `stl/`, `3mf/`, `mesas/`, `componentes/`, `imagens/`, `montagem.json`, `verificacao.json`, `verificacao-saida.txt`, docs); `comum/cad/` = todo o código; `comum/pecas/` = peças iguais em mais de um robô; `comum/legado/` = peças da v1.0.2 que nenhum robô usa. Pastas: `dino`, `capivara`, `cubo`, `cubo-rodas` (id no código: `cubo_rodas`). Registro único id → pasta: `comum/cad/caminhos.py`.
 - Gerar peças: `.venv/bin/python comum/cad/gerar.py <id|todos>`. Verificar: `.venv/bin/python comum/cad/verificar.py <id|todos>` (11 testes; 4 × `TUDO PASSOU`).

@@ -24,7 +24,7 @@ no computador (resultado no fim).
 | STL, 3MF, mesas | `projetos/dino/stl/`, `projetos/dino/3mf/`, `projetos/dino/mesas/` (+ as peças comuns de `comum/pecas/stl/`) |
 | Imagens | `projetos/dino/imagens/` (renders do modelo: montado, explodido, esqueleto, mesas e 4 vistas) |
 | Modelo | `projetos/dino/modelo.py`, `comum/cad/comum/` (casca, cabeça, esqueleto), seçêo `DINO` de `comum/cad/parametros.py` |
-| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/dino/ (também em `/guia/en/dino/` e `/guia/es/dino/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/dino/ (também em `/guia/en/dino/` e `/guia/es/dino/`) |
 
 ![Dinossauro montado](imagens/dino-montado.jpg)
 

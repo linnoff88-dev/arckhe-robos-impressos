@@ -1,7 +1,7 @@
 # CONTEXTO da rodada 2 (leia inteiro antes de mexer) — robos-impressos
 
 Repo: `~/projetos/robos-impressos` (remoto `linnoff88-dev/robos-impressos`, branch main, publicado; guia em
-https://linnoff88-dev.github.io/arckhe-/guia/ + /en/ + /es/). Estado de partida: tag `v1.0.2` + commit `ab51a39`.
+https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/ + /en/ + /es/). Estado de partida: tag `v1.0.2` + commit `ab51a39`.
 Fase 1 = SÓ mecânica e encaixe. Nada foi impresso. Tudo em português do Brasil.
 
 ## Comandos (sempre com o venv do repo)

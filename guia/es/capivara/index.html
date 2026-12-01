@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carpincho robot de 30 cm: rueda, gira la cabeza y abre la boca, para imprimir en la A1 — robos-impressos</title>
 <meta name="description" content="Carpincho robot de 30 cm sobre ruedas, con cabeza que gira e inclina y boca que se abre. Archivos STL y 3MF listos para imprimir, lista de compras con precio estimado y enlace, montaje paso a paso y esquema de conexión cable por cable.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/capivara/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/capivara/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/capivara/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/capivara/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/capivara/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/capivara/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -105,7 +106,7 @@
   .techzone{background:var(--bg2)}
   .nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}
   .mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}
-  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e9e9ee}
+  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e8e6e0}
   .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
   .numero{text-align:center} .numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15} .numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}
   .arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}
@@ -147,7 +148,7 @@
 .dobra .tabela-wrap{margin-top:8px}
 .step ol{margin:.2em 0 .8em 1.25em;padding:0;color:var(--mut)}
 .step ol li{margin:.45em 0}
-.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#1a1206;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}
+.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#0a0a14;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}
 .tabela.estreita{min-width:0}
 .step .solda{margin:12px 0 16px}
 .solda h4{font-family:Sora;font-size:1rem;margin:0;color:var(--txt)}
@@ -195,7 +196,7 @@
     <a class="sec" href="#energia">Conexión</a>
     <span class="lang"><a href="../../capivara/">PT</a><a href="../../en/capivara/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar entre tema claro y oscuro">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/robos-impressos" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -763,7 +764,7 @@
     <div class="card"><h3>⚠️ Lo que solo la impresión podrá decirte</h3><ul><li>Las holguras reales de tu impresora: por eso la pieza de prueba va primero.</li><li>Las medidas marcadas como NC en los componentes comprados.</li><li>El tiempo y el peso reales: las cifras son estimaciones sin laminador.</li><li>La resistencia de la horquilla y la cuna del cuello durante el uso.</li><li>Cómo retirar los soportes del interior del cráneo y del cuerpo.</li><li>La parte eléctrica: el esquema se elaboró a partir de las fichas de los componentes y no se probó en el banco de trabajo.</li></ul></div>
   </div>
   <p class="nota">Para generar los archivos y repetir las pruebas en tu computadora:</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/robos-impressos.git</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-robos-impressos.git</span>
 <span class="k">cd</span> robos-impressos
 <span class="k">python3</span> -m venv .venv
 <span class="k">.venv/bin/pip</span> install -r requirements.txt
@@ -778,7 +779,7 @@
     <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
     <p style="margin-top:18px">robos-impressos · contenido abierto y gratuito ·
       <a href="../">guía general de los robots</a> ·
-      <a href="https://github.com/linnoff88-dev/robos-impressos">linnoff88-dev/robos-impressos</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-robos-impressos">linnoff88-dev/robos-impressos</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

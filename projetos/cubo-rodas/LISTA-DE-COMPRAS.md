@@ -7,7 +7,7 @@
 Tudo o que você precisa comprar para montar o robô quadrado que roda na fase 1: o corpo montado e ligado. O programa
 vem depois, na fase 2.
 
-Página do robô: https://linnoff88-dev.github.io/arckhe-/guia/cubo-rodas/
+Página do robô: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo-rodas/
 
 ## Como ler a lista
 

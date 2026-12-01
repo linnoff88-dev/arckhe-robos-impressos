@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antes y después: el carpincho, el dinosaurio y el robot cuadrado junto al dibujo de referencia — robos-impressos</title>
 <meta name="description" content="El carpincho, el dinosaurio y el robot cuadrado de mesa de robos-impressos antes (v1.0.2) y después (v1.1.2), junto al dibujo de referencia: imágenes desde las mismas vistas, medida de semejanza por vista (IoU), techo, objetivo, qué cambió por dentro y el banner antiguo junto al nuevo.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/evolucao/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/evolucao/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/evolucao/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/evolucao/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/evolucao/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/evolucao/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -105,7 +106,7 @@
   .techzone{background:var(--bg2)}
   .nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}
   .mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}
-  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e9e9ee}
+  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e8e6e0}
   .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
   .numero{text-align:center} .numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15} .numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}
   .arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}
@@ -147,7 +148,7 @@
 .dobra .tabela-wrap{margin-top:8px}
 .step ol{margin:.2em 0 .8em 1.25em;padding:0;color:var(--mut)}
 .step ol li{margin:.45em 0}
-.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#1a1206;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}
+.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#0a0a14;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}
 .tabela.estreita{min-width:0}
 .step .solda{margin:12px 0 16px}
 .solda h4{font-family:Sora;font-size:1rem;margin:0;color:var(--txt)}
@@ -179,7 +180,7 @@
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .trio figure,.bn figure{margin:0;min-width:0}
-.trio img,.bn img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e9e9ee}
+.trio img,.bn img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e8e6e0}
 .trio figcaption,.bn figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}
 .trio figcaption b,.bn figcaption b{font-family:Sora;color:var(--txt)}
 .bn figcaption{text-align:left;font-size:.9rem;line-height:1.5}
@@ -188,7 +189,7 @@
 
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .par figure,.ref,.regua figure{margin:0}
-.par img,.ref img,.regua img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e9e9ee}
+.par img,.ref img,.regua img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e8e6e0}
 .par figcaption,.regua figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}
 .par figcaption b,.regua figcaption b{font-family:Sora;color:var(--txt)}
 .par.capa{gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}.par.capa div{position:relative}.par.capa img{border:0;border-radius:0}
@@ -231,7 +232,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
     <a class="sec" href="#metodo">Método</a>
     <span class="lang"><a href="../../evolucao/">PT</a><a href="../../en/evolucao/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema claro/oscuro" title="Alternar tema claro/oscuro">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/robos-impressos" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -269,7 +270,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
   <span class="chip">El banner</span>
   <h2>El banner también cambió: de ilustración a render</h2>
   <p class="sub">El banner es la primera imagen de la guía. El antiguo no mostraba los robots del proyecto; el nuevo se genera a partir de los mismos modelos que producen las piezas.</p>
-  <div class="bn"><figure><a href="../../evolucao/assets/banner-antes-es.jpg" target="_blank" rel="noopener"><img src="../../evolucao/assets/banner-antes-es.jpg" alt="Banner antiguo, de la versión 1.0.2: ilustración de un dinosaurio verde, un carpincho naranja y un robot blanco con brazos y piernas, junto a una impresora 3D"></a><figcaption><b>Antes (v1.0.2)</b>: Ilustración hecha con IA. No se generó a partir de los modelos del proyecto y representaba mal las extremidades: el robot cuadrado aparece con brazos y piernas que nunca tuvo, el carpincho sin las manos sobre el vientre y el dinosaurio con el cuerpo y las extremidades distintos de los del modelo.</figcaption></figure><figure><a href="../../assets/banner-es.jpg" target="_blank" rel="noopener"><img src="../../assets/banner-es.jpg" alt="Banner nuevo: render de los cuatro robots del proyecto sobre una mesa de madera: dinosaurio, carpincho, robot cuadrado de mesa y robot cuadrado con ruedas"></a><figcaption><b>Después (v1.1.2)</b>: Render de los modelos 3D del proyecto, los mismos que generan los archivos que tú imprimes. Los cuatro robots aparecen tal como son.</figcaption></figure></div>
+  <div class="bn"><figure><a href="../../evolucao/assets/banner-antes-es.jpg" target="_blank" rel="noopener"><img src="../../evolucao/assets/banner-antes-es.jpg" alt="Banner antiguo, de la versión 1.0.2: ilustración de un dinosaurio verde, un carpincho naranja y un robot blanco con brazos y piernas, junto a una impresora 3D"></a><figcaption><b>Antes (v1.0.2)</b>: Ilustración hecha con IA. No se generó a partir de los modelos del proyecto y representaba mal las extremidades: el robot cuadrado aparece con brazos y piernas que nunca tuvo, el carpincho sin las manos sobre el vientre y el dinosaurio con el cuerpo y las extremidades distintos de los del modelo.</figcaption></figure><figure><a href="../../assets/../capa/capa.png" target="_blank" rel="noopener"><img src="../../assets/../capa/capa.png" alt="Banner nuevo: render de los cuatro robots del proyecto sobre una mesa de madera: dinosaurio, carpincho, robot cuadrado de mesa y robot cuadrado con ruedas"></a><figcaption><b>Después (v1.1.2)</b>: Render de los modelos 3D del proyecto, los mismos que generan los archivos que tú imprimes. Los cuatro robots aparecen tal como son.</figcaption></figure></div>
   <p class="nota">Toca la imagen para ampliarla. El banner anterior tenía una ilustración diferente en cada idioma: en la versión en inglés, el dinosaurio aparecía apoyado en cuatro patas. Ninguno de los dos banners es una foto: todavía no se ha impreso nada.</p>
 </div></section>
 
@@ -467,7 +468,7 @@ nav .brand,nav .links a.sec{white-space:nowrap}
     <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
     <p style="margin-top:18px">robos-impressos · v1.1.2 · contenido abierto y gratuito ·
       <a href="../">guía general de los robots</a> ·
-      <a href="https://github.com/linnoff88-dev/robos-impressos">linnoff88-dev/robos-impressos</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-robos-impressos">linnoff88-dev/robos-impressos</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

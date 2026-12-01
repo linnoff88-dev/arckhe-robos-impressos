@@ -6,7 +6,7 @@
   "sub_grade": "Quatro robôs para imprimir em casa: dinossauro, capivara, cubo e cubo com rodas",
   "linha": "Peças 3D conferidas por script antes de gastar filamento",
   "passos": ["Escolha o modelo", "Imprima as peças", "Encaixe os servos", "Monte a casca", "Cabeça que vira", "Pronto para a fase 2"],
-  "pe": "ARCKHÉ AI · https://linnoff88-dev.github.io/arckhe-robos-impressos"
+  "pe": "ARCKHÉ AI · https://linnoff88-dev.github.io/arckhe-robos-impressos/arckhe-robos-impressos"
  },
  "en": {
   "t1a": "YOUR", "t1b": "PRINTED", "t2": "ROBOT",
@@ -14,7 +14,7 @@
   "sub_grade": "Four robots to print at home: dinosaur, capybara, cube, and wheeled cube",
   "linha": "3D parts checked by script before you spend filament",
   "passos": ["Pick a model", "Print the parts", "Fit the servos", "Close the shell", "Head that turns", "Ready for phase 2"],
-  "pe": "ARCKHÉ AI · https://linnoff88-dev.github.io/arckhe-robos-impressos"
+  "pe": "ARCKHÉ AI · https://linnoff88-dev.github.io/arckhe-robos-impressos/arckhe-robos-impressos"
  },
  "es": {
   "t1a": "TU", "t1b": "ROBOT", "t2": "IMPRESO",
@@ -22,7 +22,7 @@
   "sub_grade": "Cuatro robots para imprimir en casa: dinosaurio, carpincho, cubo y cubo con ruedas",
   "linha": "Piezas 3D revisadas por script antes de gastar filamento",
   "passos": ["Elige el modelo", "Imprime las piezas", "Encaja los servos", "Cierra la carcasa", "Cabeza que gira", "Listo para la fase 2"],
-  "pe": "ARCKHÉ AI · https://linnoff88-dev.github.io/arckhe-robos-impressos"
+  "pe": "ARCKHÉ AI · https://linnoff88-dev.github.io/arckhe-robos-impressos/arckhe-robos-impressos"
  },
  "capa": {"marca": "ARCKHÉ", "marca2": ".CLUB", "selo": "ROBÓTICA", "titulo": "Robôs impressos"}
 }

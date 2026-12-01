@@ -24,7 +24,7 @@ no computador (resultado no fim).
 | STL, 3MF, mesas | `projetos/capivara/stl/`, `projetos/capivara/3mf/`, `projetos/capivara/mesas/` (+ as peças comuns de `comum/pecas/stl/`) |
 | Imagens | `projetos/capivara/imagens/` (renders do modelo: montado, explodido, esqueleto, mesas e 4 vistas) |
 | Modelo | `projetos/capivara/modelo.py`, `comum/cad/comum/` (casca, cabeça, esqueleto), seçêo `CAPIVARA` de `comum/cad/parametros.py` |
-| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-/guia/capivara/ (também em `/guia/en/capivara/` e `/guia/es/capivara/`) |
+| Ver o robô e seguir o guia | https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/capivara/ (também em `/guia/en/capivara/` e `/guia/es/capivara/`) |
 
 ![Capivara montado](imagens/capivara-montado.jpg)
 

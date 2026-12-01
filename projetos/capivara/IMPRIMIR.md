@@ -12,7 +12,7 @@ Sugestêo de ajuste, ainda nêo testada com estas peças:
 - No Bambu Studio, perfil Generic PLA para o PLA e Generic PETG para o PETG, com as temperaturas que o perfil traz.
 - Valores usuais, para você conferir: PLA com bico a 220 °C e mesa a 55–65 °C; PETG com bico a 250–255 °C e mesa a 70–80 °C. O [guia de filamentos da Bambu](https://wiki.bambulab.com/en/general/filament-guide-material-table) dá de 240 a 270 °C para o bico no PETG.
 
-Página com as mesmas tabelas: https://linnoff88-dev.github.io/arckhe-/guia/capivara/#imprimir
+Página com as mesmas tabelas: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/capivara/#imprimir
 
 ## Os arquivos já estêo na posiçêo de impressêo
 

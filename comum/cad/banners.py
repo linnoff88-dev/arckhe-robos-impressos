@@ -455,7 +455,7 @@ def capa(rascunho=False):
     """Capa 1280 x 720 no desenho da anterior: marca + selo + título à esquerda, cartêo com a cena real à direita."""
     T = TEXTOS["capa"]
     cw, ch = 1280, 720
-    im = Image.new("RGB", (cw, ch), (12, 12, 16))                     # #0c0c10
+    im = Image.new("RGB", (cw, ch), (12, 12, 16))                     # #0a0a14
     brilho = Image.new("RGB", (cw, ch), (0, 0, 0))
     ImageDraw.Draw(brilho).ellipse([760, -200, 1500, 420], fill=(64, 44, 16))
     ImageDraw.Draw(brilho).ellipse([-300, 480, 420, 1000], fill=(16, 26, 36))
