@@ -24,7 +24,7 @@ no computador (resultado no fim).
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |
 | Pôr os servos no centro | [firmware/centrar_servos/centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino) |
-| Baixar tudo | [cubo-rodas-stl.zip](https://github.com/linnoff88-dev/robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
+| Baixar tudo | [cubo-rodas-stl.zip](https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
 | STL, 3MF, mesas | `projetos/cubo-rodas/stl/`, `projetos/cubo-rodas/3mf/`, `projetos/cubo-rodas/mesas/` (+ `comum/pecas/stl/comum-teste-encaixe.stl`) |
 | Modelo | `projetos/cubo-rodas/modelo.py`, `comum/cad/comum/quadrado.py`, seçêo `CUBO_RODAS` de `comum/cad/parametros.py` |
 

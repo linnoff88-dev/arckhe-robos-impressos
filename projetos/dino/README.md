@@ -20,7 +20,7 @@ no computador (resultado no fim).
 | Imprimir | [IMPRIMIR.md](IMPRIMIR.md) · [English](IMPRIMIR.en.md) · [Español](IMPRIMIR.es.md) |
 | Ligar os fios | [LIGACAO.md](LIGACAO.md) · [English](LIGACAO.en.md) · [Español](LIGACAO.es.md) |
 | Pôr os servos no centro | [firmware/centrar_servos/centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino) |
-| Baixar tudo | [dino-stl.zip](https://github.com/linnoff88-dev/robos-impressos/raw/main/projetos/dino/dino-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
+| Baixar tudo | [dino-stl.zip](https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/dino/dino-stl.zip) (STL, 3MF das mesas, sketch e guias nos 3 idiomas) |
 | STL, 3MF, mesas | `projetos/dino/stl/`, `projetos/dino/3mf/`, `projetos/dino/mesas/` (+ as peças comuns de `comum/pecas/stl/`) |
 | Imagens | `projetos/dino/imagens/` (renders do modelo: montado, explodido, esqueleto, mesas e 4 vistas) |
 | Modelo | `projetos/dino/modelo.py`, `comum/cad/comum/` (casca, cabeça, esqueleto), seçêo `DINO` de `comum/cad/parametros.py` |

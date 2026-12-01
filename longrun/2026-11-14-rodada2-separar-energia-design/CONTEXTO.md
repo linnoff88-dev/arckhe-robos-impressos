@@ -65,7 +65,7 @@ Sobreposiçêo proposital (eixo no cubo da roda, horn no rebaixo) entra em `Mode
 - Nêo inventar número: medida de componente com fonte (URL) ou marcada NC; tempo/filamento/preço = estimativa.
 - Falha real corrigida → linha no topo da tabela de `FALHAS.md` do repo. Barreira de ambiente → linha em
   `~/projetos/wifi/LIMITES.md`. Fato útil para as outras etapas → acrescente em `canal.md` desta pasta (só acrescentar).
-- Arquivos temporários: `~/projetos/robos-impressos/.preview/` (ignorado pelo git). Nêo deixe servidor rodando.
+- Arquivos temporários: `~/projetos/arckhe-robos-impressos/.preview/` (ignorado pelo git). Nêo deixe servidor rodando.
 - `referencia/` (imagens do Nei) está fora do git de propósito: nêo publique.
 - Relatório final de cada etapa: curto, com caminhos absolutos, números reais e o que ficou pendente, sem enfeite.
 

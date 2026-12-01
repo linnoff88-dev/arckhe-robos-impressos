@@ -2,7 +2,7 @@
 
 Você vai executar a ETAPA E3 de uma rodada longa no projeto `~/projetos/robos-impressos`. Trabalhe e escreva em português do Brasil.
 
-ANTES DE QUALQUER COISA leia, nesta ordem, na pasta `~/projetos/robos-impressos/longrun/2026-11-14-rodada2-separar-energia-design/`:
+ANTES DE QUALQUER COISA leia, nesta ordem, na pasta `~/projetos/arckhe-robos-impressos/longrun/2026-11-14-rodada2-separar-energia-design/`:
 `CONTEXTO.md` (arquitetura, comandos, armadilhas e regras: siga à risca), `goal.md`, `plan.md` e `canal.md` (o que as etapas
 E1 e E2 deixaram: componentes de energia já modelados, como rodar a régua de semelhança `cad/comparar.py`, números "antes",
 onde estêo as malhas de image-to-3D e o veredito sobre elas). Depois leia o código: `cad/parametros.py`, `cad/comum/geo.py`,

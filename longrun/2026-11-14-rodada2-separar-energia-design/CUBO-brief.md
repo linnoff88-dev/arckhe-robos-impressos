@@ -29,7 +29,7 @@ Nêo edite `cad/modelos/cubo.py` sem motivo forte (a E1 fechou); se achar bug, c
      Medidas NC marcadas. Nota: o Nei já tem o Arduino.
    - `IMPRIMIR.md`: tabela por peça (arquivo, qtd, cor/material, orientaçêo, suporte, perímetros, infill, tempo, gramas),
      ordem sugerida, e: **imprima primeiro o `teste-encaixe`** (nada foi impresso ainda; confere folga e insertos).
-     Links diretos para os arquivos no GitHub (`https://github.com/linnoff88-dev/robos-impressos/raw/main/...`).
+     Links diretos para os arquivos no GitHub (`https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/...`).
    - `README.md` curto (o que é, montagem passo a passo a partir de `ordem`, abertura para manutençêo, verificaçêo).
    - `cubo-stl.zip` com os STL (e 3MF das mesas) prontos para baixar de uma vez (link direto no README/guia).
 3. **Renders do cubo** (só do cubo): montado, explodido e 4 vistas, por `~/projetos/wifi/scripts/fila-vaga render robos -- cad/renders.sh cubo`
