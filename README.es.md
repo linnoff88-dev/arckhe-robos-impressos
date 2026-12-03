@@ -108,4 +108,4 @@ Versión **v1.1.2**. Los cuatro robots pasan las 11 pruebas del verificador: mal
 
 ---
 
-Hecho por [ARCKHÉ AI](https://ARCKHÉ AI).
+Hecho por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/).

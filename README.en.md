@@ -107,4 +107,4 @@ Version **v1.1.2**. All four robots pass the verifier’s 11 tests: closed mesh,
 
 ---
 
-Made by [ARCKHÉ AI](https://ARCKHÉ AI).
+Made by [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/).
