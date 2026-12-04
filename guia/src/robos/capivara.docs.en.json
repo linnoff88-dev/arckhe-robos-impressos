@@ -17,7 +17,7 @@
  "d_8efd55a262": "None of this is needed to print, assemble and wire the robot. The eyes are already made for the sensors: the right pupil has the\ncamera lens hole and the left pupil has the distance sensor window.",
  "d_f56ff47155": "The LiDAR is not on this list: on this robot, the head covers the entire area it needs.",
  "d_6c0d4a95e1": "## Glossary",
- "d_9e663dafe1": "How to wire everything on this list: [LIGACAO.md](LIGACAO.md). How to print: [IMPRIMIR.md](IMPRIMIR.md).",
+ "d_9e663dafe1": "How to wire everything on this list: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). How to print: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_fdff0d2279": "# How to print the capybara",
  "d_81446c2331": "Reference printer: Bambu Lab A1 (256 × 256 × 256 mm build plate), 0.4 mm nozzle, 0.2 mm layer height.",
  "d_ac3567f58a": "Suggested settings, not yet tested with these parts:",
@@ -43,10 +43,10 @@
  "d_92f8c7fa5f": "Filament and time are volume estimates, without a slicer. The slicer will give you the actual numbers.",
  "d_cd8ecfd35c": "## 4. Filament by color",
  "d_64895a5457": "## Where Each Part Is Reinforced",
- "d_934f80d177": "After printing: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) and [LIGACAO.md](LIGACAO.md).",
+ "d_934f80d177": "After printing: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/) and [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_ce936ada5b": "# Capybara wiring",
  "d_21cf67e0e8": "**Not bench-tested.** This diagram is based on the component datasheets; no wires have been connected to an assembled robot yet.\nCheck every connection with a multimeter before turning on the switch. If your board has a different name printed on it than\nthe one shown here, use the name printed on the board.",
- "d_7279215a85": "![Capybara wiring diagram: battery, fuse, protection board, charger, switch, converters, motor driver, Arduino with Sensor Shield, servos, and Raspberry Pi](ligacao.pt.svg)",
+ "d_7279215a85": "![Capybara wiring diagram: battery, fuse, protection board, charger, switch, converters, motor driver, Arduino with Sensor Shield, servos, and Raspberry Pi](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)",
  "d_752ef2af1d": "Page with the same diagram: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/capivara/#energia",
  "d_412d9031a1": "All soldering for the robot is done on the workbench, in prep steps 1, 2, and 3. During assembly, you only use screw terminals and plug-in connections. The numbered steps in the 4 prep steps are the same as on the page.",
  "d_62520e8713": "## Lithium Battery Safety",
@@ -63,7 +63,7 @@
  "d_ac4ca637ba": "## Prep Step 1: Solder the Power Circuit and Set Both Voltages",
  "d_eb5b1a719b": "Do this on the workbench, with the chassis and rear door printed and set beside you. The switch is the first part to go into the chassis, and\nit goes in before being soldered to the rest. Solder the charger last, after passing the 3 wires through the door hole. Solder pad names vary from board to board. On the charger, they are B+, BM, and B−. On the protection board from the\nshop we checked, only the back has labels: B+, B1 (middle), B−, and C−. Based on the photo, C− is the negative output and B+ itself is the positive output; this is an interpretation of the photo, not confirmed: check with a multimeter. On the Sensor Shield from the same shop, the photo shows\nthe COM connector with 4 pins standing upright (TX, RX, −, and +) and the SEL jumper next to the blue terminal.",
  "d_70ab6603f2": "## Prep step 2: upload the program and set the 3 servos to 90°",
- "d_8f1d9970c8": "The program is the sketch [centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino). It moves all 3 servos to\nthe middle point and holds them there, with the wheel motors off.",
+ "d_8f1d9970c8": "The program is the sketch [centrar_servos.ino](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). It moves all 3 servos to\nthe middle point and holds them there, with the wheel motors off.",
  "d_1df2a89a93": "- Do not power the servos from the USB 5 V. The USB port supplies 0,5 A and an MG996R servo needs more than that when starting.\n- Never connect the computer's USB cable while the battery is on: the two power sources would be in parallel.\n- 90° is the midpoint of the servo's travel. The closed mouth is its servo's midpoint: the spline has steps of about 17° (typical value, unconfirmed), so choose the nearest tooth; fine adjustment comes in the phase 2 program.",
  "d_8dcc7b9ead": "The sketch compiles for the Arduino Uno (arduino-cli, core arduino:avr, Servo library). It has not yet been\nrun on an assembled robot.",
  "d_daa69998e4": "## Prep step 3: prepare the Raspberry Pi cables, the divider and the driver wires",
@@ -93,5 +93,5 @@
  "d_ee01097826": "## First time you turn on the assembled robot",
  "d_66bc77c65a": "1. Switch off and wheels off the ground: rest the robot on a block. Set the multimeter to continuity and check that the pack's positive and negative aren't shorted.\n2. Before plugging in the Raspberry Pi connectors, turn on the switch and measure at the terminal block: 5,1 V between terminals 1 and 2, with the red probe on positive. Measure 6 V at the blue screw terminal. Turn it off.\n3. Plug in the Raspberry Pi connectors, checking the number of each pin, and turn the switch back on.\n4. The Arduino LED blinks, all 3 servos hold the middle point, the wheels stay still, and the Raspberry Pi power LED lights up.\n5. If nothing lights up, turn it off and check the fuse.",
  "d_a566757ea8": "## What has not been tested yet",
- "d_2c3860e5af": "What to buy: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md). How to print: [IMPRIMIR.md](IMPRIMIR.md)."
+ "d_2c3860e5af": "What to buy: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). How to print: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)."
 }

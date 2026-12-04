@@ -17,7 +17,7 @@
  "d_8efd55a262": "Nada de esto es necesario para imprimir, montar y conectar. Los ojos ya están diseñados para los sensores: la pupila derecha tiene el\norificio para la lente de la cámara y la pupila izquierda tiene la ventana del sensor de distancia.",
  "d_f56ff47155": "El LiDAR no está en esta lista: en este robot, la cabeza cubre toda la vuelta que necesita.",
  "d_6c0d4a95e1": "## Glosario",
- "d_9e663dafe1": "Cómo conectar todo lo que aparece en esta lista: [LIGACAO.md](LIGACAO.md). Cómo imprimir: [IMPRIMIR.md](IMPRIMIR.md).",
+ "d_9e663dafe1": "Cómo conectar todo lo que aparece en esta lista: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). Cómo imprimir: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_a58f9f4780": "# Cómo imprimir el dinosaurio",
  "d_81446c2331": "Impresora de referencia: Bambu Lab A1 (cama de 256 × 256 × 256 mm), boquilla de 0,4 mm, capa de 0,2 mm.",
  "d_ac3567f58a": "Sugerencia de ajuste, todavía no probada con estas piezas:",
@@ -43,10 +43,10 @@
  "d_92f8c7fa5f": "El filamento y el tiempo son estimaciones por volumen, sin laminador. El laminador dará el valor exacto.",
  "d_cd8ecfd35c": "## 4. Filamento por color",
  "d_64895a5457": "## Dónde se refuerza cada pieza",
- "d_934f80d177": "Después de imprimir: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) y [LIGACAO.md](LIGACAO.md).",
+ "d_934f80d177": "Después de imprimir: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/) y [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_6d9b258e45": "# Conexión eléctrica del dinosaurio",
  "d_21cf67e0e8": "**No probado en el banco de trabajo.** Este esquema se elaboró a partir de las fichas de los componentes; todavía no se conectó ningún cable en un robot montado.\nVerifica cada conexión con el multímetro antes de encender el interruptor. Si tu placa tiene un nombre impreso diferente del\nque aparece aquí, usa el nombre de la placa.",
- "d_145967ef99": "![Esquema de conexión del dinosaurio: batería, fusible, placa de protección, cargador, interruptor, convertidores, driver de motores, Arduino con Sensor Shield, servos y Raspberry Pi](ligacao.pt.svg)",
+ "d_145967ef99": "![Esquema de conexión del dinosaurio: batería, fusible, placa de protección, cargador, interruptor, convertidores, driver de motores, Arduino con Sensor Shield, servos y Raspberry Pi](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)",
  "d_ab01f961ca": "Página con el mismo esquema: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/dino/#energia",
  "d_412d9031a1": "Toda la soldadura del robot se hace en la mesa de trabajo, en los preparativos 1, 2 y 3. Durante el montaje solo hay bornes y encajes. Los pasos\nnumerados de los 4 preparativos son los mismos que aparecen en la página.",
  "d_62520e8713": "## Seguridad con baterías de litio",
@@ -63,7 +63,7 @@
  "d_ac4ca637ba": "## Preparativo 1: suelda la alimentación y ajusta los dos voltajes",
  "d_c4fc5bc5f3": "Hazlo en la mesa de trabajo, con el chasis impreso al lado. El interruptor es la primera pieza que se coloca en el chasis, y se coloca antes de\nsoldarlo al resto. Los nombres de los pads de soldadura cambian de una placa a otra. En el cargador son B+, BM y B−. En la placa de protección\nde la tienda consultada, solo el reverso tiene nombres: B+, B1 (medio), B− y C−. Por la foto, C− es la salida negativa y la salida positiva es la\npropia B+; es una lectura de la foto, no confirmada: compruébalo con el multímetro. En el Sensor Shield de la misma tienda, la foto muestra\nel conector COM con 4 pines verticales (TX, RX, − y +) y el jumper SEL junto al borne azul.",
  "d_33657b5817": "## Preparativo 2: carga el programa y coloca los 5 servos en 90°",
- "d_57bf4c0aaf": "El programa es el sketch [centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino). Lleva los 5 servos al\ncentro y los mantiene allí, con los motores de las ruedas apagados.",
+ "d_57bf4c0aaf": "El programa es el sketch [centrar_servos.ino](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). Lleva los 5 servos al\ncentro y los mantiene allí, con los motores de las ruedas apagados.",
  "d_1df2a89a93": "- No alimentes los servos con los 5 V del USB. El puerto USB proporciona 0,5 A y un servo MG996R necesita más al arrancar.\n- Nunca conectes el cable USB de la computadora con la batería encendida: las dos fuentes quedarían en paralelo.\n- 90° es el punto medio del recorrido del servo. La boca cerrada corresponde al punto medio de su servo: el estriado tiene pasos de unos 17° (valor habitual, no confirmado), así que elige el diente más cercano; el ajuste fino se hará en el programa de la fase 2.",
  "d_8dcc7b9ead": "El sketch compila para el Arduino Uno (arduino-cli, core arduino:avr, biblioteca Servo). Aún no se ha\nprobado en un robot montado.",
  "d_daa69998e4": "## Preparativo 3: prepara los cables del Raspberry Pi, el divisor y los cables del driver",
@@ -93,5 +93,5 @@
  "d_ee01097826": "## La primera vez que enciendes el robot montado",
  "d_6a63a13104": "1. Interruptor apagado y ruedas levantadas: apoya el robot sobre un calzo. Con el multímetro en continuidad, comprueba que el positivo y el negativo del pack no estén en cortocircuito.\n2. Antes de conectar los conectores al Raspberry Pi, enciende el interruptor y mide en la barra de conexión: 5,1 V entre los bornes 1 y 2, con el cable rojo en el positivo. Mide 6 V en el borne azul. Apaga.\n3. Conecta los conectores del Raspberry Pi, comprobando el número de cada pin, y vuelve a encender el interruptor.\n4. El LED del Arduino parpadea, los 5 servos mantienen el centro, las ruedas permanecen quietas y el LED de alimentación del Raspberry Pi se enciende.\n5. Si no se enciende nada, apaga y revisa el fusible.",
  "d_a566757ea8": "## Lo que todavía no se probó",
- "d_2c3860e5af": "Qué comprar: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md). Cómo imprimir: [IMPRIMIR.md](IMPRIMIR.md)."
+ "d_2c3860e5af": "Qué comprar: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). Cómo imprimir: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)."
 }

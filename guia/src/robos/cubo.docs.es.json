@@ -17,7 +17,7 @@
  "d_3427b32047": "## Fase 2 (opcional por ahora)",
  "d_3de533e7a1": "Nada de esto es necesario para imprimir, ensamblar y conectar. Las piezas ya tienen el espacio, los orificios y el paso de los cables.",
  "d_6c0d4a95e1": "## Glosario",
- "d_9e663dafe1": "Cómo conectar todo lo que aparece en esta lista: [LIGACAO.md](LIGACAO.md). Cómo imprimir: [IMPRIMIR.md](IMPRIMIR.md).",
+ "d_9e663dafe1": "Cómo conectar todo lo que aparece en esta lista: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). Cómo imprimir: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_4c2b67883a": "# Cómo imprimir el robot cuadrado de mesa",
  "d_81446c2331": "Impresora de referencia: Bambu Lab A1 (cama de 256 × 256 × 256 mm), boquilla de 0,4 mm, capa de 0,2 mm.",
  "d_ac3567f58a": "Sugerencia de ajuste, todavía no probada con estas piezas:",
@@ -39,10 +39,10 @@
  "d_92f8c7fa5f": "El filamento y el tiempo son estimaciones por volumen, sin laminador. El laminador dará el valor exacto.",
  "d_cd8ecfd35c": "## 4. Filamento por color",
  "d_64895a5457": "## Dónde se refuerza cada pieza",
- "d_934f80d177": "Después de imprimir: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) y [LIGACAO.md](LIGACAO.md).",
+ "d_934f80d177": "Después de imprimir: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/) y [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_25219bd9ce": "# Conexión eléctrica del robot cuadrado de mesa",
  "d_21cf67e0e8": "**No probado en el banco de trabajo.** Este esquema se elaboró a partir de las fichas de los componentes; todavía no se conectó ningún cable en un robot montado.\nVerifica cada conexión con el multímetro antes de encender el interruptor. Si tu placa tiene un nombre impreso diferente del\nque aparece aquí, usa el nombre de la placa.",
- "d_78812803fe": "![Esquema de conexión del robot cuadrado de mesa: batería, fusible, placa de protección, cargador, interruptor, convertidores, Arduino con Sensor Shield, servos, Raspberry Pi y pantalla](ligacao.pt.svg)",
+ "d_78812803fe": "![Esquema de conexión del robot cuadrado de mesa: batería, fusible, placa de protección, cargador, interruptor, convertidores, Arduino con Sensor Shield, servos, Raspberry Pi y pantalla](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)",
  "d_3621f77169": "Página con el mismo esquema: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo/#energia",
  "d_412d9031a1": "Toda la soldadura del robot se hace en la mesa de trabajo, en los preparativos 1, 2 y 3. Durante el montaje solo hay bornes y encajes. Los pasos\nnumerados de los 4 preparativos son los mismos que aparecen en la página.",
  "d_62520e8713": "## Seguridad con baterías de litio",
@@ -57,7 +57,7 @@
  "d_ac4ca637ba": "## Preparativo 1: suelda la alimentación y ajusta los dos voltajes",
  "d_11ff4947bd": "Hazlo en la mesa de trabajo, con la base impresa al lado. El interruptor es la primera pieza que se coloca en la base y se instala antes de soldarlo\nal resto. Los nombres de los pads de soldadura cambian de una placa a otra. En el cargador son B+, BM y B−. En la placa de protección de la tienda\nconsultada, solo el reverso tiene nombres: B+, B1 (medio), B− y C−. Según la foto, C− es la salida negativa y la salida positiva es la\npropia B+; es una interpretación de la foto, no está confirmada: compruébalo con el multímetro. En el Sensor Shield de la misma tienda, la foto muestra\nel conector COM con 4 pines verticales (TX, RX, − y +) y el jumper SEL al lado del borne azul.",
  "d_018cc0cd8e": "## Preparativo 2: carga el programa y coloca los 2 servos a 90°",
- "d_ef7206dab0": "El programa es el sketch [centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino). Lleva los dos servos\nal centro y los mantiene allí.",
+ "d_ef7206dab0": "El programa es el sketch [centrar_servos.ino](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). Lleva los dos servos\nal centro y los mantiene allí.",
  "d_5814016df3": "- No alimentes el servo MG996R con los 5 V del USB. El puerto USB suministra 0,5 A y el servo necesita más al arrancar.\n- Nunca conectes el cable USB de la computadora con la batería encendida: ambas fuentes quedarían en paralelo.\n- Carga el sketch antes de atornillar el Uno a la base. Una vez colocado, quedan unos 10 mm entre el conector USB y la pared, y el cable no entra.",
  "d_3d683a1b34": "El sketch compila para Arduino Uno (arduino-cli, core arduino:avr 1.8.8, biblioteca Servo 1.3.0). Todavía no se ha\nprobado en un robot montado.",
  "d_4d860bf799": "## Preparativo 3: prepara el cable serial y el divisor de resistores",
@@ -86,5 +86,5 @@
  "d_ee01097826": "## La primera vez que enciendes el robot montado",
  "d_036f5778ac": "1. Interruptor apagado. Con el multímetro en continuidad, comprueba que el positivo y el negativo del pack no estén en cortocircuito.\n2. Antes de apretar en la barra los 2 cables que bajan de la Raspberry Pi, enciende el interruptor y mide en la barra de conexión, del lado del convertidor: 5,1 V entre los bornes 1 y 2, con la punta roja en el positivo. Mide 6 V en el borne azul. Apaga.\n3. Aprieta los cables de la Pi en la barra, rojo en el borne 1 y negro en el borne 2, y vuelve a encender el interruptor.\n4. El LED del Arduino parpadea, los dos servos mantienen el centro, el LED de encendido de la Raspberry Pi se ilumina y, en aproximadamente 1 minuto, la pantalla muestra el sistema.\n5. Si no se enciende nada, apaga y revisa el fusible.",
  "d_a566757ea8": "## Lo que todavía no se probó",
- "d_2c3860e5af": "Qué comprar: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md). Cómo imprimir: [IMPRIMIR.md](IMPRIMIR.md)."
+ "d_2c3860e5af": "Qué comprar: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). Cómo imprimir: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)."
 }

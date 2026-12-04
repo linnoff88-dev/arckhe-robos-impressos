@@ -1,6 +1,6 @@
 # robos-impressos — el cuerpo de tu robot mascota, para imprimir en casa
 
-[![robos-impressos — cuatro robots para imprimir en 3D](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/)
+[![robos-impressos — cuatro robots para imprimir en 3D](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/)](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

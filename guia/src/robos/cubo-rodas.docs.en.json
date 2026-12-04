@@ -17,7 +17,7 @@
  "d_3427b32047": "## Phase 2 (optional for now)",
  "d_ca190995b4": "None of this is needed for printing, assembling, and wiring. The parts already have spaces, holes, and cable routes, and\nnone of these holes are visible from the front: the “Where it goes” column says where each one is hidden.",
  "d_6c0d4a95e1": "## Glossary",
- "d_9e663dafe1": "How to wire everything on this list: [LIGACAO.md](LIGACAO.md). How to print: [IMPRIMIR.md](IMPRIMIR.md).",
+ "d_9e663dafe1": "How to wire everything on this list: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). How to print: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_fc29ca6a05": "# How to print the square robot on wheels",
  "d_81446c2331": "Reference printer: Bambu Lab A1 (256 × 256 × 256 mm build plate), 0.4 mm nozzle, 0.2 mm layer height.",
  "d_ac3567f58a": "Suggested settings, not yet tested with these parts:",
@@ -38,10 +38,10 @@
  "d_92f8c7fa5f": "Filament and time are volume estimates, without a slicer. The slicer will give you the actual numbers.",
  "d_cd8ecfd35c": "## 4. Filament by color",
  "d_64895a5457": "## Where Each Part Is Reinforced",
- "d_934f80d177": "After printing: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) and [LIGACAO.md](LIGACAO.md).",
+ "d_934f80d177": "After printing: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/) and [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_0328c3a538": "# Wiring the square robot on wheels",
  "d_21cf67e0e8": "**Not bench-tested.** This diagram is based on the component datasheets; no wires have been connected to an assembled robot yet.\nCheck every connection with a multimeter before turning on the switch. If your board has a different name printed on it than\nthe one shown here, use the name printed on the board.",
- "d_82f2f0d992": "![Wiring diagram for the square robot on wheels, in two drawings. Power: batteries, fuse, protection board, charger, switch, terminal block, converters, and motor driver. Signals: Arduino with Sensor Shield, motor driver, motors with encoders, servos, and Raspberry Pi](ligacao.pt.svg)",
+ "d_82f2f0d992": "![Wiring diagram for the square robot on wheels, in two drawings. Power: batteries, fuse, protection board, charger, switch, terminal block, converters, and motor driver. Signals: Arduino with Sensor Shield, motor driver, motors with encoders, servos, and Raspberry Pi](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)",
  "d_62cfe0b1ff": "All soldering for the robot is done at the workbench, in prep steps 1, 2, and 3. Assembly only involves screw terminals and plug-in connections.",
  "d_62520e8713": "## Lithium Battery Safety",
  "d_0204d69989": "- **Polarity:** red to positive, black to negative. Measure with a multimeter before each new connection. A reversed wire burns out the board immediately.\n- **Adjust before connecting the load:** XL4015 to 5.1 V and UBEC to 6 V, measured with a multimeter, with the Raspberry Pi, Arduino, and servos disconnected.\n- **Short circuits can cause fires:** solder with the cells OUT of the holder and insulate each splice with heat-shrink tubing. No metal can be exposed. A 3-cell pack releases much more energy than a regular battery when shorted.\n- **Fuse:** 3 A, slow-blow (marked T3A), on the positive wire, a few centimeters from the battery holder.\n- **Matching cells:** all three 18650 cells must be the same brand and model, and new. A dented, swollen, or hot cell goes to battery recycling, not in the robot.\n- **First charge:** stay nearby, with the robot on a nonflammable surface.",
@@ -58,7 +58,7 @@
  "d_b4b6c14c9c": "Do this at the workbench, with the printed base and deck side by side. The switch is the first part to go into the base, and it goes in before\nbeing soldered to the rest. The solder pad names vary from board to board, and the names on the boards used in this robot were not read:\nthe store page for the 3-cell protection board does not show the names, and the 2 middle solder pads in the charger photo\nare unreadable. So this guide describes the connections by what they are (positive, negative, upper junction,\nlower junction) and tells you to check each one with a multimeter.",
  "d_15858fab9c": "The charger comes set up for 2 cells. The store page shows, in one figure, what changes for 3 cells: one resistor\nremoved and one jumper closed with solder, beside the ROV marking\n([charger page](https://www.usinainfo.com.br/fonte-de-alimentacao/carregador-de-baterias-18650-litio-2s3s-com-balanceamento-usb-c-lx-usc-v2-8996.html)).\nIt is a very small solder joint. Plan B, without modifying the charger: remove the 3 cells through the battery hatch and charge them in a\nregular 18650 charger.",
  "d_018cc0cd8e": "## Prep Step 2: Upload the Program and Set Both Servos to 90°",
- "d_afcd1a4edb": "The program is the sketch [centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino). It moves both servos to\nthe center, keeps them there, and leaves the wheel motors off.",
+ "d_afcd1a4edb": "The program is the sketch [centrar_servos.ino](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). It moves both servos to\nthe center, keeps them there, and leaves the wheel motors off.",
  "d_8840a00fed": "Three notes:",
  "d_c010499387": "- Do not power the MG996R servo from the USB 5 V. The USB port supplies 0.5 A, and the servo needs more than that when starting.\n- Never connect the computer's USB cable while the battery is on: the two power sources would be in parallel.\n- Upload the sketch before closing the robot. Afterward, to reach the Arduino USB port, you must remove the 4 bottom screws and lift the torso.",
  "d_3d683a1b34": "The sketch compiles for the Arduino Uno (arduino-cli, core arduino:avr 1.8.8, Servo library 1.3.0). It has not yet been\nrun on an assembled robot.",
@@ -94,5 +94,5 @@
  "d_ee01097826": "## First time you turn on the assembled robot",
  "d_e980333bcd": "1. Switch off. Set the multimeter to continuity mode and check that the pack's positive and negative wires are not shorted.\n2. Place the robot on a block, with both wheels in the air.\n3. Before tightening the 2 wires coming down from the Raspberry Pi onto the terminal block, turn on the switch and measure at the block: 5.1 V between terminals 1 and 2, with the red lead on positive, and 9 to 12.6 V between terminals 4 and 5. Measure 6 V at the blue terminal. Switch off.\n4. Tighten the Pi wires onto the block, red to terminal 1 and black to terminal 2, and turn the switch back on.\n5. The Arduino LED blinks, both servos hold center, the wheels stay still, the Raspberry Pi power LED turns on, and the screen shows the system after about 1 minute.\n6. If nothing lights up, switch off and check the fuse.",
  "d_a566757ea8": "## What has not been tested yet",
- "d_2c3860e5af": "What to buy: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md). How to print: [IMPRIMIR.md](IMPRIMIR.md)."
+ "d_2c3860e5af": "What to buy: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). How to print: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)."
 }

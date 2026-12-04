@@ -1,6 +1,6 @@
 # robos-impressos — your pet robot’s body, ready to print at home
 
-[![robos-impressos — four robots to 3D print](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/)
+[![robos-impressos — four robots to 3D print](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/)](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

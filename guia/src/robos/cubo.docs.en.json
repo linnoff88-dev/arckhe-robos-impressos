@@ -17,7 +17,7 @@
  "d_3427b32047": "## Phase 2 (optional for now)",
  "d_3de533e7a1": "None of this is needed to print, assemble, and wire the robot. The parts already have the space, holes, and cable routing.",
  "d_6c0d4a95e1": "## Glossary",
- "d_9e663dafe1": "How to wire everything on this list: [LIGACAO.md](LIGACAO.md). How to print: [IMPRIMIR.md](IMPRIMIR.md).",
+ "d_9e663dafe1": "How to wire everything on this list: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). How to print: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_4c2b67883a": "# How to print the square desktop robot",
  "d_81446c2331": "Reference printer: Bambu Lab A1 (256 × 256 × 256 mm build plate), 0.4 mm nozzle, 0.2 mm layer height.",
  "d_ac3567f58a": "Suggested settings, not yet tested with these parts:",
@@ -39,10 +39,10 @@
  "d_92f8c7fa5f": "Filament and time are volume estimates, without a slicer. The slicer will give you the actual numbers.",
  "d_cd8ecfd35c": "## 4. Filament by color",
  "d_64895a5457": "## Where Each Part Is Reinforced",
- "d_934f80d177": "After printing: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md) and [LIGACAO.md](LIGACAO.md).",
+ "d_934f80d177": "After printing: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/) and [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/).",
  "d_25219bd9ce": "# Electrical wiring for the square desktop robot",
  "d_21cf67e0e8": "**Not bench-tested.** This diagram is based on the component datasheets; no wires have been connected to an assembled robot yet.\nCheck every connection with a multimeter before turning on the switch. If your board has a different name printed on it than\nthe one shown here, use the name printed on the board.",
- "d_78812803fe": "![Wiring diagram for the square desktop robot: battery, fuse, protection board, charger, switch, converters, Arduino with Sensor Shield, servos, Raspberry Pi, and display](ligacao.pt.svg)",
+ "d_78812803fe": "![Wiring diagram for the square desktop robot: battery, fuse, protection board, charger, switch, converters, Arduino with Sensor Shield, servos, Raspberry Pi, and display](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)",
  "d_3621f77169": "Page with the same diagram: https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/cubo/#energia",
  "d_412d9031a1": "All soldering for the robot is done on the workbench, in prep steps 1, 2, and 3. During assembly, you only use screw terminals and plug-in connections. The numbered steps in the 4 prep steps are the same as on the page.",
  "d_62520e8713": "## Lithium Battery Safety",
@@ -57,7 +57,7 @@
  "d_ac4ca637ba": "## Prep Step 1: Solder the Power Circuit and Set Both Voltages",
  "d_11ff4947bd": "Do this on the workbench, with the printed base beside you. The switch is the first part to go into the base, and it goes in before being soldered\nto the rest. Solder pad names vary from board to board. On the charger, they are B+, BM, and B−. On the protection board from the store\nwe checked, only the back has labels: B+, B1 (middle), B−, and C−. From the photo, C− appears to be the negative output and B+ itself the positive output; this is a reading of the photo, not confirmed: check with a multimeter. On the Sensor Shield from the same store, the photo shows\nthe COM connector with 4 upright pins (TX, RX, −, and +) and the SEL jumper beside the blue screw terminal.",
  "d_018cc0cd8e": "## Prep Step 2: Upload the Program and Set Both Servos to 90°",
- "d_ef7206dab0": "The program is the sketch [centrar_servos.ino](firmware/centrar_servos/centrar_servos.ino). It moves both servos to\nthe center and holds them there.",
+ "d_ef7206dab0": "The program is the sketch [centrar_servos.ino](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). It moves both servos to\nthe center and holds them there.",
  "d_5814016df3": "- Do not power the MG996R servo from USB 5 V. The USB port supplies 0,5 A, and the servo needs more than that when it starts.\n- Never connect the computer's USB cable while the battery is on: the two power sources would be in parallel.\n- Upload the sketch before screwing the Uno onto the base. Once it is in place, only about 10 mm remains between the USB connector and the wall, so the cable will not fit.",
  "d_3d683a1b34": "The sketch compiles for the Arduino Uno (arduino-cli, core arduino:avr 1.8.8, Servo library 1.3.0). It has not yet been\nrun on an assembled robot.",
  "d_4d860bf799": "## Prep step 3: make the serial cable and resistor divider",
@@ -86,5 +86,5 @@
  "d_ee01097826": "## First time you turn on the assembled robot",
  "d_036f5778ac": "1. Switch off. Set the multimeter to continuity and check that the pack’s positive and negative terminals are not shorted.\n2. Before tightening the 2 wires coming down from the Raspberry Pi into the terminal block, switch on and measure at the terminal block, on the converter side: 5.1 V between terminals 1 and 2, with the red probe on positive. Measure 6 V at the blue terminal. Switch off.\n3. Tighten the Pi wires into the terminal block, red to terminal 1 and black to terminal 2, then switch on again.\n4. The Arduino LED flashes, both servos hold the center position, the Raspberry Pi power LED turns on, and, in about 1 minute, the screen shows the system.\n5. If nothing turns on, switch off and check the fuse.",
  "d_a566757ea8": "## What has not been tested yet",
- "d_2c3860e5af": "What to buy: [LISTA-DE-COMPRAS.md](LISTA-DE-COMPRAS.md). How to print: [IMPRIMIR.md](IMPRIMIR.md)."
+ "d_2c3860e5af": "What to buy: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/). How to print: [https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/](https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/)."
 }
