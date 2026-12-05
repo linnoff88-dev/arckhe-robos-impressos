@@ -1,621 +1,92 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>robos-impressos — imprime, arma y conecta en casa tu robot mascota</title>
-<meta name="description" content="Cuatro robots para imprimir en 3D: dinosaurio, carpincho, robot cuadrado de mesa y robot cuadrado con ruedas. Archivos ya orientados para imprimir, lista de compras con precio estimado, montaje y conexión cable por cable. Piezas generadas con código y verificadas por un script.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
-    color-scheme:dark;
-  }
-  body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
-    color-scheme:light;
-  }
-  body.light .hero .glow{opacity:.5}
-  body.light pre{background:#0e0e14;color:#d6d6e0}
-  body.light pre .c{color:#8a8a98}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-  a{color:var(--amb);text-decoration:none}
-  code,pre{font-family:"JetBrains Mono",monospace}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-  .mut{color:var(--mut)} .amb{color:var(--amb)}
-  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
-  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
-  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
-  nav .brand .emoji{font-size:1.25rem}
-  nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
-  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .pro:hover{filter:brightness(1.15)}
-  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
-  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
-  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
-  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
-  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
-  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
-  .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
-  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  @media(max-width:760px){nav .links a.sec{display:none}}
-  @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
-  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
-  .hero figure img{width:100%;height:auto;display:block}
-  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
-  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
-  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
-  section{padding:62px 0;border-bottom:1px solid var(--line)}
-  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
-  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
-  .grid{display:grid;gap:16px}
-  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{font-size:1.05rem;margin-bottom:.4em}
-  .card p{color:var(--mut);font-size:.92rem;margin:0}
-  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
-  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
-  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
-  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
-  .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
-  .step>div,.card{min-width:0}
-  p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-  .step h3{font-size:1.12rem;margin-bottom:.3em}
-  .step p{color:var(--mut);margin:.2em 0 .7em}
-  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.ex{grid-template-columns:1fr}}
-  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .ex figure img{width:100%;height:auto;display:block}
-  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
-  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .phase:last-child{border:none}
-  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
-  .phase .d strong{display:block;margin-bottom:.2em}
-  .phase .d span{color:var(--mut);font-size:.92rem}
-  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
-  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-
-  .techhead{background:var(--bg2);border-top:3px solid var(--amb);padding:58px 0 8px}
-  .techhead h2{font-family:Sora;margin:.3em 0 0}
-  .techzone{background:var(--bg2)}
-  .nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}
-  .mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}
-  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e8e6e0}
-  .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
-  .numero{text-align:center} .numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15} .numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}
-  .arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}
-  .sep4{font-family:Sora;margin:22px 0 10px}
-  #pecas,#compras,section{scroll-margin-top:76px} .hero figcaption.mini{padding:8px 12px 10px}
-  .glossario{margin:18px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 18px} .glossario dt{font-weight:700;color:var(--amb)} .glossario dd{margin:0}
-  .tabela-wrap{overflow-x:auto;margin:22px 0 6px;border:1px solid var(--line);border-radius:12px}
-  .tabela{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
-  .tabela th,.tabela td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  .tabela th{font-family:Sora;font-size:.82rem;color:var(--mut);background:var(--bg2)}
-  .tabela tr:last-child td{border-bottom:0}
-  .barras{margin-top:22px} .barra{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
-  .barra i{display:block;height:16px;border-radius:8px;background:var(--amb)}
-  .lista{margin:.4em 0 0 1.2em;padding:0} .lista li{margin:.3em 0}
-  .sep3{font-family:Sora;margin:34px 0 0}
-  pre.saida{white-space:pre-wrap;font-size:.8rem;line-height:1.5}
-  .card ul{margin:.5em 0 0 1.1em;padding:0} .card li{margin:.35em 0}
-  @media(max-width:1180px){nav .links .sec{display:none}}
-  @media(max-width:860px){.g2,.g4{grid-template-columns:1fr}.barra{grid-template-columns:110px 1fr 50px}.arraste{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem}figcaption.mini{padding:8px 4px 0}.glossario{grid-template-columns:1fr;gap:2px 0}.glossario dd{margin:0 0 10px}}
-
-.fase{margin:-.5em 0 1.5em;padding:.7em .95em;border-left:3px solid var(--amb);background:var(--bg2);border-radius:0 10px 10px 0;font-size:.98rem;max-width:46ch}
-.fatos{font-family:Sora;font-weight:600;font-size:.95rem;color:var(--amb);margin:-.7em 0 1.5em}
-.aviso{border-color:var(--amb);margin-top:22px}
-.aviso ul{margin:.6em 0 0 1.1em;padding:0;color:var(--mut);font-size:.92rem}
-.aviso li{margin:.45em 0}
-.aviso li strong{color:var(--txt)}
-.glossario{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}
-.glossario div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
-.glossario dt{font-family:Sora;font-weight:700;color:var(--amb)}
-.glossario dd{margin:.3em 0 0;color:var(--mut);font-size:.92rem}
-.esquema{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:18px 0 0;max-width:820px}
-.esquema img{display:block;width:100%;height:auto}
-.sep4{font-family:Sora;font-size:1rem;margin:26px 0 0;color:var(--txt)}
-.dobra{margin:26px 0 0}
-.dobra summary{cursor:pointer;font-family:Sora;font-size:.9rem;color:var(--mut);padding:.5em 0;list-style-position:outside}
-.dobra summary h3,.dobra summary h4{display:inline;font-family:Sora;color:var(--txt);margin:0 .3em 0 .2em}
-.dobra summary h3{font-size:1.17rem}.dobra summary h4{font-size:1rem}
-.dobra summary small{font-weight:400;color:var(--mut)}
-.dobra .tabela-wrap{margin-top:8px}
-.step ol{margin:.2em 0 .8em 1.25em;padding:0;color:var(--mut)}
-.step ol li{margin:.45em 0}
-.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#0a0a14;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}
-.tabela.estreita{min-width:0}
-.step .solda{margin:12px 0 16px}
-.solda h4{font-family:Sora;font-size:1rem;margin:0;color:var(--txt)}
-.solda .mini{margin-top:.8em}
-.oq{font-size:.86em;white-space:nowrap;text-decoration:underline}
-.testes{margin:.6em 0 0 1.1em;padding:0;color:var(--mut);font-size:.9rem}
-.testes li{margin:.4em 0}.testes strong{color:var(--txt)}
-.testes b.ok{color:var(--amb);font-weight:600;white-space:nowrap}.testes b.nao{color:#e0262c;white-space:nowrap}
-.tabela td b{font-family:Sora}
-.step p a,.nota a,.mini a{text-decoration:underline}
-.bal{min-width:0}.bal img{margin-bottom:10px;background:#999}
-.bal h4{font-family:Sora;font-size:1rem;margin:0}
-.bal ul{margin:.5em 0 0 1.1em;padding:0;color:var(--mut);font-size:.88rem}.bal li{margin:.3em 0}
-.legenda .cor{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin:0 .35em 0 .9em;vertical-align:-1px;border:1px solid var(--line)}
-@media(max-width:720px){
-  .glossario{grid-template-columns:1fr}
-  .tabela-wrap.cartoes{border:0;overflow:visible}
-  .tabela.cartoes{min-width:0;display:block}
-  .tabela.cartoes thead{display:none}
-  .tabela.cartoes tbody{display:block}
-  .tabela.cartoes tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
-  .tabela.cartoes td{display:block;border:0;padding:4px 0;overflow-wrap:anywhere}
-  .tabela.cartoes td.c{display:inline-block;margin-right:18px}
-  .tabela.cartoes td:empty{display:none}
-  .tabela.cartoes td[data-l]::before{content:attr(data-l) ": ";font-family:Sora;font-size:.7rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-  .tabela.cartoes td:first-child{font-weight:600;font-size:1rem;padding-bottom:6px}
-}
-
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.bn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.trio figure,.bn figure{margin:0;min-width:0}
-.trio img,.bn img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e8e6e0}
-.trio figcaption,.bn figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}
-.trio figcaption b,.bn figcaption b{font-family:Sora;color:var(--txt)}
-.bn figcaption{text-align:left;font-size:.9rem;line-height:1.5}
-@media(max-width:860px){.bn{grid-template-columns:1fr}}
-@media(max-width:560px){.trio{gap:6px}.trio img{border-radius:8px}.trio figcaption{font-size:.76rem;line-height:1.35}}
-
-.robos .card{display:flex;flex-direction:column}
-.robos .card h3{font-size:1.05rem}
-.robos .fatos{font-family:Sora;font-weight:600;font-size:.84rem;color:var(--txt);margin:.9em 0 0}
-.robos .fatos+.fatos{margin-top:.35em}
-.robos .selo{display:inline-block;align-self:flex-start;font:600 .76rem Sora,sans-serif;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:.3em .8em;margin:.1em 0 .7em}
-.robos .selo.facil{color:#0a0a14;background:var(--amb);border-color:var(--amb)}
-.robos .card .mini{margin-top:.6em}
-.robos .custo{font-size:.84rem;color:var(--amb);margin:.4em 0 0;font-family:Sora;font-weight:600}
-.robos .card .ir{margin-top:auto;padding-top:14px}
-.robos .card .btn{display:block;text-align:center;font-size:.88rem}
-@media(min-width:861px) and (max-width:1100px){.robos{grid-template-columns:repeat(2,1fr)}}
-.evo-robo{max-width:900px;margin:22px 0 0}
-.evo-robo h4{font-family:Sora;font-size:1.02rem;margin:0 0 10px}
-.evo-robo h4 small{font-weight:600;color:var(--amb);margin-left:.5em;white-space:nowrap}
-.zips{display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0 1em}
-.zips .btn{font-size:.88rem}.zips small{font-weight:400;opacity:.8}
-.barra{grid-template-columns:200px 1fr 60px}
-.tabela td.ok{color:var(--amb);font-weight:600;white-space:nowrap}
-.tabela td a{text-decoration:underline}
-.nota a{text-decoration:underline}
-details.dobra summary{color:var(--amb)}
-nav .brand,nav .links a.sec{white-space:nowrap}
-@media(max-width:1240px){nav .links .sec{display:none}}
-@media(max-width:860px){.barra{grid-template-columns:118px 1fr 50px}}
-</style>
-</head>
-<body>
-
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">🦖</span> robos-impressos</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#modelos">Los 4 robots</a>
-    <a class="sec" href="#como">Movimiento</a>
-    <a class="sec" href="#prova">Verificado</a>
-    <a class="sec" href="#plano">Plan de acción</a>
-    <a class="sec" href="#tecnico">Kit técnico</a>
-    <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
-    <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">Robots para imprimir en casa · v1.1.2 · proyecto aún sin imprimir</span>
-      <h1>Haz tu robot mascota a tu manera, <span class="amb">impreso por ti</span></h1>
-      <p class="lead">Quieres un robot con aspecto de animal hecho por ti, y no quieres descubrir a mitad del proceso que una pieza no encaja o que nadie te dijo qué comprar. En <strong>robos-impressos</strong> eliges uno de cuatro robots, imprimes las piezas, lo montas y lo conectas siguiendo la lista de compras y el esquema de conexión cable por cable. Cada pieza pasa por un programa que verifica el encaje antes de que gastes filamento.</p>
-      <div class="cta">
-        <a class="btn" href="#modelos">Elegir el robot</a>
-        <a class="btn ghost" href="#guia">Descargar las piezas</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">Ver en GitHub</a>
-      </div>
-    </div>
-    <figure><img src="../assets/../capa/capa.png" alt="Render de los cuatro robots del proyecto sobre una mesa de madera: dinosaurio verde, carpincho naranja con pañuelo verde, robot cuadrado de mesa y robot cuadrado con ruedas, con el título Tu robot impreso"><figcaption class="mini">Render hecho con los modelos 3D del proyecto, los mismos que generan los archivos de impresión. No es una foto: todavía no se imprimió nada.</figcaption></figure>
-  </div>
-</header>
-
-<section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">En resumen</span>
-  <p>Quieres montar un robot simpático en casa y no sabes por dónde empezar: qué pieza imprimir, qué comprar, dónde va cada cable. <strong>robos-impressos</strong> es un conjunto de cuatro robots para imprimir en 3D: un dinosaurio y un carpincho de 30 cm, que se desplazan por el suelo; un robot cuadrado de mesa, de 20 cm, con una pantalla en la cara; y un robot cuadrado de 31 cm, con ruedas. Cada uno tiene su página, con los archivos ya en la posición de impresión, la lista de compras con precio estimado y enlace, la guía de impresión y el esquema de conexión cable por cable. Es para quien tiene acceso a una impresora 3D con una cama de 256 mm y quiere montar, aprender o enseñar robótica. No es un proyecto barato: solo las piezas compradas cuestan entre R$ 856 y R$ 2944, según el robot, sin contar el filamento ni las herramientas. Esta es la fase 1: el cuerpo impreso, montado y conectado. El programa (movimiento, voz, cámara, inteligencia) es la fase 2 y aún no está hecho. Y una advertencia honesta: es un proyecto digital verificado por un script. Nadie ha impreso estas piezas todavía, y la parte eléctrica no se ha probado en el banco de trabajo.</p>
-  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Render de los cuatro robots sobre la mesa y seis pasos: elige el modelo, imprime las piezas, encaja los servos, arma la carcasa, cabeza que gira, listo para la fase 2" style="display:block;width:100%"></figure>
-  <p class="nota">Los dos banners y las imágenes de los robots son renders: imágenes de computadora hechas a partir de los archivos del proyecto, no fotos de un robot armado.</p>
-</div></section>
-
-<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-
-<section id="modelos"><div class="wrap">
-  <span class="chip">Los 4 robots</span>
-  <h2>Elige el tuyo</h2>
-  <p class="sub">Cada robot tiene su propia página con todo lo necesario: lista de compras, archivos, impresión, montaje y conexión.</p>
-  <div class="grid g4 robos">
-    <div class="card"><a href="dino/"><img class="shot" src="../assets/dino-montado.jpg" alt="Render del dinosaurio robot: cuerpo verde con vientre color crema, crestas azules, dos bracitos y las ruedas dentro de los muslos"></a><h3>🦖 Dinosaurio</h3><p class="selo">Avanzado: 34 piezas, 5 servos y 2 motores</p><p>Se desplaza sobre dos ruedas escondidas en los muslos y una esfera de apoyo atrás. Gira e inclina la cabeza, abre la boca y mueve los dos brazos.</p><p class="fatos">30 cm de altura · 34 piezas impresas</p><p class="fatos">Impresión: cerca de 40 h · Montaje: 8–15 h (estimación)</p><p class="custo">R$ 889–1953 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: puede esperar hasta la fase 2 (representa cerca del 44 % del costo)</p><p class="ir"><a class="btn" href="dino/">Abrir la página del dinosaurio</a></p></div>
-    <div class="card"><a href="capivara/"><img class="shot" src="../assets/capivara-montado.jpg" alt="Render del carpincho robot: cuerpo naranja en forma de pera, pañuelo verde en el cuello, hocico marrón y cabeza ancha pegada al cuerpo"></a><h3>🦫 Carpincho</h3><p class="selo">Avanzado: 32 piezas, 3 servos y 2 motores</p><p>Sentado, con pañuelo verde. Se desplaza sobre dos ruedas escondidas en las caderas y dos esferas de apoyo adelante, debajo de las patas. Gira e inclina la cabeza y abre la boca.</p><p class="fatos">30 cm de altura · 32 piezas impresas</p><p class="fatos">Impresión: cerca de 44 h · Montaje: 8–14 h (estimación)</p><p class="custo">R$ 856–1857 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: puede esperar hasta la fase 2 (representa cerca del 46 % del costo)</p><p class="ir"><a class="btn" href="capivara/">Abrir la página del carpincho</a></p></div>
-    <div class="card"><a href="cubo/"><img class="shot" src="../assets/cubo-montado.jpg" alt="Render del robot cuadrado de mesa: cabeza blanca en forma de cubo con panel oscuro y pantalla que muestra dos ojos, sobre una base gris baja"></a><h3>🤖 Robot cuadrado de mesa</h3><p class="selo facil">El más sencillo: 15 piezas, 2 servos, sin ruedas</p><p>De mesa, no se desplaza. La cabeza es un cubo con una pantalla de 3,5 pulgadas en la cara: gira casi una vuelta completa y se inclina hacia arriba y hacia abajo.</p><p class="fatos">20 cm de altura · 15 piezas impresas</p><p class="fatos">Impresión: cerca de 28 h · Montaje: 7–13 h (estimación)</p><p class="custo">R$ 886–1891 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: ahora (la pantalla de la cara encaja ahí)</p><p class="mini">Más simple quiere decir menos piezas y sin ruedas, no más barato: el precio es parecido al de los demás porque la pantalla requiere la Raspberry Pi.</p><p class="ir"><a class="btn" href="cubo/">Abrir la página del robot de mesa</a></p></div>
-    <div class="card"><a href="cubo-rodas/"><img class="shot" src="../assets/cubo_rodas-montado.jpg" alt="Render del robot cuadrado con ruedas: cabeza blanca en forma de cubo con panel oscuro y pantalla que muestra dos ojos, cuello delgado y cuerpo blanco sobre una base gris con dos ruedas"></a><h3>🤖 Robot cuadrado con ruedas</h3><p class="selo">Avanzado: 19 piezas, 2 servos y 2 motores con encoder</p><p>La misma cabeza en forma de cubo, con una pantalla de 5 pulgadas, sobre una base con dos ruedas de 85 mm y motores con encoder. Gira e inclina la cabeza y se desplaza por el suelo.</p><p class="fatos">31 cm de altura · 19 piezas impresas</p><p class="fatos">Impresión: cerca de 43 h · Montaje: 9–17 h (estimación)</p><p class="custo">R$ 1353–2944 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: ahora (la pantalla de la cara encaja ahí)</p><p class="ir"><a class="btn" href="cubo-rodas/">Abrir la página del robot con ruedas</a></p></div>
-  </div>
-  <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p>
-  <div class="tabela-wrap"><table class="tabela">
-<thead><tr><th>Robot</th><th>Nivel</th><th>Altura (cm)</th><th>Piezas impresas</th><th>Servos</th><th>Camas (impresiones)</th><th>Filamento (g)</th><th>Impresión (h)</th><th>Montaje (h, estimación)</th><th>Piezas de la fase 1 (R$)</th><th>Desde cero (R$)</th></tr></thead>
-<tbody>
-<tr><td><a href="dino/">Dinosaurio</a></td><td>avanzado</td><td>30</td><td>34</td><td>5</td><td>12</td><td>1002</td><td>40</td><td>8–15</td><td>889–1953</td><td>1273–2918</td></tr>
-<tr><td><a href="capivara/">Carpincho</a></td><td>avanzado</td><td>30</td><td>32</td><td>3</td><td>11</td><td>1129</td><td>44</td><td>8–14</td><td>856–1857</td><td>1240–2822</td></tr>
-<tr><td><a href="cubo/">Robot cuadrado de mesa</a></td><td>el más sencillo</td><td>20</td><td>15</td><td>2</td><td>7</td><td>735</td><td>28</td><td>7–13</td><td>886–1891</td><td>1270–2856</td></tr>
-<tr><td><a href="cubo-rodas/">Robot cuadrado con ruedas</a></td><td>avanzado</td><td>31</td><td>19</td><td>2</td><td>8</td><td>1143</td><td>43</td><td>9–17</td><td>1353–2944</td><td>1737–3909</td></tr>
-</tbody></table></div>
-  <p class="nota">El tiempo de montaje es una estimación basada en el conteo, desde el preparativo en la mesa de trabajo hasta cerrar el robot: 7 min por paso de trabajo en la mesa, 6 min por paso de montaje, 3 min por cable y 2 min por inserto roscado, con un margen de 20 % menos y 50 % más. Aún no se ha montado nada. El más sencillo es el robot con menos piezas y menos servos, sin ruedas ni motores; los otros tres requieren más soldadura, más cables y más ajustes.</p>
-  <p class="nota">El filamento y el tiempo de impresión son estimaciones por volumen, sin laminador. Precios en reales, en un rango: «piezas de la fase 1» no incluye filamento ni herramientas; «desde cero» suma las piezas, 2 rollos de filamento y todas las herramientas. La página de cada robot indica de dónde salió cada precio.</p>
-</div></section>
-
-<section id="como"><div class="wrap">
-  <span class="chip">Cómo se mueven</span>
-  <h2>Por dentro: un esqueleto y la carcasa por encima</h2>
-  <p class="sub">Quien soporta el peso es el esqueleto, de PETG. La carcasa, de PLA, solo viste al robot y se retira sin desmontar el esqueleto.</p>
-  <div class="grid g2">
-    <div class="card"><img class="shot" loading="lazy" src="../assets/dino-esqueleto.jpg" alt="Render del dinosaurio sin la carcasa: el chasis oscuro con las ruedas, los motores, las bandejas de las placas y las piezas del cuello"><h3>El esqueleto</h3><p>Las piezas que soportan fuerza son de PETG: el chasis, que lleva los motores, la batería y las placas, y las piezas del cuello. Ahí se colocan los tornillos y los insertos roscados de latón.</p></div>
-    <div class="card"><img class="shot" loading="lazy" src="../assets/capivara-explodido.jpg" alt="Render de la vista explotada del carpincho: cabeza con ojos y mandíbula, cuello-bandana, cuerpo, puerta trasera con la cola y el chasis con las placas, los motores y la batería"><h3>La carcasa en pocas piezas grandes</h3><p>En los animales, la carcasa consta de tres piezas grandes (cuerpo, tapa trasera y cuello), más la cabeza. Cada una se imprime de pie, como un vaso, casi sin soportes. No se ve ningún tornillo de frente.</p></div>
-    <div class="card"><img class="shot" loading="lazy" src="../assets/capivara-vistas.jpg" alt="Render del carpincho ensamblado, en cuatro vistas"><h3>Cuello sin cuello</h3><p>En los animales, la cabeza gira y se inclina alrededor de una esfera escondida en el cuello. Por eso se mueve hacia los lados y hacia arriba sin abrir una ranura.</p></div>
-    <div class="card"><img class="shot" loading="lazy" src="../assets/cubo-explodido.jpg" alt="Render de la vista explotada del robot cuadrado de mesa: carcasa de la cabeza, marco con el Raspberry Pi y la pantalla, panel del rostro, horquilla, cuello con engranajes, tapa y base con las placas"><h3>El cuadrado gira casi una vuelta</h3><p>Un servo común solo gira media vuelta. En los dos robots cuadrados, dos engranajes impresos amplían ese giro, y los cables suben por dentro del cuello, que es un tubo hueco.</p></div>
-  </div>
-  <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p>
-  <div class="tabela-wrap"><table class="tabela">
-<thead><tr><th>Movimiento</th><th>Dinosaurio</th><th>Carpincho</th><th>Robot cuadrado de mesa</th><th>Robot cuadrado con ruedas</th></tr></thead>
-<tbody>
-<tr><td>Cabeza hacia los lados</td><td>±60°</td><td>±60°</td><td>±170°</td><td>±170°</td></tr>
-<tr><td>Cabeza hacia abajo y hacia arriba</td><td>−15° … +20°</td><td>−15° … +20°</td><td>−25° … +30°</td><td>−25° … +30°</td></tr>
-<tr><td>Boca</td><td>0 … 12°</td><td>0 … 18°</td><td>dibujada en la pantalla</td><td>dibujada en la pantalla</td></tr>
-<tr><td>Brazos</td><td>−15° … +20°</td><td>quietos</td><td>—</td><td>—</td></tr>
-<tr><td>Desplazamiento</td><td>rueda por el suelo</td><td>rueda por el suelo</td><td>queda sobre la mesa</td><td>rueda por el suelo</td></tr>
-</tbody></table></div>
-  <p class="nota">Estos son los límites de la mecánica, verificados sin que ninguna pieza choque con otra. Quienes mueven el robot de verdad son los servos y el programa, que corresponden a la fase 2.</p>
-</div></section>
-
-<section id="comum"><div class="wrap">
-  <span class="chip">Lo que tienen en común</span>
-  <h2>Cuatro robots, una sola base</h2>
-  <p class="sub">Lo que aprendes al ensamblar uno te sirve para los demás.</p>
-  <div class="grid g3">
-    <div class="card"><h3>🔌 La misma electrónica base</h3><p>Raspberry Pi, Arduino Uno con Sensor Shield, servos MG996R, baterías 18650 con placa de protección y carga por USB-C. Los tres que ruedan también tienen un controlador de motores.</p></div>
-    <div class="card"><h3>🖨️ Las mismas reglas de impresión</h3><p>Todas las piezas caben en la cama de 256 mm, tienen paredes de 2 mm o más y se imprimen sin soportes siempre que sea posible. Cuando los soportes son inevitables, quedan por dentro o por debajo.</p></div>
-    <div class="card"><h3>🧪 La misma pieza de prueba</h3><p>Un cupón de prueba pequeño, igual para los cuatro, verifica en tu impresora los orificios para insertos roscados y tornillos antes de imprimir la primera pieza grande.</p></div>
-    <div class="card"><h3>📐 El mismo código</h3><p>Todas las medidas están en un solo archivo. El mismo generador diseña las piezas de los cuatro, y el mismo verificador las revisa.</p></div>
-    <div class="card"><h3>🦖🦫 Piezas iguales en los dos animales</h3><p>La horquilla del cuello, el soporte que inclina la cabeza y la cubierta de la esfera de apoyo son los mismos archivos para el dinosaurio y el carpincho. El esqueleto no: cada animal tiene el suyo.</p></div>
-    <div class="card"><h3>🤖🤖 Cabeza y cuello iguales en los dos robots cuadrados</h3><p>Los dos robots cuadrados usan la misma solución: la cabeza se inclina por dentro y gira mediante engranajes, sobre un tubo hueco reforzado con 3 tirantes de acero.</p></div>
-  </div>
-</div></section>
-
-<section id="prova"><div class="wrap">
-  <span class="chip">Lo que se verificó</span>
-  <h2>Verificado antes de gastar filamento</h2>
-  <p class="sub">Un script (un programa pequeño) abre los archivos de impresión, ensambla cada robot en la computadora y busca problemas. Son 11 pruebas por robot, y los cuatro las pasan todas.</p>
-  <div class="grid g4">
-    <div class="card numero"><b>100</b><span>piezas para imprimir en los cuatro robots, todas cerradas y enteras en el archivo</span></div>
-    <div class="card numero"><b>0</b><span>piezas que atraviesan otra, en todas las posiciones probadas</span></div>
-    <div class="card numero"><b>2,27 mm</b><span>es la pared más delgada medida en las carcasas de los animales (la meta era de al menos 2 mm)</span></div>
-    <div class="card numero"><b>197 mm</b><span>es la pieza más grande; la cama de la impresora tiene 256 mm</span></div>
-  </div>
-  <div class="barras">
-    <p class="mini">Horas de impresión estimadas por robot (sin laminador: orden de magnitud)</p>
-    <div class="barra"><span>Dinosaurio</span><i style="width:90%"></i><b>~40 h</b></div>
-    <div class="barra"><span>Carpincho</span><i style="width:100%"></i><b>~44 h</b></div>
-    <div class="barra"><span>Robot cuadrado de mesa</span><i style="width:64%"></i><b>~28 h</b></div>
-    <div class="barra"><span>Robot cuadrado con ruedas</span><i style="width:98%"></i><b>~43 h</b></div>
-  </div>
-  <h3 class="sep3">Las 11 pruebas y el resultado en cada robot</h3>
-  <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p>
-  <div class="tabela-wrap"><table class="tabela">
-<thead><tr><th>Prueba</th><th>Qué demuestra</th><th>Dinosaurio</th><th>Carpincho</th><th>Robot cuadrado de mesa</th><th>Robot cuadrado con ruedas</th></tr></thead>
-<tbody>
-<tr><td>1. conteo</td><td>La cantidad de piezas es la esperada.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>2. malla</td><td>Cada archivo es un sólido cerrado de un solo cuerpo.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>3. cama</td><td>Cada pieza cabe en 256 × 256 × 256 mm en la posición de impresión.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>4. pared</td><td>Las carcasas tienen paredes de 2 mm o más.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>5. interferencia</td><td>Ninguna pieza ocupa el lugar de otra ni de un componente (servo, motor, placa, batería), con la cabeza, la boca y los brazos en los extremos.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>6. prueba negativa de interferencia</td><td>La prueba también se prueba: se coloca una pieza fuera de su lugar a propósito y la prueba 5 debe detectarlo.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>7. pieza suelta</td><td>Cada pieza montada toca otra: ninguna queda flotando.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>8. equilibrio</td><td>El centro de gravedad cae dentro de los apoyos, con un margen de 10 mm o más, en todas las posiciones.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>9. recorrido</td><td>Cada pieza entra y sale por el lado indicado en el montaje, sin chocar con lo que ya está montado.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>10. imprimibilidad</td><td>Una pieza declarada sin soporte no tiene áreas sin apoyo por encima del límite.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-<tr><td>11. prueba negativa de imprimibilidad</td><td>Se gira una pieza boca abajo a propósito y la prueba 10 debe detectarlo.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr>
-</tbody></table></div>
-  <div class="grid g2" style="margin-top:22px">
-    <div class="card"><h3>✅ Qué garantiza esto</h3><ul><li>Los archivos que descargas son los mismos que verificó el script.</li><li>Las piezas caben en la cama, entran en su lugar en el orden de montaje y no se atraviesan.</li><li>El robot montado no se vuelca con la cabeza en ninguno de los extremos.</li><li>Cada pieza indica si necesita soporte, y el mapa de voladizos de cada robot muestra dónde.</li></ul></div>
-    <div class="card"><h3>⚠️ Qué solo la impresión y la mesa de trabajo podrán confirmar</h3><ul><li>Nadie ha impreso ni montado estas piezas todavía.</li><li>La parte eléctrica se tomó de las fichas de los componentes y no se probó en la mesa de trabajo.</li><li>El tiempo y el filamento son estimaciones por volumen, sin laminador.</li><li>Algunas medidas de los componentes no tienen una fuente oficial. Están marcadas con NC en las listas de compras: mide tu pieza con un calibrador antes de imprimir la parte que hace contacto con ella.</li><li>Las pruebas no miden la holgura real en tu impresora, la resistencia de las piezas en uso ni el recorrido de la herramienta y los cables.</li></ul></div>
-  </div>
-</div></section>
-
-<section id="evolucao"><div class="wrap">
-  <span class="chip">Evolución del dibujo</span>
-  <h2>Los robots se parecen más al dibujo</h2>
-  <p class="sub">En la versión anterior, el carpincho y el dinosaurio quedaron lejos del dibujo de referencia, y el banner de la guía era una ilustración que no mostraba los robots del proyecto. En esta versión, la forma de los animales viene de una malla 3D generada a partir del propio dibujo, el robot cuadrado de mesa fue rediseñado y el banner es un render de los modelos. La similitud se mide por el contorno, en una escala de 0 a 1 (IoU).</p>
-  <p class="nota">Cómo leer el número: 1 quiere decir contorno idéntico. Solo ve la silueta, no el color ni los detalles. Según los ejemplos de esta página, desde cerca de 0,85 la silueta ya se parece al dibujo.</p>
-  <h3 class="sep3">El banner: de ilustración a render</h3>
-  <div class="bn"><figure><a href="../evolucao/assets/banner-antes-es.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/banner-antes-es.jpg" alt="Banner antiguo, de la versión 1.0.2: ilustración de un dinosaurio verde, un carpincho naranja y un robot blanco con brazos y piernas, junto a una impresora 3D"></a><figcaption><b>Antes (v1.0.2)</b>: ilustración hecha con IA. No salió de los modelos del proyecto y representaba mal los miembros: el robot cuadrado aparece con brazos y piernas que nunca tuvo, el carpincho sin las manos en la barriga y el dinosaurio con un cuerpo y miembros diferentes a los del modelo.</figcaption></figure><figure><a href="../assets/../capa/capa.png" target="_blank" rel="noopener"><img src="../assets/../capa/capa.png" alt="Banner nuevo: render de los cuatro robots del proyecto sobre una mesa de madera: dinosaurio, carpincho, robot cuadrado de mesa y robot cuadrado con ruedas"></a><figcaption><b>Después (v1.1.2)</b>: render de los modelos 3D del proyecto, los mismos que generan los archivos que imprimes. Los cuatro robots aparecen tal como son.</figcaption></figure></div>
-  <h3 class="sep3">Dibujo de referencia, antes y después</h3>
-  <p class="sub">Para cada robot, tres imágenes desde la misma vista: el dibujo del que partió, el render de la versión 1.0.2 y el render de esta versión. Toca una imagen para ampliarla.</p>
-  <div class="evo-robo"><h4>🦫 Carpincho <small>IoU 0,777 → 0,920</small></h4><div class="trio"><figure><a href="../evolucao/assets/capivara-ref-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-ref-frente.jpg" alt="Dibujo de referencia: Carpincho"></a><figcaption>dibujo de referencia</figcaption></figure><figure><a href="../evolucao/assets/capivara-antes-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-antes-frente.jpg" alt="Render de la versión 1.0.2: Carpincho"></a><figcaption>antes (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/capivara-depois-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-depois-frente.jpg" alt="Render de esta versión: Carpincho"></a><figcaption>después (v1.1.2)</figcaption></figure></div></div>
-  <div class="evo-robo"><h4>🦖 Dinosaurio <small>IoU 0,814 → 0,872</small></h4><div class="trio"><figure><a href="../evolucao/assets/dino-ref-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-ref-frente.jpg" alt="Dibujo de referencia: Dinosaurio"></a><figcaption>dibujo de referencia</figcaption></figure><figure><a href="../evolucao/assets/dino-antes-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-antes-frente.jpg" alt="Render de la versión 1.0.2: Dinosaurio"></a><figcaption>antes (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/dino-depois-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-depois-frente.jpg" alt="Render de esta versión: Dinosaurio"></a><figcaption>después (v1.1.2)</figcaption></figure></div></div>
-  <div class="evo-robo"><h4>🤖 Robot cuadrado de mesa <small>IoU 0,755 → 0,797</small></h4><div class="trio"><figure><a href="../evolucao/assets/cubo-ref-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-ref-tres-quartos.jpg" alt="Dibujo de referencia: Robot cuadrado de mesa"></a><figcaption>dibujo de referencia</figcaption></figure><figure><a href="../evolucao/assets/cubo-antes-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-antes-tres-quartos.jpg" alt="Render de la versión 1.0.2: Robot cuadrado de mesa"></a><figcaption>antes (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/cubo-depois-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-depois-tres-quartos.jpg" alt="Render de esta versión: Robot cuadrado de mesa"></a><figcaption>después (v1.1.2)</figcaption></figure></div></div>
-  <h3 class="sep3">Los números</h3>
-  <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p>
-  <div class="tabela-wrap"><table class="tabela">
-<thead><tr><th>Robot</th><th>Antes (v1.0.2)</th><th>Después</th><th>Techo (malla del dibujo)</th><th>Objetivo</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td><a href="dino/#semelhanca">Dinosaurio</a></td><td>0,814</td><td>0,872</td><td>0,897</td><td>0,855</td><td>objetivo alcanzado</td></tr>
-<tr><td><a href="capivara/#semelhanca">Carpincho</a></td><td>0,777</td><td>0,920</td><td>0,926</td><td>0,852</td><td>objetivo alcanzado</td></tr>
-<tr><td><a href="cubo/#semelhanca">Robot cuadrado de mesa</a></td><td>0,755</td><td>0,797</td><td>—</td><td>0,855</td><td>objetivo no alcanzado</td></tr>
-<tr><td><a href="cubo-rodas/#semelhanca">Robot cuadrado con ruedas</a></td><td>—</td><td>0,669</td><td>—</td><td>—</td><td>robot nuevo: se compara con el dibujo del robot de mesa, no es una meta</td></tr>
-</tbody></table></div>
-  <p class="nota">El techo es la malla 3D sin procesar generada a partir del dibujo, medida de la misma manera. El objetivo se definió antes de medir el después: a mitad de camino entre el antes y el techo, o 0,10 por encima del antes cuando no hay malla.</p>
-  <p class="nota"><strong>El robot cuadrado de mesa no tuvo malla y no alcanzó el objetivo: pasó de 0,755 a 0,797 y necesitaba 0,855.</strong> Con el servo de pan en posición vertical y el engranaje encima, la base no queda por debajo de unos 60 mm. En el diseño, la base y el cuello suman el 20 % de la altura; en el robot, el 41 %.</p>
-  <p style="margin-top:18px"><a class="btn" href="evolucao/">Ver el antes y el después, vista por vista</a></p>
-</div></section>
-
-<section id="plano"><div class="wrap">
-  <span class="chip">Plan de acción</span>
-  <h2>Del archivo al robot montado y conectado</h2>
-  <p class="sub">Cinco pasos, sin programar nada. Al final tendrás el cuerpo montado, con servos, motores y cables en su lugar; hacer que se mueva solo es la fase 2.</p>
-  <div class="phase"><div class="tag">1</div><div class="d"><strong>Elige el robot</strong><span>El robot cuadrado de mesa es el más simple: 15 piezas y ninguna rueda. El dinosaurio tiene 34 piezas y el carpincho, 32. El robot cuadrado con ruedas tiene 19 piezas y es el más grande de los cuatro.</span></div></div>
-  <div class="phase"><div class="tag">2</div><div class="d"><strong>Lee los riesgos y compra las piezas</strong><span>La lista de compras de cada robot empieza por los riesgos: lo que aún no se ha probado. Cada artículo indica cuánto usa el robot, para qué sirve y el rango de precio, y el nombre del artículo abre la búsqueda.</span></div></div>
-  <div class="phase"><div class="tag">3</div><div class="d"><strong>Imprime primero la pieza de prueba</strong><span>Es un cupón pequeño que prueba en tu impresora los agujeros para insertos y tornillos. Menos de una hora de impresión que evita volver a hacer una pieza que tarda muchas horas.</span></div></div>
-  <div class="phase"><div class="tag">4</div><div class="d"><strong>Imprime las camas en el orden sugerido</strong><span>Los archivos ya vienen con las piezas en la posición correcta y separadas por color. El esqueleto va en PETG, que resiste más; la carcasa, en PLA.</span></div></div>
-  <div class="phase"><div class="tag">5</div><div class="d"><strong>Prepara la mesa de trabajo y monta</strong><span>Antes de cerrar cualquier pieza, sueldas los cables de alimentación, ajustas los voltajes con el multímetro y pones los servos en el centro con un programa listo. Después colocas los insertos y montas en el orden que probó el verificador.</span></div></div>
-  <p class="nota">El paso a paso completo, con cada tornillo y cada cable, está en la página de cada robot: <a href="dino/">Dinosaurio</a>, <a href="capivara/">Carpincho</a>, <a href="cubo/">Robot cuadrado de mesa</a>, <a href="cubo-rodas/">Robot cuadrado con ruedas</a>.</p>
-</div></section>
-
-<section id="palavras"><div class="wrap">
-  <span class="chip">Palabras de esta página</span>
-  <h2>Si no conoces alguno de estos términos</h2>
-  <dl class="glossario"><div><dt>Servo</dt><dd>Motor pequeño que gira hasta cierto ángulo y se detiene allí. Es el que gira la cabeza y abre la boca.</dd></div><div><dt>Arduino y Raspberry Pi</dt><dd>Dos placas electrónicas. El Arduino controla motores y servos; la Raspberry Pi es una computadora pequeña que, en la fase 2, se encarga de la voz y la cámara.</dd></div><div><dt>Script</dt><dd>Un programa pequeño. Aquí genera las piezas y comprueba que estén bien.</dd></div><div><dt>Render</dt><dd>Imagen creada en la computadora a partir del archivo 3D. No es una foto.</dd></div><div><dt>PLA y PETG</dt><dd>Dos plásticos de impresión. El PLA deja un buen acabado; el PETG soporta más fuerza y calor.</dd></div><div><dt>Cama</dt><dd>La base de la impresora. «12 camas» quiere decir 12 impresiones, una después de otra.</dd></div><div><dt>Soporte y voladizo</dt><dd>El voladizo es la parte de la pieza que quedaría en el aire durante la impresión. El soporte es el plástico extra que la impresora coloca debajo y que tú retiras después.</dd></div><div><dt>Inserto M3</dt><dd>Buje de latón con rosca que se inserta en caliente en el plástico para que el tornillo de 3 mm quede bien sujeto.</dd></div><div><dt>Cupón de prueba</dt><dd>Pieza pequeña que se imprime antes que todo lo demás para comprobar los orificios en tu impresora.</dd></div><div><dt>Batería 18650</dt><dd>Pila recargable de litio, un poco más grande que una pila común.</dd></div><div><dt>Driver de motor</dt><dd>Pequeña placa que permite que el Arduino encienda e invierta el sentido de los motores de las ruedas.</dd></div><div><dt>Encoder</dt><dd>Sensor que cuenta las vueltas del motor para que el robot sepa cuánto avanzó.</dd></div><div><dt>Sensor Shield</dt><dd>Placa que se conecta encima del Arduino para facilitar la conexión de los servos.</dd></div><div><dt>Chasis, horquilla y soporte</dt><dd>Piezas del esqueleto: el chasis es la base que sostiene los motores y las placas; la horquilla y el soporte son las piezas que sujetan e inclinan la cabeza.</dd></div><div><dt>IoU</dt><dd>Medida de 0 a 1 de cuánto coinciden dos contornos. Aquí, el contorno del robot y el del dibujo de referencia.</dd></div><div><dt>NC</dt><dd>No confirmado: medida de un componente que no tiene una fuente oficial y que tú compruebas en tu pieza.</dd></div></dl>
-</div></section>
-
-<div id="tecnico" class="techhead"><div class="wrap">
-  <span class="chip">Parte técnica</span>
-  <h2>El kit: para quienes quieren imprimir, cambiar medidas o crear otro robot</h2>
-  <p class="sub">No necesitas esta parte para entender lo anterior.</p>
-</div></div>
-<div class="techzone">
-
-<section id="oque"><div class="wrap">
-  <span class="chip">Qué es el kit</span>
-  <h2>Piezas generadas por código, no dibujadas a mano</h2>
-  <p class="sub">Todo sale de un archivo de medidas. Si cambias el servo o la holgura de tu impresora, cambias un número y vuelves a generar las piezas.</p>
-  <div class="grid g3">
-    <div class="card"><h3>📐 Un archivo de medidas</h3><p><code>comum/cad/parametros.py</code> guarda las holguras, las medidas de cada componente (con la fuente al lado) y la forma de cada robot.</p></div>
-    <div class="card"><h3>🔍 Verificador con 11 pruebas</h3><p><code>comum/cad/verificar.py</code> lee los STL exportados y rechaza piezas abiertas, demasiado grandes, con paredes delgadas, que atraviesan otra pieza, que no pueden encajar en su lugar, robots que se vuelcan y piezas que necesitarían soporte sin avisar.</p></div>
-    <div class="card"><h3>🗂️ Una carpeta por robot</h3><p>Cada robot está en su propia carpeta dentro de <code>projetos/</code>, con el modelo, los STL, las camas, los documentos y el archivo zip. Lo que comparten todos está en <code>comum/</code>.</p></div>
-  </div>
-</div></section>
-
-<section id="fluxo"><div class="wrap">
-  <span class="chip">Cómo funciona</span>
-  <h2>De las medidas a los archivos de impresión</h2>
-  <p class="sub">En los animales, la carcasa viene de una malla 3D generada a partir del dibujo de referencia; los orificios, bolsillos y cortes son operaciones exactas sobre ella.</p>
-  <div class="flow">
-    <span>comum/cad/parametros.py</span><span class="arr">→</span>
-    <span>comum/cad/gerar.py</span><span class="arr">→</span>
-    <span>projetos/&lt;robô&gt;/stl + 3mf + montagem.json</span><span class="arr">→</span>
-    <span>comum/cad/verificar.py</span><span class="arr">→</span>
-    <span>comum/cad/renders.sh</span>
-  </div>
-  <div class="grid g3" style="margin-top:22px">
-    <div class="card"><h3>Generar</h3><p>Crea STL y 3MF de cada pieza, ya orientada para imprimir, el ensamblaje completo (<code>montagem.glb</code>) y la distribución en camas.</p></div>
-    <div class="card"><h3>Verificar</h3><p>Monta el robot a partir de los archivos, mueve las articulaciones hasta sus límites, mide las superposiciones por el volumen compartido, vuelve a montar pieza por pieza y mide el área sin apoyo de cada pieza.</p></div>
-    <div class="card"><h3>Renderizar</h3><p>Blender produce las imágenes de esta guía: robot armado, cuatro vistas, vista explosionada, esqueleto, camas y mapas de voladizos.</p></div>
-  </div>
-</div></section>
-
-<section id="pre"><div class="wrap">
-  <span class="chip">Requisitos</span>
-  <h2>Qué necesitas</h2>
-  <p class="sub">Para imprimir y armar, no necesitas instalar nada. Python y Blender son solo para quienes van a modificar el proyecto.</p>
-  <div class="grid g3">
-    <div class="card"><h3>Para imprimir</h3><p>Impresora con cama de 256 mm (el proyecto se dimensionó para la Bambu Lab A1; la pieza más grande mide 197 mm), filamento PLA y PETG, un laminador como Bambu Studio y los componentes de la lista de compras del robot.</p></div>
-    <div class="card"><h3>Para armar y conectar</h3><p>Soldador, multímetro, destornilladores pequeños y calibrador. La lista completa de herramientas, con precio estimado, está al final de la lista de compras de cada robot.</p></div>
-    <div class="card"><h3>Para modificar el proyecto</h3><p>Python 3.12 o más reciente y git, para volver a generar las piezas. Blender 4, solo para rehacer las imágenes.</p><pre><span class="c"># comprueba si ya lo tienes</span>
+<!DOCTYPE html> <html lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>robos-impressos — imprime, arma y conecta en casa tu robot mascota</title> <meta name="description" content="Cuatro robots para imprimir en 3D: dinosaurio, carpincho, robot cuadrado de mesa y robot cuadrado con ruedas. Archivos ya orientados para imprimir, lista de compras con precio estimado, montaje y conexión cable por cable. Piezas generadas con código y verificadas por un script."> <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/"> <link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/en/"> <link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/es/"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--amb2:#aa85b1;--sky:#697B93;color-scheme:dark}body.light{--bg:#0a0a14;--bg2:#14141f;--card:#ffffff;--line:#e1e3ea;--txt:#1a1a22;--mut:#5b5b68;--amb:#6C67BD;--amb2:#6C67BD;--sky:#697B93;color-scheme:light}body.light .hero .glow{opacity:.5}body.light pre{background:#0e0e14;color:#d6d6e0}body.light pre .c{color:#8a8a98}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}a{color:var(--amb);text-decoration:none}code,pre{font-family:"JetBrains Mono",monospace}.wrap{max-width:1160px;margin:0 auto;padding:0 22px}.mut{color:var(--mut)}.amb{color:var(--amb)}.chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:22px;height:60px}nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}nav .brand .emoji{font-size:1.25rem}nav .sep{color:var(--mut);opacity:.45}nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}nav .ARCKHÉ:hover{filter:brightness(1.15)}nav .brandlinks{display:inline-flex;align-items:center;gap:6px}nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}nav .links a.sec{color:var(--mut)}nav .links a.sec:hover{color:var(--txt)}.lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}.lang a{color:var(--mut);padding:.2em .45em;border-radius:6px}.lang a.on{color:var(--amb);background:rgba(108,103,189,.12)}.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}.tgl:hover{border-color:var(--amb)}.btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}.btn.ghost{background:0 0;color:var(--txt);border:1px solid var(--line)}@media(max-width:760px){nav .links a.sec{display:none}}@media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap}nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between}nav .btn{padding:.45em .7em;font-size:.82rem}.tgl{width:34px;height:34px}}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(108,103,189,.22),transparent 70%);pointer-events:none}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}.hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}.hero figure img{width:100%;height:auto;display:block}.resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}.resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}section{padding:62px 0;border-bottom:1px solid var(--line)}section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}@media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{font-size:1.05rem;margin-bottom:.4em}.card p{color:var(--mut);font-size:.92rem;margin:0}.num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(108,103,189,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}.flow .arr{color:var(--amb);border:none;background:0 0;padding:0 .1em}pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}pre .c{color:#6f6f7c}pre .k{color:var(--amb2)}pre .s{color:#9ece6a}.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}.card,.step>div{min-width:0}li code,p code,td code{overflow-wrap:anywhere}.step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}.step h3{font-size:1.12rem;margin-bottom:.3em}.step p{color:var(--mut);margin:.2em 0 .7em}.ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:680px){.ex{grid-template-columns:1fr}}.ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.ex figure img{width:100%;height:auto;display:block}.ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}.phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.phase:last-child{border:none}.phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}.phase .d strong{display:block;margin-bottom:.2em}.phase .d span{color:var(--mut);font-size:.92rem}footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}.techhead{background:var(--bg2);border-top:3px solid var(--amb);padding:58px 0 8px}.techhead h2{font-family:Sora;margin:.3em 0 0}.techzone{background:var(--bg2)}.nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}.mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}.shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e8e6e0}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.numero{text-align:center}.numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15}.numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}.arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}.sep4{font-family:Sora;margin:22px 0 10px}#compras,#pecas,section{scroll-margin-top:76px}.hero figcaption.mini{padding:8px 12px 10px}.glossario{margin:18px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 18px}.glossario dt{font-weight:700;color:var(--amb)}.glossario dd{margin:0}.tabela-wrap{overflow-x:auto;margin:22px 0 6px;border:1px solid var(--line);border-radius:12px}.tabela{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}.tabela td,.tabela th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tabela th{font-family:Sora;font-size:.82rem;color:var(--mut);background:var(--bg2)}.tabela tr:last-child td{border-bottom:0}.barras{margin-top:22px}.barra{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}.barra i{display:block;height:16px;border-radius:8px;background:var(--amb)}.lista{margin:.4em 0 0 1.2em;padding:0}.lista li{margin:.3em 0}.sep3{font-family:Sora;margin:34px 0 0}pre.saida{white-space:pre-wrap;font-size:.8rem;line-height:1.5}.card ul{margin:.5em 0 0 1.1em;padding:0}.card li{margin:.35em 0}@media(max-width:1180px){nav .links .sec{display:none}}@media(max-width:860px){.g2,.g4{grid-template-columns:1fr}.barra{grid-template-columns:110px 1fr 50px}.arraste{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem}figcaption.mini{padding:8px 4px 0}.glossario{grid-template-columns:1fr;gap:2px 0}.glossario dd{margin:0 0 10px}}.fase{margin:-.5em 0 1.5em;padding:.7em .95em;border-left:3px solid var(--amb);background:var(--bg2);border-radius:0 10px 10px 0;font-size:.98rem;max-width:46ch}.fatos{font-family:Sora;font-weight:600;font-size:.95rem;color:var(--amb);margin:-.7em 0 1.5em}.aviso{border-color:var(--amb);margin-top:22px}.aviso ul{margin:.6em 0 0 1.1em;padding:0;color:var(--mut);font-size:.92rem}.aviso li{margin:.45em 0}.aviso li strong{color:var(--txt)}.glossario{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}.glossario div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}.glossario dt{font-family:Sora;font-weight:700;color:var(--amb)}.glossario dd{margin:.3em 0 0;color:var(--mut);font-size:.92rem}.esquema{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:18px 0 0;max-width:820px}.esquema img{display:block;width:100%;height:auto}.sep4{font-family:Sora;font-size:1rem;margin:26px 0 0;color:var(--txt)}.dobra{margin:26px 0 0}.dobra summary{cursor:pointer;font-family:Sora;font-size:.9rem;color:var(--mut);padding:.5em 0;list-style-position:outside}.dobra summary h3,.dobra summary h4{display:inline;font-family:Sora;color:var(--txt);margin:0 .3em 0 .2em}.dobra summary h3{font-size:1.17rem}.dobra summary h4{font-size:1rem}.dobra summary small{font-weight:400;color:var(--mut)}.dobra .tabela-wrap{margin-top:8px}.step ol{margin:.2em 0 .8em 1.25em;padding:0;color:var(--mut)}.step ol li{margin:.45em 0}.topo{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--amb);color:#0a0a14;opacity:.88;font:800 1.2rem/40px Sora,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50}.tabela.estreita{min-width:0}.step .solda{margin:12px 0 16px}.solda h4{font-family:Sora;font-size:1rem;margin:0;color:var(--txt)}.solda .mini{margin-top:.8em}.oq{font-size:.86em;white-space:nowrap;text-decoration:underline}.testes{margin:.6em 0 0 1.1em;padding:0;color:var(--mut);font-size:.9rem}.testes li{margin:.4em 0}.testes strong{color:var(--txt)}.testes b.ok{color:var(--amb);font-weight:600;white-space:nowrap}.testes b.nao{color:#e0262c;white-space:nowrap}.tabela td b{font-family:Sora}.mini a,.nota a,.step p a{text-decoration:underline}.bal{min-width:0}.bal img{margin-bottom:10px;background:#999}.bal h4{font-family:Sora;font-size:1rem;margin:0}.bal ul{margin:.5em 0 0 1.1em;padding:0;color:var(--mut);font-size:.88rem}.bal li{margin:.3em 0}.legenda .cor{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin:0 .35em 0 .9em;vertical-align:-1px;border:1px solid var(--line)}@media(max-width:720px){.glossario{grid-template-columns:1fr}.tabela-wrap.cartoes{border:0;overflow:visible}.tabela.cartoes{min-width:0;display:block}.tabela.cartoes thead{display:none}.tabela.cartoes tbody{display:block}.tabela.cartoes tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}.tabela.cartoes td{display:block;border:0;padding:4px 0;overflow-wrap:anywhere}.tabela.cartoes td.c{display:inline-block;margin-right:18px}.tabela.cartoes td:empty{display:none}.tabela.cartoes td[data-l]::before{content:attr(data-l) ": ";font-family:Sora;font-size:.7rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.tabela.cartoes td:first-child{font-weight:600;font-size:1rem;padding-bottom:6px}}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.bn figure,.trio figure{margin:0;min-width:0}.bn img,.trio img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#e8e6e0}.bn figcaption,.trio figcaption{font-size:.86rem;color:var(--mut);margin-top:6px;text-align:center}.bn figcaption b,.trio figcaption b{font-family:Sora;color:var(--txt)}.bn figcaption{text-align:left;font-size:.9rem;line-height:1.5}@media(max-width:860px){.bn{grid-template-columns:1fr}}@media(max-width:560px){.trio{gap:6px}.trio img{border-radius:8px}.trio figcaption{font-size:.76rem;line-height:1.35}}.robos .card{display:flex;flex-direction:column}.robos .card h3{font-size:1.05rem}.robos .fatos{font-family:Sora;font-weight:600;font-size:.84rem;color:var(--txt);margin:.9em 0 0}.robos .fatos+.fatos{margin-top:.35em}.robos .selo{display:inline-block;align-self:flex-start;font:600 .76rem Sora,sans-serif;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:.3em .8em;margin:.1em 0 .7em}.robos .selo.facil{color:#0a0a14;background:var(--amb);border-color:var(--amb)}.robos .card .mini{margin-top:.6em}.robos .custo{font-size:.84rem;color:var(--amb);margin:.4em 0 0;font-family:Sora;font-weight:600}.robos .card .ir{margin-top:auto;padding-top:14px}.robos .card .btn{display:block;text-align:center;font-size:.88rem}@media(min-width:861px) and (max-width:1100px){.robos{grid-template-columns:repeat(2,1fr)}}.evo-robo{max-width:900px;margin:22px 0 0}.evo-robo h4{font-family:Sora;font-size:1.02rem;margin:0 0 10px}.evo-robo h4 small{font-weight:600;color:var(--amb);margin-left:.5em;white-space:nowrap}.zips{display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0 1em}.zips .btn{font-size:.88rem}.zips small{font-weight:400;opacity:.8}.barra{grid-template-columns:200px 1fr 60px}.tabela td.ok{color:var(--amb);font-weight:600;white-space:nowrap}.tabela td a{text-decoration:underline}.nota a{text-decoration:underline}details.dobra summary{color:var(--amb)}nav .brand,nav .links a.sec{white-space:nowrap}@media(max-width:1240px){nav .links .sec{display:none}}@media(max-width:860px){.barra{grid-template-columns:118px 1fr 50px}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <nav><div class="wrap"> <a class="brand" href="#top"><span class="emoji">🦖</span> robos-impressos</a> <span class="sep">|</span> <span class="brandlinks"> <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>  </span> <div class="links"> <a class="sec" href="#modelos">Los 4 robots</a> <a class="sec" href="#como">Movimiento</a> <a class="sec" href="#prova">Verificado</a> <a class="sec" href="#plano">Plan de acción</a> <a class="sec" href="#tecnico">Kit técnico</a> <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span> <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button> <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">GitHub</a> </div> </div></nav> <header class="hero" id="top"> <div class="glow"></div> <div class="wrap"> <div> <span class="chip">Robots para imprimir en casa · v1.1.2 · proyecto aún sin imprimir</span> <h1>Haz tu robot mascota a tu manera, <span class="amb">impreso por ti</span></h1> <p class="lead">Quieres un robot con aspecto de animal hecho por ti, y no quieres descubrir a mitad del proceso que una pieza no encaja o que nadie te dijo qué comprar. En <strong>robos-impressos</strong> eliges uno de cuatro robots, imprimes las piezas, lo montas y lo conectas siguiendo la lista de compras y el esquema de conexión cable por cable. Cada pieza pasa por un programa que verifica el encaje antes de que gastes filamento.</p> <div class="cta"> <a class="btn" href="#modelos">Elegir el robot</a> <a class="btn ghost" href="#guia">Descargar las piezas</a> <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">Ver en GitHub</a> </div> </div> <figure><img src="../assets/../capa/capa.png" alt="Render de los cuatro robots del proyecto sobre una mesa de madera: dinosaurio verde, carpincho naranja con pañuelo verde, robot cuadrado de mesa y robot cuadrado con ruedas, con el título Tu robot impreso"><figcaption class="mini">Render hecho con los modelos 3D del proyecto, los mismos que generan los archivos de impresión. No es una foto: todavía no se imprimió nada.</figcaption></figure> </div> </header> <section id="resumo" class="resumo"><div class="wrap"> <span class="chip">En resumen</span> <p>Quieres montar un robot simpático en casa y no sabes por dónde empezar: qué pieza imprimir, qué comprar, dónde va cada cable. <strong>robos-impressos</strong> es un conjunto de cuatro robots para imprimir en 3D: un dinosaurio y un carpincho de 30 cm, que se desplazan por el suelo; un robot cuadrado de mesa, de 20 cm, con una pantalla en la cara; y un robot cuadrado de 31 cm, con ruedas. Cada uno tiene su página, con los archivos ya en la posición de impresión, la lista de compras con precio estimado y enlace, la guía de impresión y el esquema de conexión cable por cable. Es para quien tiene acceso a una impresora 3D con una cama de 256 mm y quiere montar, aprender o enseñar robótica. No es un proyecto barato: solo las piezas compradas cuestan entre R$ 856 y R$ 2944, según el robot, sin contar el filamento ni las herramientas. Esta es la fase 1: el cuerpo impreso, montado y conectado. El programa (movimiento, voz, cámara, inteligencia) es la fase 2 y aún no está hecho. Y una advertencia honesta: es un proyecto digital verificado por un script. Nadie ha impreso estas piezas todavía, y la parte eléctrica no se ha probado en el banco de trabajo.</p> <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Render de los cuatro robots sobre la mesa y seis pasos: elige el modelo, imprime las piezas, encaja los servos, arma la carcasa, cabeza que gira, listo para la fase 2" style="display:block;width:100%"></figure> <p class="nota">Los dos banners y las imágenes de los robots son renders: imágenes de computadora hechas a partir de los archivos del proyecto, no fotos de un robot armado.</p> </div></section> <section id="modelos"><div class="wrap"> <span class="chip">Los 4 robots</span> <h2>Elige el tuyo</h2> <p class="sub">Cada robot tiene su propia página con todo lo necesario: lista de compras, archivos, impresión, montaje y conexión.</p> <div class="grid g4 robos"> <div class="card"><a href="dino/"><img class="shot" src="../assets/dino-montado.jpg" alt="Render del dinosaurio robot: cuerpo verde con vientre color crema, crestas azules, dos bracitos y las ruedas dentro de los muslos"></a><h3>🦖 Dinosaurio</h3><p class="selo">Avanzado: 34 piezas, 5 servos y 2 motores</p><p>Se desplaza sobre dos ruedas escondidas en los muslos y una esfera de apoyo atrás. Gira e inclina la cabeza, abre la boca y mueve los dos brazos.</p><p class="fatos">30 cm de altura · 34 piezas impresas</p><p class="fatos">Impresión: cerca de 40 h · Montaje: 8–15 h (estimación)</p><p class="custo">R$ 889–1953 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: puede esperar hasta la fase 2 (representa cerca del 44 % del costo)</p><p class="ir"><a class="btn" href="dino/">Abrir la página del dinosaurio</a></p></div> <div class="card"><a href="capivara/"><img class="shot" src="../assets/capivara-montado.jpg" alt="Render del carpincho robot: cuerpo naranja en forma de pera, pañuelo verde en el cuello, hocico marrón y cabeza ancha pegada al cuerpo"></a><h3>🦫 Carpincho</h3><p class="selo">Avanzado: 32 piezas, 3 servos y 2 motores</p><p>Sentado, con pañuelo verde. Se desplaza sobre dos ruedas escondidas en las caderas y dos esferas de apoyo adelante, debajo de las patas. Gira e inclina la cabeza y abre la boca.</p><p class="fatos">30 cm de altura · 32 piezas impresas</p><p class="fatos">Impresión: cerca de 44 h · Montaje: 8–14 h (estimación)</p><p class="custo">R$ 856–1857 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: puede esperar hasta la fase 2 (representa cerca del 46 % del costo)</p><p class="ir"><a class="btn" href="capivara/">Abrir la página del carpincho</a></p></div> <div class="card"><a href="cubo/"><img class="shot" src="../assets/cubo-montado.jpg" alt="Render del robot cuadrado de mesa: cabeza blanca en forma de cubo con panel oscuro y pantalla que muestra dos ojos, sobre una base gris baja"></a><h3>🤖 Robot cuadrado de mesa</h3><p class="selo facil">El más sencillo: 15 piezas, 2 servos, sin ruedas</p><p>De mesa, no se desplaza. La cabeza es un cubo con una pantalla de 3,5 pulgadas en la cara: gira casi una vuelta completa y se inclina hacia arriba y hacia abajo.</p><p class="fatos">20 cm de altura · 15 piezas impresas</p><p class="fatos">Impresión: cerca de 28 h · Montaje: 7–13 h (estimación)</p><p class="custo">R$ 886–1891 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: ahora (la pantalla de la cara encaja ahí)</p><p class="mini">Más simple quiere decir menos piezas y sin ruedas, no más barato: el precio es parecido al de los demás porque la pantalla requiere la Raspberry Pi.</p><p class="ir"><a class="btn" href="cubo/">Abrir la página del robot de mesa</a></p></div> <div class="card"><a href="cubo-rodas/"><img class="shot" src="../assets/cubo_rodas-montado.jpg" alt="Render del robot cuadrado con ruedas: cabeza blanca en forma de cubo con panel oscuro y pantalla que muestra dos ojos, cuello delgado y cuerpo blanco sobre una base gris con dos ruedas"></a><h3>🤖 Robot cuadrado con ruedas</h3><p class="selo">Avanzado: 19 piezas, 2 servos y 2 motores con encoder</p><p>La misma cabeza en forma de cubo, con una pantalla de 5 pulgadas, sobre una base con dos ruedas de 85 mm y motores con encoder. Gira e inclina la cabeza y se desplaza por el suelo.</p><p class="fatos">31 cm de altura · 19 piezas impresas</p><p class="fatos">Impresión: cerca de 43 h · Montaje: 9–17 h (estimación)</p><p class="custo">R$ 1353–2944 en piezas, sin filamento ni herramientas (estimación)</p><p class="mini">¿Necesita soldadura?: sí<br>Raspberry Pi: ahora (la pantalla de la cara encaja ahí)</p><p class="ir"><a class="btn" href="cubo-rodas/">Abrir la página del robot con ruedas</a></p></div> </div> <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p> <div class="tabela-wrap"><table class="tabela"> <thead><tr><th>Robot</th><th>Nivel</th><th>Altura (cm)</th><th>Piezas impresas</th><th>Servos</th><th>Camas (impresiones)</th><th>Filamento (g)</th><th>Impresión (h)</th><th>Montaje (h, estimación)</th><th>Piezas de la fase 1 (R$)</th><th>Desde cero (R$)</th></tr></thead> <tbody> <tr><td><a href="dino/">Dinosaurio</a></td><td>avanzado</td><td>30</td><td>34</td><td>5</td><td>12</td><td>1002</td><td>40</td><td>8–15</td><td>889–1953</td><td>1273–2918</td></tr> <tr><td><a href="capivara/">Carpincho</a></td><td>avanzado</td><td>30</td><td>32</td><td>3</td><td>11</td><td>1129</td><td>44</td><td>8–14</td><td>856–1857</td><td>1240–2822</td></tr> <tr><td><a href="cubo/">Robot cuadrado de mesa</a></td><td>el más sencillo</td><td>20</td><td>15</td><td>2</td><td>7</td><td>735</td><td>28</td><td>7–13</td><td>886–1891</td><td>1270–2856</td></tr> <tr><td><a href="cubo-rodas/">Robot cuadrado con ruedas</a></td><td>avanzado</td><td>31</td><td>19</td><td>2</td><td>8</td><td>1143</td><td>43</td><td>9–17</td><td>1353–2944</td><td>1737–3909</td></tr> </tbody></table></div> <p class="nota">El tiempo de montaje es una estimación basada en el conteo, desde el preparativo en la mesa de trabajo hasta cerrar el robot: 7 min por paso de trabajo en la mesa, 6 min por paso de montaje, 3 min por cable y 2 min por inserto roscado, con un margen de 20 % menos y 50 % más. Aún no se ha montado nada. El más sencillo es el robot con menos piezas y menos servos, sin ruedas ni motores; los otros tres requieren más soldadura, más cables y más ajustes.</p> <p class="nota">El filamento y el tiempo de impresión son estimaciones por volumen, sin laminador. Precios en reales, en un rango: «piezas de la fase 1» no incluye filamento ni herramientas; «desde cero» suma las piezas, 2 rollos de filamento y todas las herramientas. La página de cada robot indica de dónde salió cada precio.</p> </div></section> <section id="como"><div class="wrap"> <span class="chip">Cómo se mueven</span> <h2>Por dentro: un esqueleto y la carcasa por encima</h2> <p class="sub">Quien soporta el peso es el esqueleto, de PETG. La carcasa, de PLA, solo viste al robot y se retira sin desmontar el esqueleto.</p> <div class="grid g2"> <div class="card"><img class="shot" loading="lazy" src="../assets/dino-esqueleto.jpg" alt="Render del dinosaurio sin la carcasa: el chasis oscuro con las ruedas, los motores, las bandejas de las placas y las piezas del cuello"><h3>El esqueleto</h3><p>Las piezas que soportan fuerza son de PETG: el chasis, que lleva los motores, la batería y las placas, y las piezas del cuello. Ahí se colocan los tornillos y los insertos roscados de latón.</p></div> <div class="card"><img class="shot" loading="lazy" src="../assets/capivara-explodido.jpg" alt="Render de la vista explotada del carpincho: cabeza con ojos y mandíbula, cuello-bandana, cuerpo, puerta trasera con la cola y el chasis con las placas, los motores y la batería"><h3>La carcasa en pocas piezas grandes</h3><p>En los animales, la carcasa consta de tres piezas grandes (cuerpo, tapa trasera y cuello), más la cabeza. Cada una se imprime de pie, como un vaso, casi sin soportes. No se ve ningún tornillo de frente.</p></div> <div class="card"><img class="shot" loading="lazy" src="../assets/capivara-vistas.jpg" alt="Render del carpincho ensamblado, en cuatro vistas"><h3>Cuello sin cuello</h3><p>En los animales, la cabeza gira y se inclina alrededor de una esfera escondida en el cuello. Por eso se mueve hacia los lados y hacia arriba sin abrir una ranura.</p></div> <div class="card"><img class="shot" loading="lazy" src="../assets/cubo-explodido.jpg" alt="Render de la vista explotada del robot cuadrado de mesa: carcasa de la cabeza, marco con el Raspberry Pi y la pantalla, panel del rostro, horquilla, cuello con engranajes, tapa y base con las placas"><h3>El cuadrado gira casi una vuelta</h3><p>Un servo común solo gira media vuelta. En los dos robots cuadrados, dos engranajes impresos amplían ese giro, y los cables suben por dentro del cuello, que es un tubo hueco.</p></div> </div> <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p> <div class="tabela-wrap"><table class="tabela"> <thead><tr><th>Movimiento</th><th>Dinosaurio</th><th>Carpincho</th><th>Robot cuadrado de mesa</th><th>Robot cuadrado con ruedas</th></tr></thead> <tbody> <tr><td>Cabeza hacia los lados</td><td>±60°</td><td>±60°</td><td>±170°</td><td>±170°</td></tr> <tr><td>Cabeza hacia abajo y hacia arriba</td><td>−15° … +20°</td><td>−15° … +20°</td><td>−25° … +30°</td><td>−25° … +30°</td></tr> <tr><td>Boca</td><td>0 … 12°</td><td>0 … 18°</td><td>dibujada en la pantalla</td><td>dibujada en la pantalla</td></tr> <tr><td>Brazos</td><td>−15° … +20°</td><td>quietos</td><td>—</td><td>—</td></tr> <tr><td>Desplazamiento</td><td>rueda por el suelo</td><td>rueda por el suelo</td><td>queda sobre la mesa</td><td>rueda por el suelo</td></tr> </tbody></table></div> <p class="nota">Estos son los límites de la mecánica, verificados sin que ninguna pieza choque con otra. Quienes mueven el robot de verdad son los servos y el programa, que corresponden a la fase 2.</p> </div></section> <section id="comum"><div class="wrap"> <span class="chip">Lo que tienen en común</span> <h2>Cuatro robots, una sola base</h2> <p class="sub">Lo que aprendes al ensamblar uno te sirve para los demás.</p> <div class="grid g3"> <div class="card"><h3>🔌 La misma electrónica base</h3><p>Raspberry Pi, Arduino Uno con Sensor Shield, servos MG996R, baterías 18650 con placa de protección y carga por USB-C. Los tres que ruedan también tienen un controlador de motores.</p></div> <div class="card"><h3>🖨️ Las mismas reglas de impresión</h3><p>Todas las piezas caben en la cama de 256 mm, tienen paredes de 2 mm o más y se imprimen sin soportes siempre que sea posible. Cuando los soportes son inevitables, quedan por dentro o por debajo.</p></div> <div class="card"><h3>🧪 La misma pieza de prueba</h3><p>Un cupón de prueba pequeño, igual para los cuatro, verifica en tu impresora los orificios para insertos roscados y tornillos antes de imprimir la primera pieza grande.</p></div> <div class="card"><h3>📐 El mismo código</h3><p>Todas las medidas están en un solo archivo. El mismo generador diseña las piezas de los cuatro, y el mismo verificador las revisa.</p></div> <div class="card"><h3>🦖🦫 Piezas iguales en los dos animales</h3><p>La horquilla del cuello, el soporte que inclina la cabeza y la cubierta de la esfera de apoyo son los mismos archivos para el dinosaurio y el carpincho. El esqueleto no: cada animal tiene el suyo.</p></div> <div class="card"><h3>🤖🤖 Cabeza y cuello iguales en los dos robots cuadrados</h3><p>Los dos robots cuadrados usan la misma solución: la cabeza se inclina por dentro y gira mediante engranajes, sobre un tubo hueco reforzado con 3 tirantes de acero.</p></div> </div> </div></section> <section id="prova"><div class="wrap"> <span class="chip">Lo que se verificó</span> <h2>Verificado antes de gastar filamento</h2> <p class="sub">Un script (un programa pequeño) abre los archivos de impresión, ensambla cada robot en la computadora y busca problemas. Son 11 pruebas por robot, y los cuatro las pasan todas.</p> <div class="grid g4"> <div class="card numero"><b>100</b><span>piezas para imprimir en los cuatro robots, todas cerradas y enteras en el archivo</span></div> <div class="card numero"><b>0</b><span>piezas que atraviesan otra, en todas las posiciones probadas</span></div> <div class="card numero"><b>2,27 mm</b><span>es la pared más delgada medida en las carcasas de los animales (la meta era de al menos 2 mm)</span></div> <div class="card numero"><b>197 mm</b><span>es la pieza más grande; la cama de la impresora tiene 256 mm</span></div> </div> <div class="barras"> <p class="mini">Horas de impresión estimadas por robot (sin laminador: orden de magnitud)</p> <div class="barra"><span>Dinosaurio</span><i style="width:90%"></i><b>~40 h</b></div> <div class="barra"><span>Carpincho</span><i style="width:100%"></i><b>~44 h</b></div> <div class="barra"><span>Robot cuadrado de mesa</span><i style="width:64%"></i><b>~28 h</b></div> <div class="barra"><span>Robot cuadrado con ruedas</span><i style="width:98%"></i><b>~43 h</b></div> </div> <h3 class="sep3">Las 11 pruebas y el resultado en cada robot</h3> <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p> <div class="tabela-wrap"><table class="tabela"> <thead><tr><th>Prueba</th><th>Qué demuestra</th><th>Dinosaurio</th><th>Carpincho</th><th>Robot cuadrado de mesa</th><th>Robot cuadrado con ruedas</th></tr></thead> <tbody> <tr><td>1. conteo</td><td>La cantidad de piezas es la esperada.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>2. malla</td><td>Cada archivo es un sólido cerrado de un solo cuerpo.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>3. cama</td><td>Cada pieza cabe en 256 × 256 × 256 mm en la posición de impresión.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>4. pared</td><td>Las carcasas tienen paredes de 2 mm o más.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>5. interferencia</td><td>Ninguna pieza ocupa el lugar de otra ni de un componente (servo, motor, placa, batería), con la cabeza, la boca y los brazos en los extremos.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>6. prueba negativa de interferencia</td><td>La prueba también se prueba: se coloca una pieza fuera de su lugar a propósito y la prueba 5 debe detectarlo.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>7. pieza suelta</td><td>Cada pieza montada toca otra: ninguna queda flotando.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>8. equilibrio</td><td>El centro de gravedad cae dentro de los apoyos, con un margen de 10 mm o más, en todas las posiciones.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>9. recorrido</td><td>Cada pieza entra y sale por el lado indicado en el montaje, sin chocar con lo que ya está montado.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>10. imprimibilidad</td><td>Una pieza declarada sin soporte no tiene áreas sin apoyo por encima del límite.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> <tr><td>11. prueba negativa de imprimibilidad</td><td>Se gira una pieza boca abajo a propósito y la prueba 10 debe detectarlo.</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td><td class="ok">✓ aprobó</td></tr> </tbody></table></div> <div class="grid g2" style="margin-top:22px"> <div class="card"><h3>✅ Qué garantiza esto</h3><ul><li>Los archivos que descargas son los mismos que verificó el script.</li><li>Las piezas caben en la cama, entran en su lugar en el orden de montaje y no se atraviesan.</li><li>El robot montado no se vuelca con la cabeza en ninguno de los extremos.</li><li>Cada pieza indica si necesita soporte, y el mapa de voladizos de cada robot muestra dónde.</li></ul></div> <div class="card"><h3>⚠️ Qué solo la impresión y la mesa de trabajo podrán confirmar</h3><ul><li>Nadie ha impreso ni montado estas piezas todavía.</li><li>La parte eléctrica se tomó de las fichas de los componentes y no se probó en la mesa de trabajo.</li><li>El tiempo y el filamento son estimaciones por volumen, sin laminador.</li><li>Algunas medidas de los componentes no tienen una fuente oficial. Están marcadas con NC en las listas de compras: mide tu pieza con un calibrador antes de imprimir la parte que hace contacto con ella.</li><li>Las pruebas no miden la holgura real en tu impresora, la resistencia de las piezas en uso ni el recorrido de la herramienta y los cables.</li></ul></div> </div> </div></section> <section id="evolucao"><div class="wrap"> <span class="chip">Evolución del dibujo</span> <h2>Los robots se parecen más al dibujo</h2> <p class="sub">En la versión anterior, el carpincho y el dinosaurio quedaron lejos del dibujo de referencia, y el banner de la guía era una ilustración que no mostraba los robots del proyecto. En esta versión, la forma de los animales viene de una malla 3D generada a partir del propio dibujo, el robot cuadrado de mesa fue rediseñado y el banner es un render de los modelos. La similitud se mide por el contorno, en una escala de 0 a 1 (IoU).</p> <p class="nota">Cómo leer el número: 1 quiere decir contorno idéntico. Solo ve la silueta, no el color ni los detalles. Según los ejemplos de esta página, desde cerca de 0,85 la silueta ya se parece al dibujo.</p> <h3 class="sep3">El banner: de ilustración a render</h3> <div class="bn"><figure><a href="../evolucao/assets/banner-antes-es.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/banner-antes-es.jpg" alt="Banner antiguo, de la versión 1.0.2: ilustración de un dinosaurio verde, un carpincho naranja y un robot blanco con brazos y piernas, junto a una impresora 3D"></a><figcaption><b>Antes (v1.0.2)</b>: ilustración hecha con IA. No salió de los modelos del proyecto y representaba mal los miembros: el robot cuadrado aparece con brazos y piernas que nunca tuvo, el carpincho sin las manos en la barriga y el dinosaurio con un cuerpo y miembros diferentes a los del modelo.</figcaption></figure><figure><a href="../assets/../capa/capa.png" target="_blank" rel="noopener"><img src="../assets/../capa/capa.png" alt="Banner nuevo: render de los cuatro robots del proyecto sobre una mesa de madera: dinosaurio, carpincho, robot cuadrado de mesa y robot cuadrado con ruedas"></a><figcaption><b>Después (v1.1.2)</b>: render de los modelos 3D del proyecto, los mismos que generan los archivos que imprimes. Los cuatro robots aparecen tal como son.</figcaption></figure></div> <h3 class="sep3">Dibujo de referencia, antes y después</h3> <p class="sub">Para cada robot, tres imágenes desde la misma vista: el dibujo del que partió, el render de la versión 1.0.2 y el render de esta versión. Toca una imagen para ampliarla.</p> <div class="evo-robo"><h4>🦫 Carpincho <small>IoU 0,777 → 0,920</small></h4><div class="trio"><figure><a href="../evolucao/assets/capivara-ref-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-ref-frente.jpg" alt="Dibujo de referencia: Carpincho"></a><figcaption>dibujo de referencia</figcaption></figure><figure><a href="../evolucao/assets/capivara-antes-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-antes-frente.jpg" alt="Render de la versión 1.0.2: Carpincho"></a><figcaption>antes (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/capivara-depois-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/capivara-depois-frente.jpg" alt="Render de esta versión: Carpincho"></a><figcaption>después (v1.1.2)</figcaption></figure></div></div> <div class="evo-robo"><h4>🦖 Dinosaurio <small>IoU 0,814 → 0,872</small></h4><div class="trio"><figure><a href="../evolucao/assets/dino-ref-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-ref-frente.jpg" alt="Dibujo de referencia: Dinosaurio"></a><figcaption>dibujo de referencia</figcaption></figure><figure><a href="../evolucao/assets/dino-antes-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-antes-frente.jpg" alt="Render de la versión 1.0.2: Dinosaurio"></a><figcaption>antes (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/dino-depois-frente.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/dino-depois-frente.jpg" alt="Render de esta versión: Dinosaurio"></a><figcaption>después (v1.1.2)</figcaption></figure></div></div> <div class="evo-robo"><h4>🤖 Robot cuadrado de mesa <small>IoU 0,755 → 0,797</small></h4><div class="trio"><figure><a href="../evolucao/assets/cubo-ref-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-ref-tres-quartos.jpg" alt="Dibujo de referencia: Robot cuadrado de mesa"></a><figcaption>dibujo de referencia</figcaption></figure><figure><a href="../evolucao/assets/cubo-antes-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-antes-tres-quartos.jpg" alt="Render de la versión 1.0.2: Robot cuadrado de mesa"></a><figcaption>antes (v1.0.2)</figcaption></figure><figure><a href="../evolucao/assets/cubo-depois-tres-quartos.jpg" target="_blank" rel="noopener"><img src="../evolucao/assets/cubo-depois-tres-quartos.jpg" alt="Render de esta versión: Robot cuadrado de mesa"></a><figcaption>después (v1.1.2)</figcaption></figure></div></div> <h3 class="sep3">Los números</h3> <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p> <div class="tabela-wrap"><table class="tabela"> <thead><tr><th>Robot</th><th>Antes (v1.0.2)</th><th>Después</th><th>Techo (malla del dibujo)</th><th>Objetivo</th><th>Resultado</th></tr></thead> <tbody> <tr><td><a href="dino/#semelhanca">Dinosaurio</a></td><td>0,814</td><td>0,872</td><td>0,897</td><td>0,855</td><td>objetivo alcanzado</td></tr> <tr><td><a href="capivara/#semelhanca">Carpincho</a></td><td>0,777</td><td>0,920</td><td>0,926</td><td>0,852</td><td>objetivo alcanzado</td></tr> <tr><td><a href="cubo/#semelhanca">Robot cuadrado de mesa</a></td><td>0,755</td><td>0,797</td><td>—</td><td>0,855</td><td>objetivo no alcanzado</td></tr> <tr><td><a href="cubo-rodas/#semelhanca">Robot cuadrado con ruedas</a></td><td>—</td><td>0,669</td><td>—</td><td>—</td><td>robot nuevo: se compara con el dibujo del robot de mesa, no es una meta</td></tr> </tbody></table></div> <p class="nota">El techo es la malla 3D sin procesar generada a partir del dibujo, medida de la misma manera. El objetivo se definió antes de medir el después: a mitad de camino entre el antes y el techo, o 0,10 por encima del antes cuando no hay malla.</p> <p class="nota"><strong>El robot cuadrado de mesa no tuvo malla y no alcanzó el objetivo: pasó de 0,755 a 0,797 y necesitaba 0,855.</strong> Con el servo de pan en posición vertical y el engranaje encima, la base no queda por debajo de unos 60 mm. En el diseño, la base y el cuello suman el 20 % de la altura; en el robot, el 41 %.</p> <p style="margin-top:18px"><a class="btn" href="evolucao/">Ver el antes y el después, vista por vista</a></p> </div></section> <section id="plano"><div class="wrap"> <span class="chip">Plan de acción</span> <h2>Del archivo al robot montado y conectado</h2> <p class="sub">Cinco pasos, sin programar nada. Al final tendrás el cuerpo montado, con servos, motores y cables en su lugar; hacer que se mueva solo es la fase 2.</p> <div class="phase"><div class="tag">1</div><div class="d"><strong>Elige el robot</strong><span>El robot cuadrado de mesa es el más simple: 15 piezas y ninguna rueda. El dinosaurio tiene 34 piezas y el carpincho, 32. El robot cuadrado con ruedas tiene 19 piezas y es el más grande de los cuatro.</span></div></div> <div class="phase"><div class="tag">2</div><div class="d"><strong>Lee los riesgos y compra las piezas</strong><span>La lista de compras de cada robot empieza por los riesgos: lo que aún no se ha probado. Cada artículo indica cuánto usa el robot, para qué sirve y el rango de precio, y el nombre del artículo abre la búsqueda.</span></div></div> <div class="phase"><div class="tag">3</div><div class="d"><strong>Imprime primero la pieza de prueba</strong><span>Es un cupón pequeño que prueba en tu impresora los agujeros para insertos y tornillos. Menos de una hora de impresión que evita volver a hacer una pieza que tarda muchas horas.</span></div></div> <div class="phase"><div class="tag">4</div><div class="d"><strong>Imprime las camas en el orden sugerido</strong><span>Los archivos ya vienen con las piezas en la posición correcta y separadas por color. El esqueleto va en PETG, que resiste más; la carcasa, en PLA.</span></div></div> <div class="phase"><div class="tag">5</div><div class="d"><strong>Prepara la mesa de trabajo y monta</strong><span>Antes de cerrar cualquier pieza, sueldas los cables de alimentación, ajustas los voltajes con el multímetro y pones los servos en el centro con un programa listo. Después colocas los insertos y montas en el orden que probó el verificador.</span></div></div> <p class="nota">El paso a paso completo, con cada tornillo y cada cable, está en la página de cada robot: <a href="dino/">Dinosaurio</a>, <a href="capivara/">Carpincho</a>, <a href="cubo/">Robot cuadrado de mesa</a>, <a href="cubo-rodas/">Robot cuadrado con ruedas</a>.</p> </div></section> <section id="palavras"><div class="wrap"> <span class="chip">Palabras de esta página</span> <h2>Si no conoces alguno de estos términos</h2> <dl class="glossario"><div><dt>Servo</dt><dd>Motor pequeño que gira hasta cierto ángulo y se detiene allí. Es el que gira la cabeza y abre la boca.</dd></div><div><dt>Arduino y Raspberry Pi</dt><dd>Dos placas electrónicas. El Arduino controla motores y servos; la Raspberry Pi es una computadora pequeña que, en la fase 2, se encarga de la voz y la cámara.</dd></div><div><dt>Script</dt><dd>Un programa pequeño. Aquí genera las piezas y comprueba que estén bien.</dd></div><div><dt>Render</dt><dd>Imagen creada en la computadora a partir del archivo 3D. No es una foto.</dd></div><div><dt>PLA y PETG</dt><dd>Dos plásticos de impresión. El PLA deja un buen acabado; el PETG soporta más fuerza y calor.</dd></div><div><dt>Cama</dt><dd>La base de la impresora. «12 camas» quiere decir 12 impresiones, una después de otra.</dd></div><div><dt>Soporte y voladizo</dt><dd>El voladizo es la parte de la pieza que quedaría en el aire durante la impresión. El soporte es el plástico extra que la impresora coloca debajo y que tú retiras después.</dd></div><div><dt>Inserto M3</dt><dd>Buje de latón con rosca que se inserta en caliente en el plástico para que el tornillo de 3 mm quede bien sujeto.</dd></div><div><dt>Cupón de prueba</dt><dd>Pieza pequeña que se imprime antes que todo lo demás para comprobar los orificios en tu impresora.</dd></div><div><dt>Batería 18650</dt><dd>Pila recargable de litio, un poco más grande que una pila común.</dd></div><div><dt>Driver de motor</dt><dd>Pequeña placa que permite que el Arduino encienda e invierta el sentido de los motores de las ruedas.</dd></div><div><dt>Encoder</dt><dd>Sensor que cuenta las vueltas del motor para que el robot sepa cuánto avanzó.</dd></div><div><dt>Sensor Shield</dt><dd>Placa que se conecta encima del Arduino para facilitar la conexión de los servos.</dd></div><div><dt>Chasis, horquilla y soporte</dt><dd>Piezas del esqueleto: el chasis es la base que sostiene los motores y las placas; la horquilla y el soporte son las piezas que sujetan e inclinan la cabeza.</dd></div><div><dt>IoU</dt><dd>Medida de 0 a 1 de cuánto coinciden dos contornos. Aquí, el contorno del robot y el del dibujo de referencia.</dd></div><div><dt>NC</dt><dd>No confirmado: medida de un componente que no tiene una fuente oficial y que tú compruebas en tu pieza.</dd></div></dl> </div></section> <div id="tecnico" class="techhead"><div class="wrap"> <span class="chip">Parte técnica</span> <h2>El kit: para quienes quieren imprimir, cambiar medidas o crear otro robot</h2> <p class="sub">No necesitas esta parte para entender lo anterior.</p> </div></div> <div class="techzone"> <section id="oque"><div class="wrap"> <span class="chip">Qué es el kit</span> <h2>Piezas generadas por código, no dibujadas a mano</h2> <p class="sub">Todo sale de un archivo de medidas. Si cambias el servo o la holgura de tu impresora, cambias un número y vuelves a generar las piezas.</p> <div class="grid g3"> <div class="card"><h3>📐 Un archivo de medidas</h3><p><code>comum/cad/parametros.py</code> guarda las holguras, las medidas de cada componente (con la fuente al lado) y la forma de cada robot.</p></div> <div class="card"><h3>🔍 Verificador con 11 pruebas</h3><p><code>comum/cad/verificar.py</code> lee los STL exportados y rechaza piezas abiertas, demasiado grandes, con paredes delgadas, que atraviesan otra pieza, que no pueden encajar en su lugar, robots que se vuelcan y piezas que necesitarían soporte sin avisar.</p></div> <div class="card"><h3>🗂️ Una carpeta por robot</h3><p>Cada robot está en su propia carpeta dentro de <code>projetos/</code>, con el modelo, los STL, las camas, los documentos y el archivo zip. Lo que comparten todos está en <code>comum/</code>.</p></div> </div> </div></section> <section id="fluxo"><div class="wrap"> <span class="chip">Cómo funciona</span> <h2>De las medidas a los archivos de impresión</h2> <p class="sub">En los animales, la carcasa viene de una malla 3D generada a partir del dibujo de referencia; los orificios, bolsillos y cortes son operaciones exactas sobre ella.</p> <div class="flow"> <span>comum/cad/parametros.py</span><span class="arr">→</span> <span>comum/cad/gerar.py</span><span class="arr">→</span> <span>projetos/&lt;robô&gt;/stl + 3mf + montagem.json</span><span class="arr">→</span> <span>comum/cad/verificar.py</span><span class="arr">→</span> <span>comum/cad/renders.sh</span> </div> <div class="grid g3" style="margin-top:22px"> <div class="card"><h3>Generar</h3><p>Crea STL y 3MF de cada pieza, ya orientada para imprimir, el ensamblaje completo (<code>montagem.glb</code>) y la distribución en camas.</p></div> <div class="card"><h3>Verificar</h3><p>Monta el robot a partir de los archivos, mueve las articulaciones hasta sus límites, mide las superposiciones por el volumen compartido, vuelve a montar pieza por pieza y mide el área sin apoyo de cada pieza.</p></div> <div class="card"><h3>Renderizar</h3><p>Blender produce las imágenes de esta guía: robot armado, cuatro vistas, vista explosionada, esqueleto, camas y mapas de voladizos.</p></div> </div> </div></section> <section id="pre"><div class="wrap"> <span class="chip">Requisitos</span> <h2>Qué necesitas</h2> <p class="sub">Para imprimir y armar, no necesitas instalar nada. Python y Blender son solo para quienes van a modificar el proyecto.</p> <div class="grid g3"> <div class="card"><h3>Para imprimir</h3><p>Impresora con cama de 256 mm (el proyecto se dimensionó para la Bambu Lab A1; la pieza más grande mide 197 mm), filamento PLA y PETG, un laminador como Bambu Studio y los componentes de la lista de compras del robot.</p></div> <div class="card"><h3>Para armar y conectar</h3><p>Soldador, multímetro, destornilladores pequeños y calibrador. La lista completa de herramientas, con precio estimado, está al final de la lista de compras de cada robot.</p></div> <div class="card"><h3>Para modificar el proyecto</h3><p>Python 3.12 o más reciente y git, para volver a generar las piezas. Blender 4, solo para rehacer las imágenes.</p><pre><span class="c"># comprueba si ya lo tienes</span>
 <span class="k">python3</span> --version
 <span class="k">git</span> --version
-<span class="k">blender</span> --version</pre></div>
-  </div>
-</div></section>
-
-<section id="guia"><div class="wrap">
-  <span class="chip">Guía de uso · paso a paso</span>
-  <h2>Descargar, imprimir y ensamblar</h2>
-  <p class="sub">Los dos primeros pasos son iguales para los cuatro robots. El tercero lleva a la página de tu robot. El cuarto es solo para quienes van a cambiar las medidas.</p>
-
-  <div class="step"><div class="b">1</div><div>
-    <h3>Descarga los archivos de tu robot</h3><p>Cada robot tiene un archivo zip con los STL, los 3MF de las camas, el programa de Arduino y las guías. Si solo quieres imprimir, descarga el zip, descomprímelo y abre los archivos en el laminador: no necesitas terminal ni Python.</p>
-    <div class="zips"><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/dino/dino-stl.zip">🦖 Dinosaurio <small>(13 MB)</small></a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/capivara/capivara-stl.zip">🦫 Carpincho <small>(15 MB)</small></a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/cubo/cubo-stl.zip">🤖 Robot cuadrado de mesa <small>(0,6 MB)</small></a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip">🤖 Robot cuadrado con ruedas <small>(0,9 MB)</small></a></div>
-    <p class="mini">Quienes van a modificar medidas y volver a generar las piezas pueden clonar el repositorio completo en una terminal:</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-robos-impressos.git</span>
+<span class="k">blender</span> --version</pre></div> </div> </div></section> <section id="guia"><div class="wrap"> <span class="chip">Guía de uso · paso a paso</span> <h2>Descargar, imprimir y ensamblar</h2> <p class="sub">Los dos primeros pasos son iguales para los cuatro robots. El tercero lleva a la página de tu robot. El cuarto es solo para quienes van a cambiar las medidas.</p> <div class="step"><div class="b">1</div><div> <h3>Descarga los archivos de tu robot</h3><p>Cada robot tiene un archivo zip con los STL, los 3MF de las camas, el programa de Arduino y las guías. Si solo quieres imprimir, descarga el zip, descomprímelo y abre los archivos en el laminador: no necesitas terminal ni Python.</p> <div class="zips"><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/dino/dino-stl.zip">🦖 Dinosaurio <small>(13 MB)</small></a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/capivara/capivara-stl.zip">🦫 Carpincho <small>(15 MB)</small></a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/cubo/cubo-stl.zip">🤖 Robot cuadrado de mesa <small>(0,6 MB)</small></a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos/raw/main/projetos/cubo-rodas/cubo-rodas-stl.zip">🤖 Robot cuadrado con ruedas <small>(0,9 MB)</small></a></div> <p class="mini">Quienes van a modificar medidas y volver a generar las piezas pueden clonar el repositorio completo en una terminal:</p> <pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-robos-impressos.git</span>
 <span class="k">cd</span> robos-impressos
-<span class="k">ls</span> projetos/dino/stl projetos/capivara/stl projetos/cubo/stl projetos/cubo-rodas/stl comum/pecas/stl</pre>
-  </div></div>
-  <div class="step"><div class="b">2</div><div>
-    <h3>Imprime la pieza de prueba</h3><p>El cupón de prueba es el mismo archivo para los cuatro robots y ya viene dentro de cada zip. El dibujo de abajo muestra cada orificio visto desde arriba. Junto a la abertura del microservo hay tres orificios para insertos roscados (3,9, 4,0 y 4,1 mm) y, en la punta, el orificio del eje del motor amarillo. En la otra fila hay cuatro orificios para tornillos: M3 de paso libre, M3 que forma una rosca en el plástico (M3* en el dibujo), M2,5 y M2. El proyecto usa el orificio de 4,0 mm, el del medio, marcado con una hendidura (● en el dibujo). El inserto roscado M3 debe entrar firme y quedar al ras de la cara. Ninguno de los cuatro robots usa los tres zócalos de pines que aparecen en el dibujo. En los robots cuadrados solo se usan los orificios para insertos roscados y para tornillos M3: la página de cada robot indica qué probar. Si el orificio vecino funciona mejor, ajusta la holgura en <code>comum/cad/parametros.py</code>, en el bloque <code>FOLGA</code>, y vuelve a generar las piezas desde el paso 4.</p>
-<pre><span class="c"># abre este archivo en el laminador</span>
-comum/pecas/stl/comum-teste-encaixe.stl</pre>
-    <a href="../assets/teste-encaixe.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="../assets/teste-encaixe.png" alt="Dibujo de la pieza de prueba vista desde arriba, con la medida de cada agujero" style="max-width:640px;background:#fff"></a>
-    <p class="mini">toca el dibujo para ampliarlo</p>
-    <p class="mini"><a href="https://github.com/linnoff88-dev/arckhe-robos-impressos/blob/main/comum/pecas/stl/comum-teste-encaixe.stl">ver la pieza de prueba en GitHub (botón de descarga en la página)</a></p>
-  </div></div>
-  <div class="step"><div class="b">3</div><div>
-    <h3>Compra, imprime, arma y conecta desde la página del robot</h3><p>A partir de aquí, cada robot sigue su propio camino: lista de compras con advertencias, orden de las camas, configuración de cada pieza, preparativos de la mesa de trabajo, armado paso a paso y conexión cable por cable. Las dos tablas al final de esta sección llevan directamente a cada parte.</p>
-  </div></div>
-  <div class="step"><div class="b">4</div><div>
-    <h3>Genera y verifica (solo si modificaste alguna medida)</h3><p>El primer comando vuelve a crear todas las piezas; el segundo ejecuta las 11 pruebas y termina con un error si alguna falla.</p>
-<pre><span class="k">python3</span> -m venv .venv
+<span class="k">ls</span> projetos/dino/stl projetos/capivara/stl projetos/cubo/stl projetos/cubo-rodas/stl comum/pecas/stl</pre> </div></div> <div class="step"><div class="b">2</div><div> <h3>Imprime la pieza de prueba</h3><p>El cupón de prueba es el mismo archivo para los cuatro robots y ya viene dentro de cada zip. El dibujo de abajo muestra cada orificio visto desde arriba. Junto a la abertura del microservo hay tres orificios para insertos roscados (3,9, 4,0 y 4,1 mm) y, en la punta, el orificio del eje del motor amarillo. En la otra fila hay cuatro orificios para tornillos: M3 de paso libre, M3 que forma una rosca en el plástico (M3* en el dibujo), M2,5 y M2. El proyecto usa el orificio de 4,0 mm, el del medio, marcado con una hendidura (● en el dibujo). El inserto roscado M3 debe entrar firme y quedar al ras de la cara. Ninguno de los cuatro robots usa los tres zócalos de pines que aparecen en el dibujo. En los robots cuadrados solo se usan los orificios para insertos roscados y para tornillos M3: la página de cada robot indica qué probar. Si el orificio vecino funciona mejor, ajusta la holgura en <code>comum/cad/parametros.py</code>, en el bloque <code>FOLGA</code>, y vuelve a generar las piezas desde el paso 4.</p> <pre><span class="c"># abre este archivo en el laminador</span>
+comum/pecas/stl/comum-teste-encaixe.stl</pre> <a href="../assets/teste-encaixe.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="../assets/teste-encaixe.png" alt="Dibujo de la pieza de prueba vista desde arriba, con la medida de cada agujero" style="max-width:640px;background:#fff"></a> <p class="mini">toca el dibujo para ampliarlo</p> <p class="mini"><a href="https://github.com/linnoff88-dev/arckhe-robos-impressos/blob/main/comum/pecas/stl/comum-teste-encaixe.stl">ver la pieza de prueba en GitHub (botón de descarga en la página)</a></p> </div></div> <div class="step"><div class="b">3</div><div> <h3>Compra, imprime, arma y conecta desde la página del robot</h3><p>A partir de aquí, cada robot sigue su propio camino: lista de compras con advertencias, orden de las camas, configuración de cada pieza, preparativos de la mesa de trabajo, armado paso a paso y conexión cable por cable. Las dos tablas al final de esta sección llevan directamente a cada parte.</p> </div></div> <div class="step"><div class="b">4</div><div> <h3>Genera y verifica (solo si modificaste alguna medida)</h3><p>El primer comando vuelve a crear todas las piezas; el segundo ejecuta las 11 pruebas y termina con un error si alguna falla.</p> <pre><span class="k">python3</span> -m venv .venv
 <span class="k">.venv/bin/pip</span> install -r requirements.txt
 <span class="c"># tarda algunos minutos</span>
 <span class="k">.venv/bin/python</span> comum/cad/gerar.py todos
-<span class="k">.venv/bin/python</span> comum/cad/verificar.py todos</pre>
-    <p class="mini">Estos comandos son para Linux y macOS. En Windows, usa <code>python</code> en lugar de <code>python3</code>, <code>dir</code> en lugar de <code>ls</code>, <code>.venv\Scripts\pip</code> en lugar de <code>.venv/bin/pip</code> y <code>.venv\Scripts\python</code> en lugar de <code>.venv/bin/python</code>.</p>
-  </div></div>
-
-  <h3 class="sep3" id="pecas">Piezas y camas de cada robot</h3>
-  <p class="sub">La tabla de piezas, con orientación, soporte, paredes y relleno, y el orden de las camas están en la página del robot.</p>
-  <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p>
-  <div class="tabela-wrap"><table class="tabela">
-<thead><tr><th>Robot</th><th>Piezas impresas</th><th>Piezas diferentes</th><th>Camas (impresiones)</th><th>Se imprimen sin soporte</th><th>Requieren soporte</th><th>Ver en la página</th></tr></thead>
-<tbody>
-<tr><td>Dinosaurio</td><td>34</td><td>33</td><td>12</td><td>27</td><td>6</td><td><a href="dino/#imprimir">piezas y camas</a> · <a href="dino/#balancos">mapa de voladizos</a></td></tr>
-<tr><td>Carpincho</td><td>32</td><td>29</td><td>11</td><td>23</td><td>6</td><td><a href="capivara/#imprimir">piezas y camas</a> · <a href="capivara/#balancos">mapa de voladizos</a></td></tr>
-<tr><td>Robot cuadrado de mesa</td><td>15</td><td>12</td><td>7</td><td>12</td><td>0</td><td><a href="cubo/#imprimir">piezas y camas</a> · <a href="cubo/#balancos">mapa de voladizos</a></td></tr>
-<tr><td>Robot cuadrado con ruedas</td><td>19</td><td>15</td><td>8</td><td>15</td><td>0</td><td><a href="cubo-rodas/#imprimir">piezas y camas</a> · <a href="cubo-rodas/#balancos">mapa de voladizos</a></td></tr>
-</tbody></table></div>
-  <h3 class="sep3" id="compras">Lista de compras de cada robot</h3>
-  <p class="sub">Cada robot tiene su propia lista, solo con lo que usa: cantidad, para qué sirve, precio estimado por rango y enlace de búsqueda.</p>
-  <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p>
-  <div class="tabela-wrap"><table class="tabela">
-<thead><tr><th>Robot</th><th>Piezas de la fase 1 (R$)</th><th>Desde cero (R$)</th><th>Solo el filamento (R$)</th><th>Ver en la página</th></tr></thead>
-<tbody>
-<tr><td>Dinosaurio</td><td>889–1953</td><td>1273–2918</td><td>170–290</td><td><a href="dino/#comprar">lista de compras</a> · <a href="dino/#energia">conexión</a></td></tr>
-<tr><td>Carpincho</td><td>856–1857</td><td>1240–2822</td><td>170–290</td><td><a href="capivara/#comprar">lista de compras</a> · <a href="capivara/#energia">conexión</a></td></tr>
-<tr><td>Robot cuadrado de mesa</td><td>886–1891</td><td>1270–2856</td><td>170–290</td><td><a href="cubo/#comprar">lista de compras</a> · <a href="cubo/#energia">conexión</a></td></tr>
-<tr><td>Robot cuadrado con ruedas</td><td>1353–2944</td><td>1737–3909</td><td>170–290</td><td><a href="cubo-rodas/#comprar">lista de compras</a> · <a href="cubo-rodas/#energia">conexión</a></td></tr>
-</tbody></table></div>
-  <p class="nota">Rangos en reales, sumados a partir de la lista de cada robot. Es una estimación, no un presupuesto: cada lista indica qué precios se encontraron en tiendas y cuáles son solo de referencia.</p>
-  <p class="nota">Ten cuidado con las baterías 18650: son de litio. Usa un soporte y un cargador adecuados, no dejes que los polos toquen metal y no las cargues sin supervisión, especialmente si hay niños cerca.</p>
-</div></section>
-
-<section id="exemplos"><div class="wrap">
-  <span class="chip">Ejemplos</span>
-  <h2>Así son los robots</h2>
-  <p class="sub">Renders generados por el propio proyecto, sin los componentes de la fase 2.</p>
-  <div class="ex">
-    <figure><img loading="lazy" src="../assets/dino-vistas.jpg" alt="Render del dinosaurio armado, en cuatro vistas"><figcaption>Dinosaurio en cuatro vistas</figcaption></figure>
-    <figure><img loading="lazy" src="../assets/capivara-vistas.jpg" alt="Render del carpincho armado, en cuatro vistas"><figcaption>Carpincho en cuatro vistas</figcaption></figure>
-    <figure><img loading="lazy" src="../assets/cubo-vistas.jpg" alt="Render del robot cuadrado de mesa, en cuatro vistas"><figcaption>Robot cuadrado de mesa en cuatro vistas</figcaption></figure>
-    <figure><img loading="lazy" src="../assets/cubo_rodas-vistas.jpg" alt="Render del robot cuadrado con ruedas, en cuatro vistas"><figcaption>Robot cuadrado con ruedas en cuatro vistas</figcaption></figure>
-  </div>
-  <h3 class="sep3">Salida del verificador</h3>
-  <p class="sub">Lo que imprime el script para cada robot, en portugués. La página de cada robot repite su salida.</p>
-  <details class="dobra"><summary>Mostrar u ocultar la salida de los cuatro robots</summary>
-<pre class="saida">== verificaçêo: dino
+<span class="k">.venv/bin/python</span> comum/cad/verificar.py todos</pre> <p class="mini">Estos comandos son para Linux y macOS. En Windows, usa <code>python</code> en lugar de <code>python3</code>, <code>dir</code> en lugar de <code>ls</code>, <code>.venv\Scripts\pip</code> en lugar de <code>.venv/bin/pip</code> y <code>.venv\Scripts\python</code> en lugar de <code>.venv/bin/python</code>.</p> </div></div> <h3 class="sep3" id="pecas">Piezas y camas de cada robot</h3> <p class="sub">La tabla de piezas, con orientación, soporte, paredes y relleno, y el orden de las camas están en la página del robot.</p> <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p> <div class="tabela-wrap"><table class="tabela"> <thead><tr><th>Robot</th><th>Piezas impresas</th><th>Piezas diferentes</th><th>Camas (impresiones)</th><th>Se imprimen sin soporte</th><th>Requieren soporte</th><th>Ver en la página</th></tr></thead> <tbody> <tr><td>Dinosaurio</td><td>34</td><td>33</td><td>12</td><td>27</td><td>6</td><td><a href="dino/#imprimir">piezas y camas</a> · <a href="dino/#balancos">mapa de voladizos</a></td></tr> <tr><td>Carpincho</td><td>32</td><td>29</td><td>11</td><td>23</td><td>6</td><td><a href="capivara/#imprimir">piezas y camas</a> · <a href="capivara/#balancos">mapa de voladizos</a></td></tr> <tr><td>Robot cuadrado de mesa</td><td>15</td><td>12</td><td>7</td><td>12</td><td>0</td><td><a href="cubo/#imprimir">piezas y camas</a> · <a href="cubo/#balancos">mapa de voladizos</a></td></tr> <tr><td>Robot cuadrado con ruedas</td><td>19</td><td>15</td><td>8</td><td>15</td><td>0</td><td><a href="cubo-rodas/#imprimir">piezas y camas</a> · <a href="cubo-rodas/#balancos">mapa de voladizos</a></td></tr> </tbody></table></div> <h3 class="sep3" id="compras">Lista de compras de cada robot</h3> <p class="sub">Cada robot tiene su propia lista, solo con lo que usa: cantidad, para qué sirve, precio estimado por rango y enlace de búsqueda.</p> <p class="arraste">↔ en el celular, arrastra la tabla hacia un lado</p> <div class="tabela-wrap"><table class="tabela"> <thead><tr><th>Robot</th><th>Piezas de la fase 1 (R$)</th><th>Desde cero (R$)</th><th>Solo el filamento (R$)</th><th>Ver en la página</th></tr></thead> <tbody> <tr><td>Dinosaurio</td><td>889–1953</td><td>1273–2918</td><td>170–290</td><td><a href="dino/#comprar">lista de compras</a> · <a href="dino/#energia">conexión</a></td></tr> <tr><td>Carpincho</td><td>856–1857</td><td>1240–2822</td><td>170–290</td><td><a href="capivara/#comprar">lista de compras</a> · <a href="capivara/#energia">conexión</a></td></tr> <tr><td>Robot cuadrado de mesa</td><td>886–1891</td><td>1270–2856</td><td>170–290</td><td><a href="cubo/#comprar">lista de compras</a> · <a href="cubo/#energia">conexión</a></td></tr> <tr><td>Robot cuadrado con ruedas</td><td>1353–2944</td><td>1737–3909</td><td>170–290</td><td><a href="cubo-rodas/#comprar">lista de compras</a> · <a href="cubo-rodas/#energia">conexión</a></td></tr> </tbody></table></div> <p class="nota">Rangos en reales, sumados a partir de la lista de cada robot. Es una estimación, no un presupuesto: cada lista indica qué precios se encontraron en tiendas y cuáles son solo de referencia.</p> <p class="nota">Ten cuidado con las baterías 18650: son de litio. Usa un soporte y un cargador adecuados, no dejes que los polos toquen metal y no las cargues sin supervisión, especialmente si hay niños cerca.</p> </div></section> <section id="exemplos"><div class="wrap"> <span class="chip">Ejemplos</span> <h2>Así son los robots</h2> <p class="sub">Renders generados por el propio proyecto, sin los componentes de la fase 2.</p> <div class="ex"> <figure><img loading="lazy" src="../assets/dino-vistas.jpg" alt="Render del dinosaurio armado, en cuatro vistas"><figcaption>Dinosaurio en cuatro vistas</figcaption></figure> <figure><img loading="lazy" src="../assets/capivara-vistas.jpg" alt="Render del carpincho armado, en cuatro vistas"><figcaption>Carpincho en cuatro vistas</figcaption></figure> <figure><img loading="lazy" src="../assets/cubo-vistas.jpg" alt="Render del robot cuadrado de mesa, en cuatro vistas"><figcaption>Robot cuadrado de mesa en cuatro vistas</figcaption></figure> <figure><img loading="lazy" src="../assets/cubo_rodas-vistas.jpg" alt="Render del robot cuadrado con ruedas, en cuatro vistas"><figcaption>Robot cuadrado con ruedas en cuatro vistas</figcaption></figure> </div> <h3 class="sep3">Salida del verificador</h3> <p class="sub">Lo que imprime el script para cada robot, en portugués. La página de cada robot repite su salida.</p> <details class="dobra"><summary>Mostrar u ocultar la salida de los cuatro robots</summary> <pre class="saida">== verificação: dino
   [PASSOU] 1 contagem: 33 peças distintas, 34 no total (esperado 34); faltando 0; sobrando 0
   [PASSOU] 2 malha: 33 STL fechados, 1 corpo cada
-  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensêo 194.1 mm (corpo)
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 194.1 mm (corpo)
   [PASSOU] 4 parede: corpo 2.27–2.62 mm; gola 2.89–9.75 mm; cabeça 2.31–2.55 mm (mínimo exigido 2.0)
   [PASSOU] 5 interferência: 59 sólidos (33 impressos + 26 componentes), 12 poses, 0 sobreposições; 2 encaixe(s) previsto(s) fora da conta: motor-tt-dir x roda-dir (eixo do motor entra no cubo da roda); motor-tt-esq x roda-esq (eixo do motor entra no cubo da roda)
   [PASSOU] 6 teste negativo: 'chassi' deslocada 3 mm em X → 15 sobreposições acusadas (tem que ser &gt; 0)
   [PASSOU] 7 peça solta: as 33 peças montadas encostam (≤ 1.5 mm) em outra
   [PASSOU] 8 equilíbrio: massa estimada 1597 g; CG neutro em x=-0.3 y=-18.7 z=108.2 mm, margem 18.7 mm (tomba com 10°); pior pose 'tilt-baixo': margem 14.9 mm (8°); mínimo exigido 10 mm
-  [PASSOU] 9 caminho: 31 passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado
+  [PASSOU] 9 caminho: 31 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
   [PASSOU] 10 imprimibilidade: 33 peças distintas: 27 saem sem suporte; 6 com suporte declarado: cranio (12051 mm² = 9.8 %, ponte de 65 mm, 2 ponto(s) no ar), corpo (2514 mm² = 2.2 %, ponte de 20 mm, 2 ponto(s) no ar), traseira (1596 mm² = 2.4 %, ponte de 24 mm, 1 ponto(s) no ar), garfo-pescoco (1488 mm² = 16.1 %, ponte de 21 mm), berco-tilt (516 mm² = 7.0 %, ponte de 21 mm), mandibula (455 mm² = 4.9 %); 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
-  [PASSOU] 11 negativo impr.: 'chassi' na orientaçêo declarada: 158 mm² sem apoio (limite 163); girada 180° em X → 11537 mm² = 14.1 % (acusou; tem que acusar)
-== verificaçêo: capivara
+  [PASSOU] 11 negativo impr.: 'chassi' na orientação declarada: 158 mm² sem apoio (limite 163); girada 180° em X → 11537 mm² = 14.1 % (acusou; tem que acusar)
+== verificação: capivara
   [PASSOU] 1 contagem: 29 peças distintas, 32 no total (esperado 32); faltando 0; sobrando 0
   [PASSOU] 2 malha: 29 STL fechados, 1 corpo cada
-  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensêo 197.0 mm (corpo)
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 197.0 mm (corpo)
   [PASSOU] 4 parede: corpo 2.29–2.75 mm; gola 3.38–8.27 mm; cabeça 2.27–2.73 mm (mínimo exigido 2.0)
   [PASSOU] 5 interferência: 56 sólidos (31 impressos + 25 componentes), 8 poses, 0 sobreposições; 2 encaixe(s) previsto(s) fora da conta: motor-tt-dir x roda-dir (eixo do motor entra no cubo da roda); motor-tt-esq x roda-esq (eixo do motor entra no cubo da roda)
   [PASSOU] 6 teste negativo: 'chassi' deslocada 3 mm em X → 13 sobreposições acusadas (tem que ser &gt; 0)
   [PASSOU] 7 peça solta: as 31 peças montadas encostam (≤ 1.5 mm) em outra
   [PASSOU] 8 equilíbrio: massa estimada 1714 g; CG neutro em x=0.4 y=25.1 z=110.4 mm, margem 25.1 mm (tomba com 13°); pior pose 'pan+tilt-cima': margem 17.7 mm (9°); mínimo exigido 10 mm
-  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado
+  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
   [PASSOU] 10 imprimibilidade: 29 peças distintas: 23 saem sem suporte; 6 com suporte declarado: cranio (20415 mm² = 12.0 %), garfo-pescoco (1488 mm² = 16.1 %, ponte de 21 mm), corpo (1306 mm² = 1.0 %, 4 ponto(s) no ar), berco-tilt (516 mm² = 7.0 %, ponte de 21 mm), mandibula (236 mm² = 2.1 %, ponte de 71 mm), porta (111 mm² = 0.5 %); 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
-  [PASSOU] 11 negativo impr.: 'chassi' na orientaçêo declarada: 84 mm² sem apoio (limite 166); girada 180° em X → 11522 mm² = 13.9 % (acusou; tem que acusar)
-== verificaçêo: cubo
+  [PASSOU] 11 negativo impr.: 'chassi' na orientação declarada: 84 mm² sem apoio (limite 166); girada 180° em X → 11522 mm² = 13.9 % (acusou; tem que acusar)
+== verificação: cubo
   [PASSOU] 1 contagem: 12 peças distintas, 15 no total (esperado 15); faltando 0; sobrando 0
   [PASSOU] 2 malha: 12 STL fechados, 1 corpo cada
-  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensêo 158.0 mm (base)
-  [PASSOU] 4 parede: modelo sem casca orgânica (paredes sêo sólidos exatos ≥ 2,4 mm)
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 158.0 mm (base)
+  [PASSOU] 4 parede: modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)
   [PASSOU] 5 interferência: 28 sólidos (14 impressos + 14 componentes), 10 poses, 0 sobreposições; 1 encaixe(s) previsto(s) fora da conta: engrenagem-servo x servo-pan MG996R (horn do servo fica no rebaixo da engrenagem)
   [PASSOU] 6 teste negativo: 'quadro-cabeca' deslocada 3 mm em X → 2 sobreposições acusadas (tem que ser &gt; 0)
   [PASSOU] 7 peça solta: as 14 peças montadas encostam (≤ 1.5 mm) em outra
   [PASSOU] 8 equilíbrio: massa estimada 1147 g; CG neutro em x=1.3 y=0.7 z=76.1 mm, margem 69.3 mm (tomba com 42°); pior pose 'pan+170+tilt-baixo': margem 57.5 mm (38°); mínimo exigido 10 mm
-  [PASSOU] 9 caminho: 21 passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado
+  [PASSOU] 9 caminho: 21 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
   [PASSOU] 10 imprimibilidade: 12 peças distintas: 12 saem sem suporte; 0 com suporte declarado; 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
-  [PASSOU] 11 negativo impr.: 'tampa-base' na orientaçêo declarada: 0 mm² sem apoio (limite 96); girada 180° em X → 21240 mm² = 44.0 % (acusou; tem que acusar)
-== verificaçêo: cubo_rodas
+  [PASSOU] 11 negativo impr.: 'tampa-base' na orientação declarada: 0 mm² sem apoio (limite 96); girada 180° em X → 21240 mm² = 44.0 % (acusou; tem que acusar)
+== verificação: cubo_rodas
   [PASSOU] 1 contagem: 15 peças distintas, 19 no total (esperado 19); faltando 0; sobrando 0
   [PASSOU] 2 malha: 15 STL fechados, 1 corpo cada
-  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensêo 182.0 mm (base-rodas)
-  [PASSOU] 4 parede: modelo sem casca orgânica (paredes sêo sólidos exatos ≥ 2,4 mm)
+  [PASSOU] 3 mesa: todas cabem em 256 x 256 x 256 mm; maior dimensão 182.0 mm (base-rodas)
+  [PASSOU] 4 parede: modelo sem casca orgânica (paredes são sólidos exatos ≥ 2,4 mm)
   [PASSOU] 5 interferência: 41 sólidos (18 impressos + 23 componentes), 11 poses, 0 sobreposições; 1 encaixe(s) previsto(s) fora da conta: engrenagem-servo x servo-pan MG996R (horn do servo fica no rebaixo da engrenagem)
   [PASSOU] 6 teste negativo: 'quadro-cabeca' deslocada 3 mm em X → 2 sobreposições acusadas (tem que ser &gt; 0)
   [PASSOU] 7 peça solta: as 18 peças montadas encostam (≤ 1.5 mm) em outra
   [PASSOU] 8 equilíbrio: massa estimada 2214 g; CG neutro em x=1.0 y=-41.1 z=127.4 mm, margem 41.1 mm (tomba com 18°); pior pose 'pan+170+tilt-baixo': margem 37.6 mm (17°); mínimo exigido 10 mm
-  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutençêo), cada peça entra ou sai pela direçêo declarada sem atravessar o que está montado
+  [PASSOU] 9 caminho: 26 passos (montagem + abertura para manutenção), cada peça entra ou sai pela direção declarada sem atravessar o que está montado
   [PASSOU] 10 imprimibilidade: 15 peças distintas: 15 saem sem suporte; 0 com suporte declarado; 0 REPROVADA(S) (declaradas sem suporte, mas com área sem apoio acima de max(30 mm², 0.2 % da área) a mais de 45° ou ponto que nasce no ar)
-  [PASSOU] 11 negativo impr.: 'deck' na orientaçêo declarada: 0 mm² sem apoio (limite 106); girada 180° em X → 19084 mm² = 36.1 % (acusou; tem que acusar)</pre>
-  </details>
-</div></section>
-
-<section id="fase2"><div class="wrap">
-  <span class="chip">Preparado para la fase 2</span>
-  <h2>Ya existe un lugar para cada cosa</h2>
-  <p class="sub">La fase 2 (escuchar, hablar, ver, caminar sin chocar, saber dónde está) no se ha realizado. La mecánica ya tiene espacio, orificios y paso para los cables.</p>
-  <div class="grid g3">
-    <div class="card"><h3>👀 En los animales, los sensores están en los ojos</h3><p>La pupila es una pieza separada, con un hueco detrás: cámara de un lado y sensor de distancia del otro. En los robots cuadrados, la cámara está encima de la pantalla.</p></div>
-    <div class="card"><h3>🎙️ Ningún agujero técnico al frente</h3><p>Micrófonos en las narinas o debajo de la cabeza, altavoz sin rejilla a la vista, sensores detrás de detalles que el robot ya tiene. Tornillos solo por debajo, por detrás o por dentro.</p></div>
-    <div class="card"><h3>🔗 Las dos placas se comunican con 3 cables</h3><p>Una conexión serial une Raspberry Pi y Arduino en los cuatro robots. Arduino controla los servos y motores; Raspberry Pi se encarga de la voz, la cámara y las decisiones.</p></div>
-  </div>
-  <p class="nota">Lo que ya tiene un lugar en cada robot y lo que hay que comprar para la fase 2 está en su página: <a href="dino/#fase2">Dinosaurio</a>, <a href="capivara/#fase2">Carpincho</a>, <a href="cubo/#fase2">Robot cuadrado de mesa</a>, <a href="cubo-rodas/#fase2">Robot cuadrado con ruedas</a>.</p>
-</div></section>
-
-<section id="roadmap"><div class="wrap">
-  <span class="chip">Roadmap</span>
-  <h2>Dónde está el proyecto</h2>
-  <p class="sub">Sin prometer una fecha.</p>
-  <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Fase 1 en la computadora</strong><span>Cuatro robots generados por código y verificados con un script, con renders, lista de compras, guía de impresión y esquema de conexión.</span></div></div>
-  <div class="phase"><div class="tag">Pendiente</div><div class="d"><strong>Imprimir, armar y conectar</strong><span>Imprimir el cupón de prueba, medir los componentes reales, corregir las medidas sin fuente, armar el primer robot y probar la parte eléctrica en la mesa de trabajo.</span></div></div>
-  <div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Programa, voz, visión e IA</strong><span>Programa de los servos y motores, comando de voz, cámara, sensores y navegación por la casa.</span></div></div>
-</div></section>
-
-</div>
-
-<footer>
-  <div class="wrap">
-    <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
-    <p style="margin-top:18px">robos-impressos · v1.1.2 · fase 1: cuerpo impreso, armado y conectado · prototipo digital, aún no impreso ·
-      <a href="https://github.com/linnoff88-dev/arckhe-robos-impressos">linnoff88-dev/robos-impressos</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-  </div>
-</footer>
-<a class="topo" href="#top" aria-label="Volver arriba" title="Volver arriba">↑</a>
-<script>(function(){var t=document.querySelector(".topo");function f(){t.style.display=window.scrollY>700?"block":"none"}f();window.addEventListener("scroll",f,{passive:true})})()</script>
-
-<script>
-  (function(){
+  [PASSOU] 11 negativo impr.: 'deck' na orientação declarada: 0 mm² sem apoio (limite 106); girada 180° em X → 19084 mm² = 36.1 % (acusou; tem que acusar)</pre> </details> </div></section> <section id="fase2"><div class="wrap"> <span class="chip">Preparado para la fase 2</span> <h2>Ya existe un lugar para cada cosa</h2> <p class="sub">La fase 2 (escuchar, hablar, ver, caminar sin chocar, saber dónde está) no se ha realizado. La mecánica ya tiene espacio, orificios y paso para los cables.</p> <div class="grid g3"> <div class="card"><h3>👀 En los animales, los sensores están en los ojos</h3><p>La pupila es una pieza separada, con un hueco detrás: cámara de un lado y sensor de distancia del otro. En los robots cuadrados, la cámara está encima de la pantalla.</p></div> <div class="card"><h3>🎙️ Ningún agujero técnico al frente</h3><p>Micrófonos en las narinas o debajo de la cabeza, altavoz sin rejilla a la vista, sensores detrás de detalles que el robot ya tiene. Tornillos solo por debajo, por detrás o por dentro.</p></div> <div class="card"><h3>🔗 Las dos placas se comunican con 3 cables</h3><p>Una conexión serial une Raspberry Pi y Arduino en los cuatro robots. Arduino controla los servos y motores; Raspberry Pi se encarga de la voz, la cámara y las decisiones.</p></div> </div> <p class="nota">Lo que ya tiene un lugar en cada robot y lo que hay que comprar para la fase 2 está en su página: <a href="dino/#fase2">Dinosaurio</a>, <a href="capivara/#fase2">Carpincho</a>, <a href="cubo/#fase2">Robot cuadrado de mesa</a>, <a href="cubo-rodas/#fase2">Robot cuadrado con ruedas</a>.</p> </div></section> <section id="roadmap"><div class="wrap"> <span class="chip">Roadmap</span> <h2>Dónde está el proyecto</h2> <p class="sub">Sin prometer una fecha.</p> <div class="phase"><div class="tag">Hecho</div><div class="d"><strong>Fase 1 en la computadora</strong><span>Cuatro robots generados por código y verificados con un script, con renders, lista de compras, guía de impresión y esquema de conexión.</span></div></div> <div class="phase"><div class="tag">Pendiente</div><div class="d"><strong>Imprimir, armar y conectar</strong><span>Imprimir el cupón de prueba, medir los componentes reales, corregir las medidas sin fuente, armar el primer robot y probar la parte eléctrica en la mesa de trabajo.</span></div></div> <div class="phase"><div class="tag">Fase 2</div><div class="d"><strong>Programa, voz, visión e IA</strong><span>Programa de los servos y motores, comando de voz, cámara, sensores y navegación por la casa.</span></div></div> </div></section> </div> <footer> <div class="wrap"> <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div> <p style="margin-top:18px">robos-impressos · v1.1.2 · fase 1: cuerpo impreso, armado y conectado · prototipo digital, aún no impreso · <a href="https://github.com/linnoff88-dev/arckhe-robos-impressos">linnoff88-dev/robos-impressos</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p> </div> </footer> <a class="topo" href="#top" aria-label="Volver arriba" title="Volver arriba">↑</a> <script>(function(){var t=document.querySelector(".topo");function f(){t.style.display=window.scrollY>700?"block":"none"}f();window.addEventListener("scroll",f,{passive:true})})()</script> <script> (function(){
     var KEY='robos-impressos-theme'; // troque robos-impressos pelo nome do projeto
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
@@ -624,7 +95,45 @@ comum/pecas/stl/comum-teste-encaixe.stl</pre>
       t.textContent=light?'☀️':'🌙';
       localStorage.setItem(KEY, light?'light':'dark');
     });
-  })();
-</script>
-</body>
-</html>
+  })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

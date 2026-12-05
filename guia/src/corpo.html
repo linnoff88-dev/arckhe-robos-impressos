@@ -1,321 +1,42 @@
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">🦖</span> robos-impressos</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#modelos">[[nav_modelos]]</a>
-    <a class="sec" href="#como">[[nav_como]]</a>
-    <a class="sec" href="#prova">[[nav_prova]]</a>
-    <a class="sec" href="#plano">[[nav_plano]]</a>
-    <a class="sec" href="#tecnico">[[nav_tecnico]]</a>
-    [[LANG]]
-    <button class="tgl" id="themeToggle" aria-label="[[aria_tema]]" title="[[aria_tema]]">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">[[hero_chip]]</span>
-      <h1>[[hero_h1]]</h1>
-      <p class="lead">[[hero_lead]]</p>
-      <div class="cta">
-        <a class="btn" href="#modelos">[[cta_1]]</a>
-        <a class="btn ghost" href="#guia">[[cta_3]]</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">[[cta_2]]</a>
-      </div>
-    </div>
-    <figure><img src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[hero_alt]]"><figcaption class="mini">[[hero_cap]]</figcaption></figure>
-  </div>
-</header>
-
-<section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">[[resumo_chip]]</span>
-  <p>[[resumo]]</p>
-  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[grade_alt]]" style="display:block;width:100%"></figure>
-  <p class="nota">[[nota_banner]]</p>
-</div></section>
-
-<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-
-<section id="modelos"><div class="wrap">
-  <span class="chip">[[modelos_chip]]</span>
-  <h2>[[modelos_h2]]</h2>
-  <p class="sub">[[modelos_sub]]</p>
-  <div class="grid g4 robos">
-[[CARTOES]]
-  </div>
-  <p class="arraste">[[arraste]]</p>
-  [[TAB_RESUMO]]
-  <p class="nota">[[modelos_mont]]</p>
-  <p class="nota">[[modelos_nota]]</p>
-</div></section>
-
-<section id="como"><div class="wrap">
-  <span class="chip">[[como_chip]]</span>
-  <h2>[[como_h2]]</h2>
-  <p class="sub">[[como_sub]]</p>
-  <div class="grid g2">
-    <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[esq_alt]]"><h3>[[como1_t]]</h3><p>[[como1_p]]</p></div>
-    <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[exp_alt]]"><h3>[[como2_t]]</h3><p>[[como2_p]]</p></div>
-    <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[capiv_alt]]"><h3>[[como3_t]]</h3><p>[[como3_p]]</p></div>
-    <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[cuboexp_alt]]"><h3>[[como4_t]]</h3><p>[[como4_p]]</p></div>
-  </div>
-  <p class="arraste">[[arraste]]</p>
-  [[TAB_MOV]]
-  <p class="nota">[[mv_nota]]</p>
-</div></section>
-
-<section id="comum"><div class="wrap">
-  <span class="chip">[[comum_chip]]</span>
-  <h2>[[comum_h2]]</h2>
-  <p class="sub">[[comum_sub]]</p>
-  <div class="grid g3">
-    <div class="card"><h3>🔌 [[c1_t]]</h3><p>[[c1_p]]</p></div>
-    <div class="card"><h3>🖨️ [[c2_t]]</h3><p>[[c2_p]]</p></div>
-    <div class="card"><h3>🧪 [[c3_t]]</h3><p>[[c3_p]]</p></div>
-    <div class="card"><h3>📐 [[c4_t]]</h3><p>[[c4_p]]</p></div>
-    <div class="card"><h3>🦖🦫 [[c5_t]]</h3><p>[[c5_p]]</p></div>
-    <div class="card"><h3>🤖🤖 [[c6_t]]</h3><p>[[c6_p]]</p></div>
-  </div>
-</div></section>
-
-<section id="prova"><div class="wrap">
-  <span class="chip">[[prova_chip]]</span>
-  <h2>[[prova_h2]]</h2>
-  <p class="sub">[[prova_sub]]</p>
-  <div class="grid g4">
-    <div class="card numero"><b>[[N_PECAS]]</b><span>[[num1]]</span></div>
-    <div class="card numero"><b>0</b><span>[[num2]]</span></div>
-    <div class="card numero"><b>[[N_PAREDE]] mm</b><span>[[num3]]</span></div>
-    <div class="card numero"><b>[[N_MAIOR]] mm</b><span>[[num4]]</span></div>
-  </div>
-  <div class="barras">
-    <p class="mini">[[barra_titulo]]</p>
-    [[BARRAS]]
-  </div>
-  <h3 class="sep3">[[testes_t]]</h3>
-  <p class="arraste">[[arraste]]</p>
-  [[TAB_TESTES]]
-  <div class="grid g2" style="margin-top:22px">
-    <div class="card"><h3>✅ [[prova_ok_t]]</h3><ul>[[prova_ok_li]]</ul></div>
-    <div class="card"><h3>⚠️ [[prova_nao_t]]</h3><ul>[[prova_nao_li]]</ul></div>
-  </div>
-</div></section>
-
-<section id="evolucao"><div class="wrap">
-  <span class="chip">[[evo_chip]]</span>
-  <h2>[[evo_h2]]</h2>
-  <p class="sub">[[evo_sub]]</p>
-  <p class="nota">[[evo_ler]]</p>
-  <h3 class="sep3">[[evo_bn_t]]</h3>
-  [[EVO_BANNER]]
-  <h3 class="sep3">[[evo_trio_t]]</h3>
-  <p class="sub">[[evo_trio_p]]</p>
-[[EVO_TRIOS]]
-  <h3 class="sep3">[[evo_tab_t]]</h3>
-  <p class="arraste">[[arraste]]</p>
-  [[TAB_SEM]]
-  <p class="nota">[[evo_nota]]</p>
-  <p class="nota"><strong>[[evo_cubo]]</strong> [[CUBO_PORQUE]]</p>
-  <p style="margin-top:18px"><a class="btn" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/">[[evo_link]]</a></p>
-</div></section>
-
-<section id="plano"><div class="wrap">
-  <span class="chip">[[plano_chip]]</span>
-  <h2>[[plano_h2]]</h2>
-  <p class="sub">[[plano_sub]]</p>
-  <div class="phase"><div class="tag">1</div><div class="d"><strong>[[pl1_t]]</strong><span>[[pl1_p]]</span></div></div>
-  <div class="phase"><div class="tag">2</div><div class="d"><strong>[[pl2_t]]</strong><span>[[pl2_p]]</span></div></div>
-  <div class="phase"><div class="tag">3</div><div class="d"><strong>[[pl3_t]]</strong><span>[[pl3_p]]</span></div></div>
-  <div class="phase"><div class="tag">4</div><div class="d"><strong>[[pl4_t]]</strong><span>[[pl4_p]]</span></div></div>
-  <div class="phase"><div class="tag">5</div><div class="d"><strong>[[pl5_t]]</strong><span>[[pl5_p]]</span></div></div>
-  <p class="nota">[[plano_nota]] [[LINKS_ROBOS]].</p>
-</div></section>
-
-<section id="palavras"><div class="wrap">
-  <span class="chip">[[pal_chip]]</span>
-  <h2>[[pal_h2]]</h2>
-  <dl class="glossario">[[pal_dl]]</dl>
-</div></section>
-
-<div id="tecnico" class="techhead"><div class="wrap">
-  <span class="chip">[[tec_chip]]</span>
-  <h2>[[tec_h2]]</h2>
-  <p class="sub">[[tec_sub]]</p>
-</div></div>
-<div class="techzone">
-
-<section id="oque"><div class="wrap">
-  <span class="chip">[[oque_chip]]</span>
-  <h2>[[oque_h2]]</h2>
-  <p class="sub">[[oque_sub]]</p>
-  <div class="grid g3">
-    <div class="card"><h3>📐 [[p1_t]]</h3><p>[[p1_p]]</p></div>
-    <div class="card"><h3>🔍 [[p2_t]]</h3><p>[[p2_p]]</p></div>
-    <div class="card"><h3>🗂️ [[p3_t]]</h3><p>[[p3_p]]</p></div>
-  </div>
-</div></section>
-
-<section id="fluxo"><div class="wrap">
-  <span class="chip">[[fluxo_chip]]</span>
-  <h2>[[fluxo_h2]]</h2>
-  <p class="sub">[[fluxo_sub]]</p>
-  <div class="flow">
-    <span>comum/cad/parametros.py</span><span class="arr">→</span>
-    <span>comum/cad/gerar.py</span><span class="arr">→</span>
-    <span>projetos/&lt;robô&gt;/stl + 3mf + montagem.json</span><span class="arr">→</span>
-    <span>comum/cad/verificar.py</span><span class="arr">→</span>
-    <span>comum/cad/renders.sh</span>
-  </div>
-  <div class="grid g3" style="margin-top:22px">
-    <div class="card"><h3>[[fx1_t]]</h3><p>[[fx1_p]]</p></div>
-    <div class="card"><h3>[[fx2_t]]</h3><p>[[fx2_p]]</p></div>
-    <div class="card"><h3>[[fx3_t]]</h3><p>[[fx3_p]]</p></div>
-  </div>
-</div></section>
-
-<section id="pre"><div class="wrap">
-  <span class="chip">[[pre_chip]]</span>
-  <h2>[[pre_h2]]</h2>
-  <p class="sub">[[pre_sub]]</p>
-  <div class="grid g3">
-    <div class="card"><h3>[[pre1_t]]</h3><p>[[pre1_p]]</p></div>
-    <div class="card"><h3>[[pre2_t]]</h3><p>[[pre2_p]]</p></div>
-    <div class="card"><h3>[[pre3_t]]</h3><p>[[pre3_p]]</p><pre><span class="c"># [[pre3_c]]</span>
+<style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <nav><div class="wrap"> <a class="brand" href="#top"><span class="emoji">🦖</span> robos-impressos</a> <span class="sep">|</span> <span class="brandlinks"> <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>  </span> <div class="links"> <a class="sec" href="#modelos">[[nav_modelos]]</a> <a class="sec" href="#como">[[nav_como]]</a> <a class="sec" href="#prova">[[nav_prova]]</a> <a class="sec" href="#plano">[[nav_plano]]</a> <a class="sec" href="#tecnico">[[nav_tecnico]]</a> [[LANG]] <button class="tgl" id="themeToggle" aria-label="[[aria_tema]]" title="[[aria_tema]]">🌙</button> <a class="btn" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">GitHub</a> </div> </div></nav> <header class="hero" id="top"> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <div class="glow"></div> <div class="wrap"> <div> <span class="chip">[[hero_chip]]</span> <h1>[[hero_h1]]</h1> <p class="lead">[[hero_lead]]</p> <div class="cta"> <a class="btn" href="#modelos">[[cta_1]]</a> <a class="btn ghost" href="#guia">[[cta_3]]</a> <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-robos-impressos" target="_blank" rel="noopener">[[cta_2]]</a> </div> </div> <figure><img src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[hero_alt]]"><figcaption class="mini">[[hero_cap]]</figcaption></figure> </div> </header> <section id="resumo" class="resumo"><div class="wrap"> <span class="chip">[[resumo_chip]]</span> <p>[[resumo]]</p> <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[grade_alt]]" style="display:block;width:100%"></figure> <p class="nota">[[nota_banner]]</p> </div></section> <section id="modelos"><div class="wrap"> <span class="chip">[[modelos_chip]]</span> <h2>[[modelos_h2]]</h2> <p class="sub">[[modelos_sub]]</p> <div class="grid g4 robos"> [[CARTOES]] </div> <p class="arraste">[[arraste]]</p> [[TAB_RESUMO]] <p class="nota">[[modelos_mont]]</p> <p class="nota">[[modelos_nota]]</p> </div></section> <section id="como"><div class="wrap"> <span class="chip">[[como_chip]]</span> <h2>[[como_h2]]</h2> <p class="sub">[[como_sub]]</p> <div class="grid g2"> <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[esq_alt]]"><h3>[[como1_t]]</h3><p>[[como1_p]]</p></div> <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[exp_alt]]"><h3>[[como2_t]]</h3><p>[[como2_p]]</p></div> <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[capiv_alt]]"><h3>[[como3_t]]</h3><p>[[como3_p]]</p></div> <div class="card"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[cuboexp_alt]]"><h3>[[como4_t]]</h3><p>[[como4_p]]</p></div> </div> <p class="arraste">[[arraste]]</p> [[TAB_MOV]] <p class="nota">[[mv_nota]]</p> </div></section> <section id="comum"><div class="wrap"> <span class="chip">[[comum_chip]]</span> <h2>[[comum_h2]]</h2> <p class="sub">[[comum_sub]]</p> <div class="grid g3"> <div class="card"><h3>🔌 [[c1_t]]</h3><p>[[c1_p]]</p></div> <div class="card"><h3>🖨️ [[c2_t]]</h3><p>[[c2_p]]</p></div> <div class="card"><h3>🧪 [[c3_t]]</h3><p>[[c3_p]]</p></div> <div class="card"><h3>📐 [[c4_t]]</h3><p>[[c4_p]]</p></div> <div class="card"><h3>🦖🦫 [[c5_t]]</h3><p>[[c5_p]]</p></div> <div class="card"><h3>🤖🤖 [[c6_t]]</h3><p>[[c6_p]]</p></div> </div> </div></section> <section id="prova"><div class="wrap"> <span class="chip">[[prova_chip]]</span> <h2>[[prova_h2]]</h2> <p class="sub">[[prova_sub]]</p> <div class="grid g4"> <div class="card numero"><b>[[N_PECAS]]</b><span>[[num1]]</span></div> <div class="card numero"><b>0</b><span>[[num2]]</span></div> <div class="card numero"><b>[[N_PAREDE]] mm</b><span>[[num3]]</span></div> <div class="card numero"><b>[[N_MAIOR]] mm</b><span>[[num4]]</span></div> </div> <div class="barras"> <p class="mini">[[barra_titulo]]</p> [[BARRAS]] </div> <h3 class="sep3">[[testes_t]]</h3> <p class="arraste">[[arraste]]</p> [[TAB_TESTES]] <div class="grid g2" style="margin-top:22px"> <div class="card"><h3>✅ [[prova_ok_t]]</h3><ul>[[prova_ok_li]]</ul></div> <div class="card"><h3>⚠️ [[prova_nao_t]]</h3><ul>[[prova_nao_li]]</ul></div> </div> </div></section> <section id="evolucao"><div class="wrap"> <span class="chip">[[evo_chip]]</span> <h2>[[evo_h2]]</h2> <p class="sub">[[evo_sub]]</p> <p class="nota">[[evo_ler]]</p> <h3 class="sep3">[[evo_bn_t]]</h3> [[EVO_BANNER]] <h3 class="sep3">[[evo_trio_t]]</h3> <p class="sub">[[evo_trio_p]]</p> [[EVO_TRIOS]] <h3 class="sep3">[[evo_tab_t]]</h3> <p class="arraste">[[arraste]]</p> [[TAB_SEM]] <p class="nota">[[evo_nota]]</p> <p class="nota"><strong>[[evo_cubo]]</strong> [[CUBO_PORQUE]]</p> <p style="margin-top:18px"><a class="btn" href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/">[[evo_link]]</a></p> </div></section> <section id="plano"><div class="wrap"> <span class="chip">[[plano_chip]]</span> <h2>[[plano_h2]]</h2> <p class="sub">[[plano_sub]]</p> <div class="phase"><div class="tag">1</div><div class="d"><strong>[[pl1_t]]</strong><span>[[pl1_p]]</span></div></div> <div class="phase"><div class="tag">2</div><div class="d"><strong>[[pl2_t]]</strong><span>[[pl2_p]]</span></div></div> <div class="phase"><div class="tag">3</div><div class="d"><strong>[[pl3_t]]</strong><span>[[pl3_p]]</span></div></div> <div class="phase"><div class="tag">4</div><div class="d"><strong>[[pl4_t]]</strong><span>[[pl4_p]]</span></div></div> <div class="phase"><div class="tag">5</div><div class="d"><strong>[[pl5_t]]</strong><span>[[pl5_p]]</span></div></div> <p class="nota">[[plano_nota]] [[LINKS_ROBOS]].</p> </div></section> <section id="palavras"><div class="wrap"> <span class="chip">[[pal_chip]]</span> <h2>[[pal_h2]]</h2> <dl class="glossario">[[pal_dl]]</dl> </div></section> <div id="tecnico" class="techhead"><div class="wrap"> <span class="chip">[[tec_chip]]</span> <h2>[[tec_h2]]</h2> <p class="sub">[[tec_sub]]</p> </div></div> <div class="techzone"> <section id="oque"><div class="wrap"> <span class="chip">[[oque_chip]]</span> <h2>[[oque_h2]]</h2> <p class="sub">[[oque_sub]]</p> <div class="grid g3"> <div class="card"><h3>📐 [[p1_t]]</h3><p>[[p1_p]]</p></div> <div class="card"><h3>🔍 [[p2_t]]</h3><p>[[p2_p]]</p></div> <div class="card"><h3>🗂️ [[p3_t]]</h3><p>[[p3_p]]</p></div> </div> </div></section> <section id="fluxo"><div class="wrap"> <span class="chip">[[fluxo_chip]]</span> <h2>[[fluxo_h2]]</h2> <p class="sub">[[fluxo_sub]]</p> <div class="flow"> <span>comum/cad/parametros.py</span><span class="arr">→</span> <span>comum/cad/gerar.py</span><span class="arr">→</span> <span>projetos/&lt;robô&gt;/stl + 3mf + montagem.json</span><span class="arr">→</span> <span>comum/cad/verificar.py</span><span class="arr">→</span> <span>comum/cad/renders.sh</span> </div> <div class="grid g3" style="margin-top:22px"> <div class="card"><h3>[[fx1_t]]</h3><p>[[fx1_p]]</p></div> <div class="card"><h3>[[fx2_t]]</h3><p>[[fx2_p]]</p></div> <div class="card"><h3>[[fx3_t]]</h3><p>[[fx3_p]]</p></div> </div> </div></section> <section id="pre"><div class="wrap"> <span class="chip">[[pre_chip]]</span> <h2>[[pre_h2]]</h2> <p class="sub">[[pre_sub]]</p> <div class="grid g3"> <div class="card"><h3>[[pre1_t]]</h3><p>[[pre1_p]]</p></div> <div class="card"><h3>[[pre2_t]]</h3><p>[[pre2_p]]</p></div> <div class="card"><h3>[[pre3_t]]</h3><p>[[pre3_p]]</p><pre><span class="c"># [[pre3_c]]</span>
 <span class="k">python3</span> --version
 <span class="k">git</span> --version
-<span class="k">blender</span> --version</pre></div>
-  </div>
-</div></section>
-
-<section id="guia"><div class="wrap">
-  <span class="chip">[[guia_chip]]</span>
-  <h2>[[guia_h2]]</h2>
-  <p class="sub">[[guia_sub]]</p>
-
-  <div class="step"><div class="b">1</div><div>
-    <h3>[[g1_t]]</h3><p>[[g1_p]]</p>
-    <div class="zips">[[ZIPS]]</div>
-    <p class="mini">[[g1_git]]</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-robos-impressos.git</span>
+<span class="k">blender</span> --version</pre></div> </div> </div></section> <section id="guia"><div class="wrap"> <span class="chip">[[guia_chip]]</span> <h2>[[guia_h2]]</h2> <p class="sub">[[guia_sub]]</p> <div class="step"><div class="b">1</div><div> <h3>[[g1_t]]</h3><p>[[g1_p]]</p> <div class="zips">[[ZIPS]]</div> <p class="mini">[[g1_git]]</p> <pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-robos-impressos.git</span>
 <span class="k">cd</span> robos-impressos
-<span class="k">ls</span> projetos/dino/stl projetos/capivara/stl projetos/cubo/stl projetos/cubo-rodas/stl comum/pecas/stl</pre>
-  </div></div>
-  <div class="step"><div class="b">2</div><div>
-    <h3>[[g2_t]]</h3><p>[[g2_p]]</p>
-<pre><span class="c"># [[g2_c]]</span>
-comum/pecas/stl/comum-teste-encaixe.stl</pre>
-    <a href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[teste_alt]]" style="max-width:640px;background:#fff"></a>
-    <p class="mini">[[teste_ampliar]]</p>
-    <p class="mini"><a href="https://github.com/linnoff88-dev/arckhe-robos-impressos/blob/main/comum/pecas/stl/comum-teste-encaixe.stl">[[g2_link]]</a></p>
-  </div></div>
-  <div class="step"><div class="b">3</div><div>
-    <h3>[[g3_t]]</h3><p>[[g3_p]]</p>
-  </div></div>
-  <div class="step"><div class="b">4</div><div>
-    <h3>[[g4_t]]</h3><p>[[g4_p]]</p>
-<pre><span class="k">python3</span> -m venv .venv
+<span class="k">ls</span> projetos/dino/stl projetos/capivara/stl projetos/cubo/stl projetos/cubo-rodas/stl comum/pecas/stl</pre> </div></div> <div class="step"><div class="b">2</div><div> <h3>[[g2_t]]</h3><p>[[g2_p]]</p> <pre><span class="c"># [[g2_c]]</span>
+comum/pecas/stl/comum-teste-encaixe.stl</pre> <a href="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[teste_alt]]" style="max-width:640px;background:#fff"></a> <p class="mini">[[teste_ampliar]]</p> <p class="mini"><a href="https://github.com/linnoff88-dev/arckhe-robos-impressos/blob/main/comum/pecas/stl/comum-teste-encaixe.stl">[[g2_link]]</a></p> </div></div> <div class="step"><div class="b">3</div><div> <h3>[[g3_t]]</h3><p>[[g3_p]]</p> </div></div> <div class="step"><div class="b">4</div><div> <h3>[[g4_t]]</h3><p>[[g4_p]]</p> <pre><span class="k">python3</span> -m venv .venv
 <span class="k">.venv/bin/pip</span> install -r requirements.txt
 <span class="c"># [[g4_c]]</span>
 <span class="k">.venv/bin/python</span> comum/cad/gerar.py todos
-<span class="k">.venv/bin/python</span> comum/cad/verificar.py todos</pre>
-    <p class="mini">[[g4_win]]</p>
-  </div></div>
-
-  <h3 class="sep3" id="pecas">[[pecas_titulo]]</h3>
-  <p class="sub">[[pecas_sub]]</p>
-  <p class="arraste">[[arraste]]</p>
-  [[TAB_PECAS]]
-  <h3 class="sep3" id="compras">[[compras_titulo]]</h3>
-  <p class="sub">[[compras_sub]]</p>
-  <p class="arraste">[[arraste]]</p>
-  [[TAB_COMPRAS]]
-  <p class="nota">[[custo_nota]]</p>
-  <p class="nota">[[pilhas_nota]]</p>
-</div></section>
-
-<section id="exemplos"><div class="wrap">
-  <span class="chip">[[ex_chip]]</span>
-  <h2>[[ex_h2]]</h2>
-  <p class="sub">[[ex_sub]]</p>
-  <div class="ex">
-    <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex1_alt]]"><figcaption>[[ex1_cap]]</figcaption></figure>
-    <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex2_alt]]"><figcaption>[[ex2_cap]]</figcaption></figure>
-    <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex3_alt]]"><figcaption>[[ex3_cap]]</figcaption></figure>
-    <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex4_alt]]"><figcaption>[[ex4_cap]]</figcaption></figure>
-  </div>
-  <h3 class="sep3">[[verif_titulo]]</h3>
-  <p class="sub">[[verif_sub]]</p>
-  <details class="dobra"><summary>[[verif_dobra]]</summary>
-<pre class="saida">[[SAIDA_VERIF]]</pre>
-  </details>
-</div></section>
-
-<section id="fase2"><div class="wrap">
-  <span class="chip">[[f2_chip]]</span>
-  <h2>[[f2_h2]]</h2>
-  <p class="sub">[[f2_sub]]</p>
-  <div class="grid g3">
-    <div class="card"><h3>👀 [[f2a_t]]</h3><p>[[f2a_p]]</p></div>
-    <div class="card"><h3>🎙️ [[f2b_t]]</h3><p>[[f2b_p]]</p></div>
-    <div class="card"><h3>🔗 [[f2c_t]]</h3><p>[[f2c_p]]</p></div>
-  </div>
-  <p class="nota">[[f2_nota]] [[LINKS_FASE2]].</p>
-</div></section>
-
-<section id="roadmap"><div class="wrap">
-  <span class="chip">Roadmap</span>
-  <h2>[[rm_h2]]</h2>
-  <p class="sub">[[rm_sub]]</p>
-  <div class="phase"><div class="tag">[[rm1_tag]]</div><div class="d"><strong>[[rm1_t]]</strong><span>[[rm1_p]]</span></div></div>
-  <div class="phase"><div class="tag">[[rm2_tag]]</div><div class="d"><strong>[[rm2_t]]</strong><span>[[rm2_p]]</span></div></div>
-  <div class="phase"><div class="tag">[[rm3_tag]]</div><div class="d"><strong>[[rm3_t]]</strong><span>[[rm3_p]]</span></div></div>
-</div></section>
-
-</div>
-
-<footer>
-  <div class="wrap">
-    <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div>
-    <p style="margin-top:18px">robos-impressos · [[VERSAO]] · [[rodape]] ·
-      <a href="https://github.com/linnoff88-dev/arckhe-robos-impressos">linnoff88-dev/robos-impressos</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-  </div>
-</footer>
-<a class="topo" href="#top" aria-label="[[voltar_topo]]" title="[[voltar_topo]]">↑</a>
-<script>(function(){var t=document.querySelector(".topo");function f(){t.style.display=window.scrollY>700?"block":"none"}f();window.addEventListener("scroll",f,{passive:true})})()</script>
+<span class="k">.venv/bin/python</span> comum/cad/verificar.py todos</pre> <p class="mini">[[g4_win]]</p> </div></div> <h3 class="sep3" id="pecas">[[pecas_titulo]]</h3> <p class="sub">[[pecas_sub]]</p> <p class="arraste">[[arraste]]</p> [[TAB_PECAS]] <h3 class="sep3" id="compras">[[compras_titulo]]</h3> <p class="sub">[[compras_sub]]</p> <p class="arraste">[[arraste]]</p> [[TAB_COMPRAS]] <p class="nota">[[custo_nota]]</p> <p class="nota">[[pilhas_nota]]</p> </div></section> <section id="exemplos"><div class="wrap"> <span class="chip">[[ex_chip]]</span> <h2>[[ex_h2]]</h2> <p class="sub">[[ex_sub]]</p> <div class="ex"> <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex1_alt]]"><figcaption>[[ex1_cap]]</figcaption></figure> <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex2_alt]]"><figcaption>[[ex2_cap]]</figcaption></figure> <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex3_alt]]"><figcaption>[[ex3_cap]]</figcaption></figure> <figure><img loading="lazy" src="https://linnoff88-dev.github.io/arckhe-robos-impressos/guia/src/" alt="[[ex4_alt]]"><figcaption>[[ex4_cap]]</figcaption></figure> </div> <h3 class="sep3">[[verif_titulo]]</h3> <p class="sub">[[verif_sub]]</p> <details class="dobra"><summary>[[verif_dobra]]</summary> <pre class="saida">[[SAIDA_VERIF]]</pre> </details> </div></section> <section id="fase2"><div class="wrap"> <span class="chip">[[f2_chip]]</span> <h2>[[f2_h2]]</h2> <p class="sub">[[f2_sub]]</p> <div class="grid g3"> <div class="card"><h3>👀 [[f2a_t]]</h3><p>[[f2a_p]]</p></div> <div class="card"><h3>🎙️ [[f2b_t]]</h3><p>[[f2b_p]]</p></div> <div class="card"><h3>🔗 [[f2c_t]]</h3><p>[[f2c_p]]</p></div> </div> <p class="nota">[[f2_nota]] [[LINKS_FASE2]].</p> </div></section> <section id="roadmap"><div class="wrap"> <span class="chip">Roadmap</span> <h2>[[rm_h2]]</h2> <p class="sub">[[rm_sub]]</p> <div class="phase"><div class="tag">[[rm1_tag]]</div><div class="d"><strong>[[rm1_t]]</strong><span>[[rm1_p]]</span></div></div> <div class="phase"><div class="tag">[[rm2_tag]]</div><div class="d"><strong>[[rm2_t]]</strong><span>[[rm2_p]]</span></div></div> <div class="phase"><div class="tag">[[rm3_tag]]</div><div class="d"><strong>[[rm3_t]]</strong><span>[[rm3_p]]</span></div></div> </div></section> </div> <footer> <div class="wrap"> <div class="pill">Python · trimesh · manifold3d</div><div class="pill">Blender (renders)</div><div class="pill">Bambu Lab A1 · PLA + PETG</div> <p style="margin-top:18px">robos-impressos · [[VERSAO]] · [[rodape]] · <a href="https://github.com/linnoff88-dev/arckhe-robos-impressos">linnoff88-dev/robos-impressos</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p> </div> </footer> <a class="topo" href="#top" aria-label="[[voltar_topo]]" title="[[voltar_topo]]">↑</a> <script>(function(){var t=document.querySelector(".topo");function f(){t.style.display=window.scrollY>700?"block":"none"}f();window.addEventListener("scroll",f,{passive:true})})()</script> 
