@@ -108,4 +108,4 @@ Versão **v1.1.2**. Os quatro robôs passam nos 11 testes do verificador: malha 
 
 ---
 
-Feito por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-robos-impressos).
+Feito por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-robos-impressos/).
